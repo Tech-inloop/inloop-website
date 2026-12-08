@@ -24,7 +24,7 @@ export default function ComingSoon() {
   return (
     <section className="cs fixed inset-0 z-[120] overflow-hidden bg-[#000000] text-white">
       {/* ground: drifting glow + faint grid + grain */}
-      <div aria-hidden="true" className="cs-glow absolute left-1/2 top-[42%] h-[70vmin] w-[110vmin] -translate-x-1/2 -translate-y-1/2 rounded-full" />
+      <div aria-hidden="true" className="cs-glow absolute left-1/2 top-[42%] md:left-[72%] md:top-1/2 h-[70vmin] w-[110vmin] -translate-x-1/2 -translate-y-1/2 rounded-full" />
       <div aria-hidden="true" className="cs-grid absolute inset-0" />
 
       {/* top bar */}
@@ -42,46 +42,66 @@ export default function ComingSoon() {
         </span>
       </motion.header>
 
-      <div className="relative flex h-full flex-col items-center justify-center px-5 text-center">
+      {/* mobile: mark on top, text below (centred) · desktop: text left, the mark large on the right */}
+      <div className="relative mx-auto flex h-full max-w-[1440px] flex-col items-center justify-center px-5 text-center md:grid md:grid-cols-[1.05fr_1fr] md:items-center md:gap-6 md:px-12 md:text-left lg:px-20">
         {/* the mark, as particles */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 1.9 }}
-          className="relative -my-[6%] aspect-[16/9] w-[min(96vw,680px)]"
+          className="relative -my-[6%] aspect-[16/9] w-[min(96vw,680px)] md:order-2 md:my-0 md:w-[118%] md:max-w-none md:justify-self-center"
         >
           <ParticleLogo />
         </motion.div>
 
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
+        <div className="flex flex-col items-center md:order-1 md:items-start">
+
+        {/* status pill: live dot · what's happening · what it is */}
+        <motion.div
+          initial={{ opacity: 0, y: 12, filter: "blur(6px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           transition={{ duration: 1, ease: EASE, delay: 2.5 }}
-          className="mt-12 text-[11px] uppercase tracking-[0.35em] text-[var(--brand)] md:mt-20"
+          className="cs-pill relative mt-12 inline-flex items-center gap-3 overflow-hidden rounded-full py-2 pl-3 pr-4 text-[10px] uppercase tracking-[0.24em] md:mt-0 md:text-[11px]"
         >
-          New website · Under construction
-        </motion.p>
-        <motion.h1
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.1, ease: EASE, delay: 2.6 }}
-          className="mt-4 max-w-3xl text-[40px] font-medium leading-[1.02] tracking-[-0.035em] md:text-[72px]"
-        >
-          Something new is <span className="text-white/55">in the loop.</span>
-        </motion.h1>
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inset-0 animate-ping rounded-full bg-[var(--brand)] opacity-60" />
+            <span className="relative h-2 w-2 rounded-full bg-[var(--brand)] shadow-[0_0_10px_var(--brand)]" />
+          </span>
+          <span className="font-medium text-white/85">Under construction</span>
+          <span className="h-3 w-px bg-white/15" />
+          <span className="text-white/45">New website</span>
+        </motion.div>
+
+        {/* headline: two deliberate lines, each rising out of a mask */}
+        <h1 className="mt-6 text-[44px] font-medium leading-[0.98] tracking-[-0.045em] md:mt-8 md:whitespace-nowrap md:text-[clamp(48px,5.8vw,104px)]">
+          {["Something new is", "in the loop"].map((line, i) => (
+            <span key={line} className="block overflow-hidden pb-[0.08em]">
+              <motion.span
+                initial={{ y: "105%" }}
+                animate={{ y: 0 }}
+                transition={{ duration: 1.2, ease: [0.76, 0, 0.24, 1], delay: 2.55 + i * 0.12 }}
+                className={`block ${i ? "cs-chrome" : "bg-gradient-to-b from-white to-white/75 bg-clip-text text-transparent"}`}
+              >
+                {line}
+              </motion.span>
+            </span>
+          ))}
+        </h1>
+
         <motion.p
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: EASE, delay: 2.75 }}
-          className="mt-5 max-w-md text-[15px] leading-relaxed text-white/55 md:text-base"
+          transition={{ duration: 1, ease: EASE, delay: 2.85 }}
+          className="mt-7 max-w-[400px] text-[14px] font-light leading-[1.7] text-white/45 md:text-[15px]"
         >
-          We&apos;re building a new home for our work. Till then, the studio is open — say hello.
+          We&apos;re building a new home for our work.
+          <br className="hidden md:block" /> Till then, the studio is open — say hello.
         </motion.p>
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: EASE, delay: 2.9 }}
-          className="mt-8 flex flex-wrap items-center justify-center gap-3"
+          className="mt-8 flex flex-wrap items-center justify-center gap-3 md:mt-10 md:justify-start"
         >
           {SOCIALS.map(({ label, href, Icon }) => (
             <a
@@ -97,6 +117,7 @@ export default function ComingSoon() {
             </a>
           ))}
         </motion.div>
+        </div>
       </div>
 
       {/* bottom: what we do, on a slow loop */}
@@ -120,6 +141,11 @@ export default function ComingSoon() {
         .cs-glow{background:radial-gradient(closest-side,rgba(129,140,248,.22),rgba(129,140,248,.06) 55%,transparent);filter:blur(20px);animation:cs-breathe 9s ease-in-out infinite}
         .cs-grid{background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 45%,#000 20%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 45%,#000 20%,transparent 70%)}
         .cs-dot{animation:cs-blink 1.6s ease-in-out infinite}
+        .cs-pill{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),inset 0 1px 0 rgba(255,255,255,.08),0 10px 30px -10px rgba(129,140,248,.35);backdrop-filter:blur(10px)}
+        .cs-pill::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(199,210,254,.14) 50%,transparent 70%);transform:translateX(-100%);animation:cs-pill 4s ease-in-out 3.5s infinite}
+        @keyframes cs-pill{0%{transform:translateX(-100%)}45%,100%{transform:translateX(100%)}}
+        .cs-chrome{background:linear-gradient(100deg,#6b7280 0%,#e5e7eb 22%,#9ca3af 40%,#c7d2fe 55%,#f9fafb 70%,#6b7280 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:cs-chrome 7s ease-in-out infinite}
+        @keyframes cs-chrome{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
         .cs-marquee{animation:cs-marquee 40s linear infinite}
         @keyframes cs-breathe{0%,100%{opacity:.8;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
         @keyframes cs-blink{0%,100%{opacity:1}50%{opacity:.25}}
