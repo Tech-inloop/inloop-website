@@ -1,16 +1,27 @@
 "use client";
 
 // Under-construction homepage: the chrome infinity mark assembles from particles (ParticleLogo). Covers the header / footer until the site is live.
-import { useEffect } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { SOCIALS } from "@/components/layout/socials";
 import ParticleLogo from "@/components/ParticleLogo";
+import LeadForm from "@/components/LeadForm";
 
 const EASE = [0.16, 1, 0.3, 1];
 
 const WORDS = ["Branding", "Content", "Production", "Performance", "Websites", "Strategy"];
 
 export default function ComingSoon() {
+  const [formOpen, setFormOpen] = useState(false);
+
+  // Esc closes the enquiry popup
+  useEffect(() => {
+    if (!formOpen) return;
+    const onKey = (e) => e.key === "Escape" && setFormOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [formOpen]);
+
   // The page is one screen: no scrolling into the (hidden) footer
   useEffect(() => {
     const html = document.documentElement;
@@ -103,19 +114,30 @@ export default function ComingSoon() {
           transition={{ duration: 1, ease: EASE, delay: 2.9 }}
           className="mt-8 flex flex-wrap items-center justify-center gap-3 md:mt-10 md:justify-start"
         >
-          {SOCIALS.map(({ label, href, Icon }) => (
-            <a
-              key={label}
-              href={href}
-              {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
-              className={`inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm transition duration-300 ${
-                label === "Email" ? "bg-white text-black hover:bg-white/85" : "border border-white/15 text-white/80 hover:border-white/40 hover:text-white"
-              }`}
-            >
-              <Icon className="h-4 w-4" />
-              {label === "Email" ? "Get in touch" : label}
-            </a>
-          ))}
+          {SOCIALS.map(({ label, href, Icon }) =>
+            label === "Email" ? (
+              // "Get in touch" opens the enquiry form (same as the full site's contact form)
+              <button
+                key={label}
+                type="button"
+                onClick={() => setFormOpen(true)}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-5 py-3 text-sm text-black transition duration-300 hover:bg-white/85"
+              >
+                <Icon className="h-4 w-4" />
+                Get in touch
+              </button>
+            ) : (
+              <a
+                key={label}
+                href={href}
+                {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm text-white/80 transition duration-300 hover:border-white/40 hover:text-white"
+              >
+                <Icon className="h-4 w-4" />
+                {label}
+              </a>
+            )
+          )}
         </motion.div>
         </div>
       </div>
@@ -136,6 +158,48 @@ export default function ComingSoon() {
           ))}
         </div>
       </motion.div>
+
+      {/* enquiry popup */}
+      <AnimatePresence>
+        {formOpen && (
+          <motion.div
+            key="lead"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="fixed inset-0 z-[130] flex items-end justify-center bg-black/70 backdrop-blur-md md:items-center md:p-6"
+            onClick={() => setFormOpen(false)}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Get in touch"
+          >
+            <motion.div
+              initial={{ y: 40, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: 40, opacity: 0 }}
+              transition={{ duration: 0.5, ease: EASE }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-h-[92vh] w-full max-w-[760px] overflow-y-auto rounded-t-3xl border border-white/10 bg-[#0a0a0a] px-6 pb-10 pt-8 text-left md:rounded-3xl md:px-12 md:pb-12 md:pt-10"
+            >
+              <button
+                type="button"
+                onClick={() => setFormOpen(false)}
+                aria-label="Close"
+                className="absolute right-4 top-4 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/15 text-white/70 transition hover:border-white/40 hover:text-white md:right-6 md:top-6"
+              >
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6 6 18" />
+                </svg>
+              </button>
+              <p className="text-[10px] uppercase tracking-[0.25em] text-[var(--brand)]">Get in touch</p>
+              <h2 className="mt-3 text-[28px] font-medium leading-tight tracking-[-0.03em] md:text-[36px]">Tell us about your brand</h2>
+              <p className="mt-2 text-[14px] font-light text-white/50">Most engagements begin within a week of enquiry.</p>
+              <LeadForm className="mt-10" />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <style>{`
         .cs-glow{background:radial-gradient(closest-side,rgba(129,140,248,.22),rgba(129,140,248,.06) 55%,transparent);filter:blur(20px);animation:cs-breathe 9s ease-in-out infinite}

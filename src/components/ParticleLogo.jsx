@@ -38,6 +38,7 @@ export default function ParticleLogo({ className = "" }) {
       const off = document.createElement("canvas");
       off.width = Math.round(lw);
       off.height = Math.round(lh);
+      if (!off.width || !off.height) return; // not laid out yet (hidden tab / zero size) — the resize handler sets it up later
       const o = off.getContext("2d", { willReadFrequently: true });
       o.drawImage(img, 0, 0, off.width, off.height);
       const data = o.getImageData(0, 0, off.width, off.height).data;
