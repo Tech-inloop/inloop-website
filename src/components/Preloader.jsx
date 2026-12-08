@@ -1,98 +1,109 @@
 "use client";
 
-// Intro: the Inloop ∞ assembles from particles (same motion graphic as the coming-soon page) while the
-// count runs to 100, then the particles burst outward and the screen fades onto the site.
+// Intro: huge words rise through a mask one after another (Brands → Stories → Growth), then INLOOP —
+// and the wordmark shrinks and flies to where the page's own logo sits, so the hand-off is seamless.
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence, animate } from "framer-motion";
-import ParticleLogo from "@/components/ParticleLogo";
+import { motion, AnimatePresence } from "framer-motion";
 
-// Runs once per full page load (the root layout never remounts on client navigation)
+const WORDS = [
+  { t: "Brands", cls: "text-white" },
+  { t: "Stories", cls: "text-transparent [-webkit-text-stroke:2px_#fff]" },
+  { t: "Growth", cls: "lt-chrome" },
+];
+const HOLD = 520; // ms per word
+const MASK = [0.76, 0, 0.24, 1];
+const RATIO = 1656 / 324; // wordmark aspect
+
+// where the page's wordmark lives (the coming-soon header) — falls back to the top-left corner
+function target() {
+  const el = document.querySelector('.cs header img[src*="inloop-wordmark"]');
+  if (el) {
+    const r = el.getBoundingClientRect();
+    const head = el.closest("header");
+    const dy = head ? new DOMMatrix(getComputedStyle(head).transform).m42 : 0; // undo its entrance offset
+    return { left: r.left, top: r.top - dy, width: r.width };
+  }
+  const md = window.innerWidth >= 768;
+  return { left: md ? 48 : 20, top: md ? 34 : 22, width: (md ? 24 : 20) * RATIO };
+}
+
 export default function Preloader() {
-  const [count, setCount] = useState(0);
-  const [burst, setBurst] = useState(false);
+  const [step, setStep] = useState(0); // 0..2 words, 3 = wordmark
+  const [fly, setFly] = useState(null); // {from, to} once the wordmark leaves
   const [done, setDone] = useState(false);
 
   useEffect(() => {
-    const controls = animate(0, 100, {
-      duration: 2.6,
-      ease: [0.33, 0, 0.2, 1],
-      onUpdate: (v) => setCount(Math.round(v)),
-      onComplete: () => {
-        setBurst(true);
-        setTimeout(() => setDone(true), 700);
-      },
-    });
-    // Safety net: never let the loader block the site
-    const fallback = setTimeout(() => setDone(true), 4500);
-    return () => {
-      controls.stop();
-      clearTimeout(fallback);
-    };
+    const ids = [];
+    WORDS.forEach((_, i) => ids.push(setTimeout(() => setStep(i + 1), 250 + HOLD * (i + 1))));
+    const atMark = 250 + HOLD * (WORDS.length + 1);
+    ids.push(
+      setTimeout(() => {
+        const w = Math.min(window.innerWidth * 0.7, 820);
+        setFly({ from: { left: (window.innerWidth - w) / 2, top: (window.innerHeight - w / RATIO) / 2, width: w }, to: target() });
+      }, atMark + 450)
+    );
+    ids.push(setTimeout(() => setDone(true), atMark + 450 + 1000));
+    return () => ids.forEach(clearTimeout);
   }, []);
+
+  const word = WORDS[step];
 
   return (
     <AnimatePresence>
       {!done && (
         <motion.div
-          key="preloader"
+          key="loader"
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
-          className="fixed inset-0 z-[300] flex flex-col items-center justify-center overflow-hidden bg-[#000000]"
+          transition={{ duration: 0.45 }}
+          className="fixed inset-0 z-[300] overflow-hidden bg-[#000000]"
         >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-1/2 h-[60vmin] w-[90vmin] -translate-x-1/2 -translate-y-1/2 rounded-full"
-            style={{ background: "radial-gradient(closest-side, rgba(129,140,248,.22), transparent)", filter: "blur(30px)", opacity: 0.3 + count / 140 }}
-          />
-          {/* full-screen canvas: particles fly in from, and burst out to, the whole screen */}
-          <div className="absolute inset-0">
-            <ParticleLogo intro burst={burst} maxLogo={Math.min(typeof window === "undefined" ? 620 : window.innerWidth * 0.82, 620)} />
-          </div>
-          {/* shockwave as the particles burst */}
-          {burst && (
-            <>
-              <motion.div
-                aria-hidden="true"
-                initial={{ scale: 0.2, opacity: 0.7 }}
-                animate={{ scale: 3.2, opacity: 0 }}
-                transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.17 }}
-                className="pointer-events-none absolute left-1/2 top-1/2 -ml-[20vmin] -mt-[20vmin] h-[40vmin] w-[40vmin] rounded-full border border-[#c7d2fe]/50 shadow-[0_0_60px_rgba(129,140,248,.35),inset_0_0_60px_rgba(129,140,248,.25)]"
-              />
-              <motion.div
-                aria-hidden="true"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: [0, 0.35, 0] }}
-                transition={{ duration: 0.6, delay: 0.15, times: [0, 0.2, 1] }}
-                className="pointer-events-none absolute inset-0"
-                style={{ background: "radial-gradient(circle at center, rgba(199,210,254,.5), transparent 55%)" }}
-              />
-            </>
+          {/* the big words — each in its own mask, so the outgoing and incoming word never overlap */}
+          <AnimatePresence>
+            {word && (
+              <div key={word.t} className="absolute inset-0 flex items-center justify-center">
+                <div className="overflow-hidden pb-[0.06em]">
+                  <motion.div
+                    initial={{ y: "105%" }}
+                    animate={{ y: 0 }}
+                    exit={{ y: "-105%" }}
+                    transition={{ duration: 0.5, ease: MASK }}
+                    className={`text-[clamp(64px,19vw,300px)] font-medium uppercase leading-[0.9] tracking-[-0.05em] ${word.cls}`}
+                  >
+                    {word.t}
+                  </motion.div>
+                </div>
+              </div>
+            )}
+          </AnimatePresence>
+
+          {/* INLOOP: rises in at the centre, then flies to the logo spot */}
+          {step >= WORDS.length && (
+            <div className={fly ? "" : "absolute inset-0 flex items-center justify-center"}>
+              <div className={fly ? "" : "overflow-hidden"}>
+                <motion.img
+                  src="/images/inloop-wordmark.svg"
+                  alt=""
+                  initial={{ y: "110%" }}
+                  animate={fly ? { left: fly.to.left, top: fly.to.top, width: fly.to.width, y: 0 } : { y: 0 }}
+                  transition={fly ? { duration: 0.95, ease: [0.83, 0, 0.17, 1] } : { duration: 0.6, ease: MASK, delay: 0.3 }}
+                  style={fly ? { position: "fixed", left: fly.from.left, top: fly.from.top, width: fly.from.width } : undefined}
+                  className={fly ? "h-auto" : "w-[min(70vw,820px)]"}
+                />
+              </div>
+            </div>
           )}
 
-          <motion.img
-            src="/images/inloop-wordmark.svg"
-            alt=""
-            initial={{ opacity: 0, y: 12, filter: "blur(6px)" }}
-            animate={burst ? { opacity: 0, y: -8, filter: "blur(6px)" } : count > 60 ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute left-1/2 top-1/2 mt-[min(22vw,190px)] h-5 w-auto -translate-x-1/2 md:h-6"
-          />
-
           <motion.div
-            animate={{ opacity: burst ? 0 : 1 }}
-            transition={{ duration: 0.3 }}
-            className="absolute bottom-8 left-5 right-5 flex items-end justify-between md:bottom-10 md:left-12 md:right-12"
+            animate={{ opacity: fly ? 0 : 1 }}
+            className="absolute bottom-8 left-5 right-5 flex justify-between text-[10px] uppercase tracking-[0.3em] text-white/40 md:bottom-10 md:left-12 md:right-12"
           >
-            <span className="text-[10px] uppercase tracking-[0.3em] text-white/40">Creative Agency</span>
-            <span className="font-light tabular-nums tracking-[-0.04em] text-white">
-              <span className="text-5xl md:text-6xl">{String(count).padStart(2, "0")}</span>
-              <span className="ml-1 text-lg text-white/40 md:text-xl">%</span>
-            </span>
+            <span>Inloop Media</span>
+            <span>Creative Agency</span>
           </motion.div>
-          {/* hairline progress */}
-          <motion.div animate={{ opacity: burst ? 0 : 1 }} className="absolute inset-x-0 bottom-0 h-px bg-white/10">
-            <div className="h-full bg-gradient-to-r from-transparent via-[#a5b4fc] to-white" style={{ width: `${count}%` }} />
-          </motion.div>
+
+          <style>{`
+            .lt-chrome{background:linear-gradient(100deg,#6b7280 0%,#e5e7eb 25%,#a5b4fc 50%,#f9fafb 70%,#6b7280 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+          `}</style>
         </motion.div>
       )}
     </AnimatePresence>
