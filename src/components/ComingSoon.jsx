@@ -9,8 +9,6 @@ import LeadForm from "@/components/LeadForm";
 
 const EASE = [0.16, 1, 0.3, 1];
 
-const WORDS = ["Branding", "Content", "Production", "Performance", "Websites", "Strategy"];
-
 export default function ComingSoon() {
   const [formOpen, setFormOpen] = useState(false);
 
@@ -35,7 +33,7 @@ export default function ComingSoon() {
   return (
     <section className="cs fixed inset-0 z-[120] overflow-hidden bg-[#000000] text-white">
       {/* ground: drifting glow + faint grid + grain */}
-      <div aria-hidden="true" className="cs-glow absolute left-1/2 top-[42%] md:left-[72%] md:top-1/2 h-[70vmin] w-[110vmin] -translate-x-1/2 -translate-y-1/2 rounded-full" />
+      <div aria-hidden="true" className="cs-glow absolute left-1/2 top-[30%] h-[70vmin] w-[110vmin] rounded-full md:left-[72%] md:top-1/2 md:h-[80vmin] md:w-[80vmin]" />
       <div aria-hidden="true" className="cs-grid absolute inset-0" />
 
       {/* top bar */}
@@ -54,13 +52,13 @@ export default function ComingSoon() {
       </motion.header>
 
       {/* mobile: mark on top, text below (centred) · desktop: text left, the mark large on the right */}
-      <div className="relative mx-auto flex h-full max-w-[1440px] flex-col items-center justify-center px-5 text-center md:grid md:grid-cols-[1.05fr_1fr] md:items-center md:gap-6 md:px-12 md:text-left lg:px-20">
+      <div className="relative mx-auto flex h-full max-w-[1680px] flex-col items-center justify-center px-5 text-center md:grid md:grid-cols-2 md:items-center md:gap-4 md:px-12 md:text-left lg:px-20 xl:px-28">
         {/* the mark, as particles */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 1.9 }}
-          className="relative -my-[6%] aspect-[16/9] w-[min(96vw,680px)] md:order-2 md:my-0 md:w-[118%] md:max-w-none md:justify-self-center"
+          className="relative -my-[6%] aspect-[16/9] w-[min(96vw,680px)] md:order-2 md:my-0 md:w-[128%] md:max-w-none md:justify-self-center"
         >
           <ParticleLogo />
         </motion.div>
@@ -142,21 +140,15 @@ export default function ComingSoon() {
         </div>
       </div>
 
-      {/* bottom: what we do, on a slow loop */}
+      {/* bottom: a quiet footer line */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1.2, delay: 3.1 }}
-        className="absolute inset-x-0 bottom-0 border-t border-white/10 py-4"
-        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 flex items-center justify-between px-5 py-5 text-[10px] uppercase tracking-[0.25em] text-white/30 md:px-12 md:py-8"
       >
-        <div className="cs-marquee flex w-max gap-10 whitespace-nowrap text-[11px] uppercase tracking-[0.3em] text-white/35">
-          {[...WORDS, ...WORDS, ...WORDS, ...WORDS].map((w, i) => (
-            <span key={i} className="flex items-center gap-10">
-              {w} <span className="text-[var(--brand)]">∞</span>
-            </span>
-          ))}
-        </div>
+        <span>© {new Date().getFullYear()} Inloop Media</span>
+        <span>Noida · India</span>
       </motion.div>
 
       {/* enquiry popup */}
@@ -203,17 +195,15 @@ export default function ComingSoon() {
 
       <style>{`
         .cs-glow{background:radial-gradient(closest-side,rgba(129,140,248,.22),rgba(129,140,248,.06) 55%,transparent);filter:blur(20px);animation:cs-breathe 9s ease-in-out infinite}
-        .cs-grid{background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 45%,#000 20%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 45%,#000 20%,transparent 70%)}
+        .cs-grid{background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 70% 50%,#000 10%,transparent 60%);-webkit-mask-image:radial-gradient(ellipse at 70% 50%,#000 10%,transparent 60%)}
         .cs-dot{animation:cs-blink 1.6s ease-in-out infinite}
         .cs-pill{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),inset 0 1px 0 rgba(255,255,255,.08),0 10px 30px -10px rgba(129,140,248,.35);backdrop-filter:blur(10px)}
         .cs-pill::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(199,210,254,.14) 50%,transparent 70%);transform:translateX(-100%);animation:cs-pill 4s ease-in-out 3.5s infinite}
         @keyframes cs-pill{0%{transform:translateX(-100%)}45%,100%{transform:translateX(100%)}}
         .cs-chrome{background:linear-gradient(100deg,#6b7280 0%,#e5e7eb 22%,#9ca3af 40%,#c7d2fe 55%,#f9fafb 70%,#6b7280 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:cs-chrome 7s ease-in-out infinite}
         @keyframes cs-chrome{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
-        .cs-marquee{animation:cs-marquee 40s linear infinite}
         @keyframes cs-breathe{0%,100%{opacity:.8;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
         @keyframes cs-blink{0%,100%{opacity:1}50%{opacity:.25}}
-        @keyframes cs-marquee{to{transform:translateX(-50%)}}
         @media (prefers-reduced-motion:reduce){.cs *{animation:none!important}}
       `}</style>
     </section>
