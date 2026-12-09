@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { SOCIALS } from "@/components/layout/socials";
-import ParticleLogo from "@/components/ParticleLogo";
+import BrandFilm from "@/components/BrandFilm";
 import LeadForm from "@/components/LeadForm";
 
 const EASE = [0.16, 1, 0.3, 1];
@@ -52,15 +52,15 @@ export default function ComingSoon() {
       </motion.header>
 
       {/* mobile: mark on top, text below (centred) · desktop: text left, the mark large on the right */}
-      <div className="relative mx-auto flex h-full max-w-[1680px] flex-col items-center justify-center px-5 text-center md:grid md:grid-cols-2 md:items-center md:gap-4 md:px-12 md:text-left lg:px-20 xl:px-28">
-        {/* the mark, as particles */}
+      <div className="relative mx-auto flex h-full max-w-[1680px] flex-col items-center justify-center px-5 text-center md:grid md:grid-cols-[1fr_1.15fr] md:items-center md:gap-12 md:px-12 md:text-left lg:px-20 xl:px-28">
+        {/* the brand film (kinetic type, made in code) */}
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 1.9 }}
-          className="relative -my-[6%] aspect-[16/9] w-[min(96vw,680px)] md:order-2 md:my-0 md:w-[128%] md:max-w-none md:justify-self-center"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: EASE, delay: 1.9 }}
+          className="relative mt-14 w-[min(58vw,240px)] md:order-2 md:mt-0 md:w-full"
         >
-          <ParticleLogo />
+          <BrandFilm className="aspect-square w-full rounded-[22px] md:aspect-auto md:h-[74vh] md:rounded-[28px]" />
         </motion.div>
 
         <div className="flex flex-col items-center md:order-1 md:items-start">
@@ -82,7 +82,7 @@ export default function ComingSoon() {
         </motion.div>
 
         {/* headline: two deliberate lines, each rising out of a mask */}
-        <h1 className="mt-6 text-[44px] font-medium leading-[0.98] tracking-[-0.045em] md:mt-8 md:whitespace-nowrap md:text-[clamp(48px,5.8vw,104px)]">
+        <h1 className="mt-6 text-[44px] font-medium leading-[0.98] tracking-[-0.045em] md:mt-8 md:whitespace-nowrap md:text-[clamp(40px,4.4vw,88px)]">
           {["Something new is", "in the loop"].map((line, i) => (
             <span key={line} className="block overflow-hidden pb-[0.08em]">
               <motion.span
