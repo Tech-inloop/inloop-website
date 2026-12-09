@@ -22,12 +22,10 @@ const EASE = [0.16, 1, 0.3, 1];
 
 export function BrandMark({ size = "nav" }) {
   return (
-    <span className="flex items-center gap-2.5">
+    // The INLOOP wordmark — the same mark the intro loader lands on (data-brand-mark), so the hand-off is seamless
+    <span className="flex items-center">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/images/hero-logo.webp" alt="Inloop" className={size === "nav" ? "w-[44px] h-auto" : "w-[56px] h-auto"} />
-      <span className={`${size === "nav" ? "text-[19px]" : "text-[22px]"} font-semibold tracking-tight leading-none whitespace-nowrap`}>
-        <span className="text-white">inloop</span> <span className="text-white/55">media</span>
-      </span>
+      <img data-brand-mark src="/images/inloop-wordmark.svg" alt="Inloop Media" className={size === "nav" ? "h-5 w-auto md:h-6" : "h-7 w-auto"} />
     </span>
   );
 }

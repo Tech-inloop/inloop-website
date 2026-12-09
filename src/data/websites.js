@@ -2,8 +2,8 @@
 //   img   the first screen;  full  the whole page (scrolls inside the card);  did  what we did on it
 
 export const WEBSITES = [
-  { name: "Transform", category: "Performance energy drink · D2C store", url: "https://transform-demo-delta.vercel.app/", img: "/images/websites/transform.webp", full: "/images/websites/full/transform.webp", did: ["UI/UX design", "Development", "D2C store", "Product storytelling"] },
-  { name: "House of Rayve", category: "Eyewear · E-commerce", url: "https://house-of-rayve-website.vercel.app/", img: "/images/websites/rayve.webp", full: "/images/websites/full/rayve.webp", did: ["UI/UX design", "Development", "E-commerce", "Try-on experience"] },
+  { name: "Transform", category: "Performance energy drink · D2C store", url: "https://www.drinktransform.com/", img: "/images/websites/transform.webp", full: "/images/websites/full/transform.webp", did: ["UI/UX design", "Development", "D2C store", "Product storytelling"] },
+  { name: "House of Rayve", category: "Eyewear · E-commerce", url: "https://www.houseofrayve.com/", img: "/images/websites/rayve.webp", full: "/images/websites/full/rayve.webp", did: ["UI/UX design", "Development", "E-commerce", "Try-on experience"] },
   { name: "Monèshrey", category: "Beauty & cosmetics · E-commerce", url: "https://moneshrey-inloop.vercel.app/", img: "/images/websites/monshrey.webp", full: "/images/websites/full/monshrey.webp", did: ["Brand website", "E-commerce", "Shade finder", "Development"] },
   { name: "Shankara Build Pro", category: "Building materials · Corporate & store", url: "https://www.shankarabuildpro.com/", img: "/images/websites/shankara.webp", full: "/images/websites/full/shankara.webp", did: ["Corporate website", "Investor pages", "Online store", "Development"] },
   { name: "Atmosfere Spaces", category: "Interior design & build · Brand site", url: "https://www.atmosfere.in/spaces", img: "/images/websites/atmosfere-spaces.webp", full: "/images/websites/full/atmosfere-spaces.webp", did: ["Brand website", "Project portfolio", "UI/UX design", "Development"] },

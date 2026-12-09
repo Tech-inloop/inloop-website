@@ -16,7 +16,10 @@ const RATIO = 1656 / 324; // wordmark aspect
 
 // where the page's wordmark lives (the coming-soon header) — falls back to the top-left corner
 function target() {
-  const el = document.querySelector('.cs header img[src*="inloop-wordmark"]');
+  // the coming-soon page's wordmark, else the site header's (the first one that's actually on screen)
+  const shown = (x) => x && x.getBoundingClientRect().width > 0;
+  const cs = document.querySelector('.cs header img[src*="inloop-wordmark"]');
+  const el = shown(cs) ? cs : [...document.querySelectorAll("img[data-brand-mark]")].find(shown);
   if (el) {
     const r = el.getBoundingClientRect();
     const head = el.closest("header");
