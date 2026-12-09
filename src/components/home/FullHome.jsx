@@ -10,7 +10,7 @@ import HomeMethod from "@/components/home/HomeMethod";
 import HomeArticle from "@/components/home/HomeArticle";
 import CTA from "@/components/CTA";
 import { RevealLines, FadeUp } from "@/components/home/SectionHead";
-import BrandFilm from "@/components/BrandFilm";
+import WorkWall from "@/components/WorkWall";
 
 export default function FullHome() {
   return (
@@ -33,7 +33,7 @@ export default function FullHome() {
                 </p>
               </FadeUp>
             </div>
-            <BrandFilm className="mx-auto aspect-[4/5] w-full max-w-[460px] rounded-[28px]" />
+            <WorkWall className="mx-auto aspect-[4/5] w-full max-w-[520px] rounded-[28px]" />
           </div>
         </section>
         <HomeFlipCards />

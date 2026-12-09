@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { SOCIALS } from "@/components/layout/socials";
-import BrandFilm from "@/components/BrandFilm";
+import WorkWall from "@/components/WorkWall";
 import LeadForm from "@/components/LeadForm";
 
 const EASE = [0.16, 1, 0.3, 1];
@@ -41,26 +41,26 @@ export default function ComingSoon() {
         initial={{ opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, ease: EASE, delay: 2.2 }}
-        className="absolute inset-x-0 top-0 flex items-center justify-between px-5 py-5 md:px-12 md:py-8"
+        className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-5 py-5 md:right-1/2 md:px-12 md:py-8"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/images/inloop-wordmark.svg" alt="Inloop Media" className="h-5 w-auto md:h-6" />
-        <span className="flex items-center gap-2 rounded-full border border-white/15 px-3 py-1.5 text-[10px] uppercase tracking-[0.25em] text-white/70">
+        <span className="flex items-center gap-2 rounded-full border border-white/15 px-3 py-1.5 text-[10px] uppercase tracking-[0.25em] text-white/70 md:hidden">
           <span className="cs-dot h-1.5 w-1.5 rounded-full bg-[var(--brand)]" />
           Building
         </span>
       </motion.header>
 
       {/* mobile: mark on top, text below (centred) · desktop: text left, the mark large on the right */}
-      <div className="relative mx-auto flex h-full max-w-[1680px] flex-col items-center justify-center px-5 text-center md:grid md:grid-cols-[1fr_1.15fr] md:items-center md:gap-12 md:px-12 md:text-left lg:px-20 xl:px-28">
-        {/* the brand film (kinetic type, made in code) */}
+      <div className="relative mx-auto flex h-full max-w-[1680px] flex-col items-center justify-center px-5 text-center md:grid md:grid-cols-2 md:items-center md:gap-12 md:px-12 md:text-left lg:px-20 xl:px-28">
+        {/* our work, on a wall that keeps moving */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: EASE, delay: 1.9 }}
-          className="relative mt-14 w-[min(58vw,240px)] md:order-2 md:mt-0 md:w-full"
+          className="relative mt-14 w-[min(58vw,240px)] md:fixed md:inset-y-0 md:right-0 md:z-0 md:order-2 md:mt-0 md:h-full md:w-1/2"
         >
-          <BrandFilm className="aspect-square w-full rounded-[22px] md:aspect-auto md:h-[74vh] md:rounded-[28px]" />
+          <WorkWall className="aspect-square w-full rounded-[22px] md:aspect-auto md:h-full md:rounded-none" />
         </motion.div>
 
         <div className="flex flex-col items-center md:order-1 md:items-start">
@@ -145,7 +145,7 @@ export default function ComingSoon() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1.2, delay: 3.1 }}
-        className="absolute inset-x-0 bottom-0 flex items-center justify-between px-5 py-5 text-[10px] uppercase tracking-[0.25em] text-white/30 md:px-12 md:py-8"
+        className="absolute inset-x-0 bottom-0 flex items-center justify-between px-5 py-5 text-[10px] uppercase tracking-[0.25em] text-white/30 md:right-1/2 md:px-12 md:py-8"
       >
         <span>© {new Date().getFullYear()} Inloop Media</span>
         <span>Noida · India</span>
