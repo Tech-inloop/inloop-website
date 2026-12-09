@@ -96,10 +96,6 @@ export default function Header() {
       >
         <Link href="/" onClick={close} className="flex items-center gap-5 shrink-0">
           <BrandMark />
-          <span className="hidden md:block w-px h-10 bg-white/30" />
-          <span className="hidden md:block text-[10px] font-light leading-[15px] tracking-[2px] uppercase text-white">
-            Creative<br />Agency
-          </span>
         </Link>
 
         <div className="flex items-center gap-2 md:gap-4">
