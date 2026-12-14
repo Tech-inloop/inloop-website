@@ -24,4 +24,4 @@ export const ABOUT_LINE =
   "Inloop Media is a creative and digital marketing agency in Noida, India. We bring branding, content, websites, SEO and performance marketing together for brands built to scale.";
 
 // true = the homepage shows "Coming soon"; false = the full homepage. Every other page is open either way.
-export const COMING_SOON = false;
+export const COMING_SOON = true;
