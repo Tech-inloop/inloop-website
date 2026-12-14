@@ -2,7 +2,7 @@ import { Kicker } from "@/components/gs/Type";
 import { FadeUp, RevealLines } from "@/components/home/SectionHead";
 import LeadForm from "@/components/LeadForm";
 
-/** The contact section: Home, service pages, Work, Noida and Contact (id="form"). */
+/** The contact section of the service, Work and Noida pages. Home and Contact use GetInTouch. */
 export default function CTA({ id = "contact" }) {
   return (
     <section id={id} className="bg-[#000000] py-[100px]">

@@ -60,20 +60,6 @@ function Clip({ reel, index }) {
   );
 }
 
-/** No clip yet: the same three lines, all at once. */
-function Script({ reel }) {
-  return (
-    <dl className="flex flex-col gap-6 bg-[radial-gradient(120%_90%_at_100%_0%,rgba(129,140,248,0.28),transparent_65%)] p-6 md:min-h-[320px] md:p-7">
-      {reel.scenes.map((line, i) => (
-        <div key={STEPS[i]}>
-          <dt className="text-[13px] text-[var(--brand)]">{STEPS[i]}</dt>
-          <dd className={`mt-1 leading-[1.3] text-white ${i ? "text-[16px] font-light" : "text-[22px] font-medium"}`}>{line}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
 export default function HomeReels() {
   return (
     <section id="reels" className="bg-[#000000] pt-[100px] pb-[100px]">
@@ -85,11 +71,11 @@ export default function HomeReels() {
           </p>
         </FadeUp>
 
-        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-12">
+        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {REELS.map((reel, i) => (
-            <FadeUp key={reel.industry} delay={(i % 4) * 0.08} className={reel.src ? "lg:col-span-3" : "lg:col-span-4"}>
+            <FadeUp key={reel.industry} delay={(i % 4) * 0.08}>
               <article className="group flex h-full flex-col overflow-hidden rounded-[18px] border border-white/10 bg-[#0e0e0f] transition-colors duration-500 hover:border-white/25">
-                {reel.src ? <Clip reel={reel} index={i} /> : <Script reel={reel} />}
+                <Clip reel={reel} index={i} />
                 <div className="flex-1 border-t border-white/10 bg-[#16161a] px-5 py-5">
                   <h3 className="text-[18px] font-semibold leading-[1.25] text-white">{reel.industry}</h3>
                   <p className="mt-1.5 text-[14px] leading-[1.45] text-white/60">For {reel.who}</p>

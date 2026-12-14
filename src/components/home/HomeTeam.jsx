@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowLink } from "@/components/gs/Blocks";
+import { RevealLines } from "@/components/home/SectionHead";
 import { sizeOf } from "@/lib/media";
 import { TEAM, COMPANY_LINKEDIN, altOf } from "@/data/team";
 
@@ -11,31 +12,10 @@ export default function HomeTeam() {
   return (
     <section className="relative bg-[#000000] pt-[100px] pb-[100px] overflow-hidden">
       <div className="gs-wrap">
-        <div className="relative">
-          {/* Giant outlined display type behind the team */}
-          <h2 className="pointer-events-none select-none absolute inset-x-0 top-[117px] z-20 text-center leading-[0.9] mix-blend-difference">
-            <motion.span
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1.2, ease: EASE }}
-              className="block text-outline-display text-[16vw] lg:text-[172.8px] font-light uppercase whitespace-nowrap"
-            >
-              The people{" "}
-            </motion.span>
-            <motion.span
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1.2, delay: 0.1, ease: EASE }}
-              className="block text-outline-display text-[16vw] lg:text-[172.8px] font-light uppercase whitespace-nowrap"
-            >
-              in the loop
-            </motion.span>
-          </h2>
-
+        <RevealLines lines={["The people in the loop"]} className="gs-h2" />
+        <div className="relative mt-12">
           {/* Group strip */}
-          <div className="relative z-10 grid grid-cols-3 gap-0 md:h-[546px] pt-[38vw] md:pt-0">
+          <div className="relative z-10 grid grid-cols-3 gap-0 md:h-[546px]">
             {TEAM.map((m, i) => (
               <motion.div
                 key={m.name}

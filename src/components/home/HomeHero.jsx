@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useTransform, useMotionValueEvent } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { ArrowLink, Button } from "@/components/gs/Blocks";
 
 // Function-form transforms keep scroll-linked values on the JS path
 const range = (from, to, a, b) => (v) => a + (b - a) * Math.min(1, Math.max(0, (v - from) / (to - from)));
@@ -22,115 +23,87 @@ export function LogoStrip() {
   );
 }
 
-// Inloop Media brand film with sound. Browsers only allow audible autoplay after a user
-// gesture, so it starts muted if blocked and unmutes on the visitor's first tap/click/key.
-function IntroFilm({ volume, controlsOpacity }) {
-  const ref = useRef(null);
-  const [muted, setMuted] = useState(true);
-  const userChoice = useRef(null); // "on" | "off" once the visitor uses the button
+// The showreel: eleven cuts. A new word lands on every second one. New edit? Update CUTS with the second each cut starts.
+const CUTS = [0, 1.067, 1.967, 2.533, 3.3, 3.967, 5.067, 5.567, 6.567, 7.267, 8.167];
+const WORDS = ["Branding", "Content", "Social", "Websites", "Performance", "Campaigns"];
 
+function Showreel() {
+  const ref = useRef(null);
+  const [word, setWord] = useState(0);
   useEffect(() => {
     const v = ref.current;
-    if (!v) return;
-    v.muted = false;
-    v.play()
-      .then(() => setMuted(false))
-      .catch(() => {
-        v.muted = true;
-        v.play().catch(() => {});
-      });
-
-    const unlock = () => {
-      if (userChoice.current === "off" || !ref.current) return;
-      ref.current.muted = false;
-      ref.current.play().catch(() => {});
-      setMuted(false);
-      remove();
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return v.pause();
+    // starts as the intro loader lifts, and rests while it is off screen
+    let seen = true;
+    let ready = false;
+    let raf = 0;
+    const follow = () => {
+      const cut = CUTS.findLastIndex((t) => v.currentTime >= t - 0.02);
+      setWord(Math.floor(Math.max(0, cut) / 2));
+      raf = requestAnimationFrame(follow);
     };
-    const remove = () => {
-      window.removeEventListener("pointerdown", unlock);
-      window.removeEventListener("keydown", unlock);
-      window.removeEventListener("touchstart", unlock);
+    const go = () => {
+      cancelAnimationFrame(raf);
+      if (!seen || !ready) return v.pause();
+      v.play().catch(() => {});
+      follow();
     };
-    window.addEventListener("pointerdown", unlock);
-    window.addEventListener("keydown", unlock);
-    window.addEventListener("touchstart", unlock);
-    return remove;
+    const id = setTimeout(() => {
+      ready = true;
+      go();
+    }, 3200);
+    const io = new IntersectionObserver(([e]) => {
+      seen = e.isIntersecting;
+      go();
+    });
+    io.observe(v);
+    return () => {
+      clearTimeout(id);
+      cancelAnimationFrame(raf);
+      io.disconnect();
+    };
   }, []);
-
-  // Sound fades out as the rest of the page slides up over the film
-  useMotionValueEvent(volume, "change", (o) => {
-    if (ref.current) ref.current.volume = Math.max(0, Math.min(1, o));
-  });
-
-  const toggle = (e) => {
-    e.stopPropagation();
-    const v = ref.current;
-    if (!v) return;
-    const next = !v.muted;
-    v.muted = next;
-    if (!next) v.play().catch(() => {});
-    userChoice.current = next ? "off" : "on";
-    setMuted(next);
-  };
-
   return (
-    <>
-      <div className="absolute inset-0">
-        <video
-          ref={ref}
-          loop
-          playsInline
-          preload="auto"
-          poster="/images/posters/inloop-hero.webp"
-          className="absolute inset-0 w-full h-full object-cover"
-        >
-          <source src="/videos/inloop-hero-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
-          <source src="/videos/inloop-hero.mp4" type="video/mp4" />
-        </video>
-      </div>
-
-      <motion.button
-        type="button"
-        onPointerDown={(e) => e.stopPropagation()}
-        onClick={toggle}
-        style={{ opacity: controlsOpacity }}
-        aria-label={muted ? "Turn sound on" : "Turn sound off"}
-        className="absolute z-20 right-5 md:right-20 bottom-8 md:bottom-12 flex items-center gap-3 h-10 px-4 rounded-full border border-white/30 bg-black/30 backdrop-blur-md text-[11px] font-light tracking-[1.5px] uppercase text-white hover:border-[var(--brand)] transition-colors cursor-pointer"
-      >
-        <span className="flex items-end gap-[3px] h-3" aria-hidden="true">
-          {[0, 1, 2, 3].map((i) => (
-            <span
-              key={i}
-              className="w-[2px] bg-white rounded-full"
-              style={{
-                height: muted ? "3px" : "100%",
-                animation: muted ? "none" : `sound-bar 0.9s ${i * 0.15}s ease-in-out infinite alternate`,
-              }}
-            />
-          ))}
+    <div aria-hidden="true" className="absolute inset-0">
+      <video ref={ref} muted loop playsInline preload="auto" className="absolute inset-0 h-full w-full object-cover">
+        <source src="/videos/hero-reel-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
+        <source src="/videos/hero-reel.mp4" type="video/mp4" />
+      </video>
+      {/* keeps the white word readable over the brightest shots */}
+      <div className="absolute inset-0 bg-black/45" />
+      <div className="absolute inset-0 flex items-center justify-center">
+        <span className="whitespace-nowrap font-medium leading-none tracking-[-0.06em] text-white" style={{ fontSize: `${168 / Math.max(6.4, WORDS[word].length)}vw` }}>
+          {WORDS[word]}
         </span>
-        {muted ? "Sound on" : "Sound off"}
-      </motion.button>
-    </>
+      </div>
+    </div>
   );
 }
 
+/** The hero: the film full screen, the words at its foot. It stays pinned while the page slides up over it. */
 export default function HomeHero() {
   const { scrollY } = useScroll();
-  // The film stays pinned while the rest of the page slides up over it
-  const volume = useTransform(scrollY, range(700, 1500, 1, 0));
-  const controlsOp = useTransform(scrollY, range(900, 1300, 1, 0));
+  const words = useTransform(scrollY, range(80, 480, 1, 0));
+  const lift = useTransform(scrollY, range(80, 480, 0, -50));
 
   return (
-    <>
-      <section className="relative h-[2200px] bg-[#000000]">
-        <div className="sticky top-0 h-[100svh] overflow-hidden">
-          {/* Inloop Media brand film — the only visual in the hero */}
-          <IntroFilm volume={volume} controlsOpacity={controlsOp} />
-          <h1 className="sr-only">Inloop Media, a creative marketing agency in India</h1>
-        </div>
-      </section>
-    </>
+    <section className="relative h-[calc(100svh+700px)] bg-[#000000]">
+      <div className="sticky top-0 h-[100svh] min-h-[600px] overflow-hidden">
+        <Showreel />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[150px] bg-gradient-to-b from-black/70 to-transparent" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[32%] bg-gradient-to-t from-black via-black/60 to-transparent" />
+        <motion.div style={{ opacity: words, y: lift }} className="absolute inset-x-0 bottom-0 z-10 pb-8 md:pb-12">
+          <div className="gs-wrap flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-12">
+            <h1 className="max-w-[360px] text-balance text-[19px] font-medium leading-[1.3] text-white md:text-[22px]">
+              Inloop Media, a creative marketing agency in India
+            </h1>
+            <div className="flex shrink-0 flex-wrap items-center gap-x-7 gap-y-4">
+              <Button href="#contact">Share a brief with us</Button>
+              <ArrowLink href="/work">See our work</ArrowLink>
+            </div>
+          </div>
+        </motion.div>
+      </div>
+    </section>
   );
 }

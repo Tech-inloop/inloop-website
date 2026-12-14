@@ -13,12 +13,6 @@ export const HOME_SERVICES = [
   { t: "Integrated campaign marketing", d: "Campaigns built around one big idea and run across digital, influencers, on-ground and traditional media. Every channel tells the same story and is measured against the same goal.", cta: "Explore campaign marketing", href: "/services/campaigns" },
 ];
 
-export const METHOD = [
-  { t: "Systems over guesswork", d: "Every engagement starts with a 48-hour deep dive into your brand, numbers, audience and competitors. We find the real business problem before we talk about creative." },
-  { t: "Human-led, always", d: "Strategists read the data and set direction. Creators produce and test at scale. Optimisers watch performance live, so every touchpoint stays sharp and on-brand." },
-  { t: "Built to scale", d: "One team, one plan, one dashboard. Weekly optimisation and reporting mean we double down on what converts, so growth compounds." },
-];
-
 export const INDUSTRIES = ["Mobile apps", "Fashion and luxury", "FMCG and health foods", "SaaS", "D2C e-commerce", "Professional services", "Real estate"];
 export const INDUSTRIES_LINE =
   "We have grown brands across seven industries: mobile apps, fashion and luxury, FMCG and health foods, SaaS, D2C e-commerce, professional services and real estate.";

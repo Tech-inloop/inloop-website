@@ -291,11 +291,10 @@
 select.gs-field { appearance: none; padding-right: 32px; cursor: pointer; }
 select.gs-field option { background: #000; color: #fff; }
 
-/* Outlined display type */
-.text-outline-display {
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.35);
-}
+
+/* Swipe rows without a scrollbar */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
 
 /* Arrow-text link */
 .arrow-link {

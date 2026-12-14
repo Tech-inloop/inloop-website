@@ -1,82 +1,97 @@
+"use client";
+
 import Link from "next/link";
-import { EMAIL, PHONES, INSTAGRAM, COMPANY_LINKEDIN } from "@/data/team";
-import { ABOUT_LINE, ADDRESS, DIRECTIONS } from "@/data/site";
-import { MAIN_SERVICES } from "@/data/services";
+import { EMAIL, PHONES } from "@/data/team";
+import { SOCIALS } from "@/components/layout/socials";
 import { BrandMark } from "@/components/layout/Header";
 
-// An item without href has no page yet: it shows as plain text
-const SERVICES = [
-  ...MAIN_SERVICES.map((s) => ({ label: s.footer || s.nav, href: `/services/${s.slug}` })),
-  { label: "CRM", href: "/work#product" },
-  { label: "Automation" },
-];
-const COMPANY = [
-  { label: "About", href: "/about" },
+const SYSTEM = [
+  { label: "Home", href: "/" },
   { label: "Work", href: "/work" },
+  { label: "About", href: "/about" },
   { label: "Careers", href: "/careers" },
   { label: "Insights", href: "/blog" },
   { label: "Contact", href: "/contact" },
-  { label: "Digital marketing agency in Noida", href: "/digital-marketing-agency-noida" },
 ];
-const LEGAL = [{ label: "Privacy policy" }, { label: "Terms" }];
 
-const label = "text-[14px] font-medium text-[var(--brand)]";
-const text = "text-[15px] leading-[1.55] text-white";
-const link = `${text} transition-colors hover:text-[var(--brand)]`;
+const CAPABILITIES = [
+  { label: "Branding", href: "/services/branding" },
+  { label: "Social Media", href: "/services/social-media" },
+  { label: "Content", href: "/services/content" },
+  { label: "Website & Tech", href: "/services/website" },
+  { label: "Performance", href: "/services/performance" },
+  { label: "SEO", href: "/services/seo" },
+  { label: "Creative Studio", href: "/services/creative-studio" },
+];
 
-const Item = ({ l, className = link }) => (l.href ? <Link href={l.href} className={className}>{l.label}</Link> : <span className={className.replace("transition-colors hover:text-[var(--brand)]", "")}>{l.label}</span>);
-
-function List({ title, items }) {
-  return (
-    <div>
-      <div className={label}>{title}</div>
-      <ul className="mt-5 flex list-none flex-col gap-3 p-0">
-        {items.map((l) => <li key={l.label}><Item l={l} /></li>)}
-      </ul>
-    </div>
-  );
-}
+const label = "text-[12px] font-medium leading-[18px] tracking-[0.8px] uppercase text-[var(--brand)]";
+const link = "text-[15px] leading-[22.5px] tracking-[0.6px] text-white hover:text-[var(--brand)] transition-colors";
 
 export default function SystemFooter() {
   return (
-    <footer className="bg-[#000000] pb-10 pt-[100px]">
+    <footer className="bg-[#000000] pt-[100px] pb-10">
       <div className="gs-wrap">
-        <div className="grid grid-cols-1 gap-x-12 gap-y-12 border-t border-white/10 pt-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1.1fr_1fr_1.2fr]">
-          <div>
+        <div className="grid grid-cols-2 lg:grid-cols-[36%_1fr_1fr_236px] gap-y-12">
+          <div className="col-span-2 lg:col-span-1">
             <Link href="/" className="inline-block"><BrandMark size="footer" /></Link>
-            <p className={`${text} mt-7 max-w-[340px] !text-white/80`}>{ABOUT_LINE}</p>
+            <p className="mt-8 max-w-[222px] text-[15px] leading-6 text-white">
+              Strategy, creative, production and performance for brands built to scale.
+            </p>
           </div>
-          <List title="Services" items={SERVICES} />
-          <List title="Company" items={COMPANY} />
-          <div className="flex flex-col gap-9">
-            <div>
-              <div className={label}>Visit us</div>
-              <a href={DIRECTIONS} target="_blank" rel="noopener noreferrer" className={`${link} mt-5 block max-w-[260px]`}>{ADDRESS.line}</a>
-            </div>
-            <div>
-              <div className={label}>Talk to us</div>
-              <ul className="mt-5 flex list-none flex-col gap-2 p-0">
-                <li><a href={`mailto:${EMAIL}`} className={link}>{EMAIL}</a></li>
-                <li><a href={`tel:${PHONES[0].tel}`} className={link}>{PHONES[0].label}</a></li>
-              </ul>
-            </div>
-            <div>
-              <div className={label}>We work with brands</div>
-              <p className={`${text} mt-5`}>across India · global</p>
-            </div>
-            <div>
-              <div className={label}>Follow</div>
-              <p className="mt-5 flex gap-6">
-                <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className={link}>Instagram</a>
-                <a href={COMPANY_LINKEDIN} target="_blank" rel="noopener noreferrer" className={link}>LinkedIn</a>
-              </p>
-            </div>
+
+          <div>
+            <div className={label}>System</div>
+            <ul className="mt-6 flex flex-col gap-4">
+              {SYSTEM.map((l) => (
+                <li key={l.label}><Link href={l.href} className={link}>{l.label}</Link></li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <Link href="/services" className={`${label} block hover:text-white transition-colors`}>Capabilities</Link>
+            <ul className="mt-6 flex flex-col gap-4">
+              {CAPABILITIES.map((l) => (
+                <li key={l.label}><Link href={l.href} className={link}>{l.label}</Link></li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="col-span-2 sm:col-span-1">
+            <div className={label}>Contact</div>
+            <ul className="mt-6 flex flex-col gap-4">
+              <li><a href={`mailto:${EMAIL}`} className={link}>{EMAIL}</a></li>
+              {PHONES.map((p) => (
+                <li key={p.tel}><a href={`tel:${p.tel}`} className={link}>{p.label}</a></li>
+              ))}
+            </ul>
+            <div className={`${label} mt-10`}>Location</div>
+            <p className="mt-6"><Link href="/digital-marketing-agency-noida" className={link}>Noida, Uttar Pradesh, India</Link></p>
+            <div className={`${label} mt-10`}>Markets</div>
+            <p className="mt-6 text-[15px] leading-[22.5px] tracking-[0.6px] text-white">
+              India <span className="text-[var(--brand)] mx-1">{"//"}</span> Global <span className="text-[var(--brand)] mx-1">{"//"}</span> Remote
+            </p>
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col justify-between gap-4 border-t border-white/10 pt-8 text-[13px] text-white/70 sm:flex-row sm:items-center">
-          <p>© 2026 Inloop Media, part of AMS Group. All rights reserved.</p>
-          <p className="flex gap-6 sm:pr-14">{LEGAL.map((l) => <Item key={l.label} l={l} className="transition-colors hover:text-[var(--brand)]" />)}</p>
+        <div className="mt-20 h-px bg-white/10" />
+
+        <div className="mt-20 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-6">
+          <div className="flex items-center gap-7">
+            {SOCIALS.map(({ label: l, href, Icon }) => (
+              <a
+                key={l}
+                href={href}
+                target={href.startsWith("http") ? "_blank" : undefined}
+                rel="noopener noreferrer"
+                aria-label={l}
+                className="text-white hover:text-[var(--brand)] transition-colors"
+              >
+                <Icon className="w-[18px] h-[18px]" />
+              </a>
+            ))}
+          </div>
+          <div className="text-[13px] leading-[19.5px] text-white">© 2026 Inloop Media. All Rights Reserved</div>
         </div>
       </div>
     </footer>

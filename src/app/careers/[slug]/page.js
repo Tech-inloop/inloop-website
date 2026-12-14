@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { RolePage } from "@/components/CareersClient";
+import RolePage from "@/components/RolePage";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd, jobLd, pageMeta } from "@/lib/seo";
 import { ROLES, getRole } from "@/data/careers";

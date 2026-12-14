@@ -21,7 +21,7 @@ export const PRODUCT = {
   title: "Inloop CRM: our agency operating system",
   headline: "One place that tracks everything, from the first enquiry to the final approved post.",
   body: "Most CRMs stop at the sale. Ours runs the whole agency: sales, proposals, content calendars, production, reviews and client sign-off, with every step on record.",
-  url: "https://inloop-crm.vercel.app/",
+  url: "https://inloophub.com/",
   img: "/images/websites/inloop-crm.webp",
   flow: ["Lead", "Discovery call", "Proposal", "Onboarding", "Content calendar", "Task", "Raw shoot", "Review", "Ready for client", "Approved"],
   modules: [

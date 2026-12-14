@@ -1,16 +1,14 @@
 // The full homepage. src/app/page.js shows it once COMING_SOON (src/data/site.js) is off.
 import HomeHero, { LogoStrip } from "@/components/home/HomeHero";
 import HomeIntro from "@/components/home/HomeIntro";
-import HomeServices from "@/components/home/HomeServices";
+import HomeBuild from "@/components/home/HomeBuild";
 import HomeReels from "@/components/home/HomeReels";
-import HomeWork from "@/components/home/HomeWork";
-import HomeIndustries from "@/components/home/HomeIndustries";
-import HomeMethod from "@/components/home/HomeMethod";
+import HomeServices from "@/components/home/HomeServices";
+import IndustriesRing from "@/components/home/IndustriesRing";
+import HomeCrm from "@/components/home/HomeCrm";
 import HomeTeam from "@/components/home/HomeTeam";
-import HomeInsights from "@/components/home/HomeInsights";
-import { Faq } from "@/components/gs/Blocks";
-import CTA from "@/components/CTA";
-import { HOME_FAQS } from "@/data/faq";
+import HomeMethod from "@/components/home/HomeMethod";
+import GetInTouch from "@/components/GetInTouch";
 
 export default function FullHome() {
   return (
@@ -22,15 +20,14 @@ export default function FullHome() {
           <LogoStrip />
         </div>
         <HomeIntro />
-        <HomeServices />
-        <HomeWork />
+        <HomeBuild />
         <HomeReels />
-        <HomeIndustries />
-        <HomeMethod />
+        <HomeServices />
+        <IndustriesRing />
+        <HomeCrm />
         <HomeTeam />
-        <HomeInsights />
-        <Faq title="Frequently asked questions about Inloop Media" items={HOME_FAQS} wrap="gs-wrap" />
-        <CTA />
+        <HomeMethod />
+        <GetInTouch />
       </div>
     </>
   );

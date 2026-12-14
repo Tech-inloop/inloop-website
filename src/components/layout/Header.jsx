@@ -10,13 +10,13 @@ import { EMAIL, PHONES } from "@/data/team";
 import { SOCIALS } from "@/components/layout/socials";
 
 const MENU_LINKS = [
-  { name: "Services", path: "/services", dropdown: true },
   { name: "Work", path: "/work" },
-  { name: "About", path: "/about" },
-  { name: "Insights", path: "/blog" },
+  { name: "Services", dropdown: true },
+  { name: "About Us", path: "/about" },
   { name: "Careers", path: "/careers" },
+  { name: "Contact Us", path: "/contact" },
+  { name: "Insights", path: "/blog" },
 ];
-const PROPOSAL = "/contact#form";
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -98,35 +98,12 @@ export default function Header() {
           <BrandMark />
         </Link>
 
-        {/* Desktop: every page one click away. The services list opens on hover or keyboard focus. */}
-        <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
-          {MENU_LINKS.map((l) => {
-            const here = pathname === l.path || pathname.startsWith(`${l.path}/`);
-            const cls = `text-[15px] transition-colors hover:text-[var(--brand)] ${here ? "text-[var(--brand)]" : "text-white"}`;
-            if (!l.dropdown) return <Link key={l.name} href={l.path} className={cls}>{l.name}</Link>;
-            return (
-              <div key={l.name} className="group/menu relative">
-                <Link href={l.path} aria-haspopup="true" className={`${cls} flex items-center gap-1.5 py-3`}>
-                  {l.name}
-                  <svg viewBox="0 0 12 12" className="h-2.5 w-2.5 transition-transform duration-300 group-hover/menu:rotate-180" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4" /></svg>
-                </Link>
-                <div className="invisible absolute left-1/2 top-full w-[310px] -translate-x-1/2 translate-y-1 pt-2 opacity-0 transition-all duration-200 group-focus-within/menu:visible group-focus-within/menu:translate-y-0 group-focus-within/menu:opacity-100 group-hover/menu:visible group-hover/menu:translate-y-0 group-hover/menu:opacity-100">
-                  <ul className="list-none rounded-2xl border border-white/12 bg-[#0c0c0f] p-2 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)]">
-                    {MAIN_SERVICES.map((sv) => (
-                      <li key={sv.slug}>
-                        <Link href={`/services/${sv.slug}`} onClick={(e) => e.currentTarget.blur()} className="block rounded-xl px-4 py-2.5 text-[15px] text-white transition-colors hover:bg-white/[0.07] hover:text-[var(--brand)]">{sv.nav}</Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            );
-          })}
-        </nav>
-
-        <div className="flex items-center gap-3">
-          <Link href={PROPOSAL} onClick={close} className="liquid-btn liquid-btn-white hidden sm:inline-flex">
-            <span>Get a proposal</span>
+        <div className="flex items-center gap-2 md:gap-4">
+          <Link href="/contact" onClick={close} className="liquid-btn liquid-btn-white liquid-btn-nav hidden md:inline-flex">
+            <span>Contact Us</span>
+          </Link>
+          <Link href="/careers" onClick={close} className="liquid-btn liquid-btn-ghost liquid-btn-nav hidden md:inline-flex">
+            <span>Careers</span>
           </Link>
           <button
             type="button"
@@ -135,7 +112,7 @@ export default function Header() {
             onMouseLeave={() => setHover(false)}
             aria-label={isOpen ? "Close menu" : "Open menu"}
             aria-expanded={isOpen}
-            className="relative h-8 w-8 cursor-pointer lg:hidden"
+            className="relative w-8 h-8 cursor-pointer"
           >
             <span className={bar(1)} />
             <span className={bar(2)} />
@@ -213,7 +190,6 @@ export default function Header() {
                     )}
                   </motion.div>
                 ))}
-                <Link href={PROPOSAL} onClick={close} className="liquid-btn liquid-btn-white mt-4"><span>Get a proposal</span></Link>
               </nav>
 
               <div className="hidden md:block w-px self-stretch bg-white/10 my-10" />
@@ -224,7 +200,7 @@ export default function Header() {
                 exit={{ opacity: 0, y: 20, transition: { duration: 0.3, delay: 0.1 } }}
                 className="flex flex-col gap-4 md:pl-24"
               >
-                <div className="text-[14px] tracking-[0.3px] text-[var(--brand)]">Talk to us</div>
+                <div className="text-[14px] tracking-[0.3px] text-[var(--brand)]">Follow Us</div>
                 <a href={`mailto:${EMAIL}`} className="text-[14px] font-light text-white hover:text-[var(--brand)] transition-colors">{EMAIL}</a>
                 {PHONES.map((p) => (
                   <a key={p.tel} href={`tel:${p.tel}`} className="text-[14px] font-light text-white hover:text-[var(--brand)] transition-colors">{p.label}</a>
