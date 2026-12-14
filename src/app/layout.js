@@ -7,6 +7,9 @@ import LenisProvider from "@/components/LenisProvider";
 import CustomCursor from "@/components/CustomCursor";
 import Preloader from "@/components/Preloader";
 import BackToTop from "@/components/BackToTop";
+import JsonLd from "@/components/JsonLd";
+import { SITE_URL } from "@/data/site";
+import { organizationLd, websiteLd } from "@/lib/seo";
 
 // Overused Grotesk (SIL OFL 1.1, see src/fonts/OverusedGrotesk-LICENSE.txt)
 const overused = localFont({
@@ -23,8 +26,9 @@ const playfair = Playfair_Display({
 });
 
 export const metadata = {
-  title: "Inloop Media — Creative Agency",
-  description: "Inloop Media is a creative agency combining branding, content, production and performance marketing to grow modern brands.",
+  metadataBase: new URL(SITE_URL),
+  title: "Creative Marketing Agency in India | Inloop Media",
+  description: "Inloop Media is a creative and digital marketing agency in India. Branding, social media, websites, SEO and performance marketing for growing brands.",
 };
 
 export default function RootLayout({ children }) {
@@ -34,6 +38,7 @@ export default function RootLayout({ children }) {
       className={`${overused.variable} ${playfair.variable} dark antialiased`}
     >
       <body className="min-h-screen flex flex-col bg-[#000000] text-white font-sans selection:bg-white selection:text-black">
+        <JsonLd data={[organizationLd, websiteLd]} />
         <LenisProvider>
           <CustomCursor />
           <Preloader />

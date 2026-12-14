@@ -3,22 +3,40 @@
 // The website enquiry form (→ /api/lead → Google Sheet + Inloop CRM). Used by the CTA section and the coming-soon popup.
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { SERVICES } from "@/data/services";
-import { EMAIL } from "@/data/team";
+import { EMAIL, PHONES } from "@/data/team";
 
 const EASE = [0.16, 1, 0.3, 1];
 
-const BUDGETS = ["Under ₹50K / month", "₹50K to ₹2L / month", "₹2L to ₹5L / month", "₹5L+ / month", "Not sure yet"];
+// [what the visitor reads, the name the CRM knows it by] — keep the second one the same as SERVICES / BUDGETS in the CRM
+const NEEDS = [
+  ["Branding & identity", "Brand Strategy & Identity"],
+  ["Social media marketing", "Social Media Management"],
+  ["Content creation & UGC", "Content Creation"],
+  ["Creative studio", "AI-Powered Creative"],
+  ["Website design & development", "Website Design & Development"],
+  ["Performance marketing (Meta & Google ads)", "Performance & Paid Media"],
+  ["SEO", "SEO & Search"],
+  ["Influencer & creator marketing", "Influencer Marketing"],
+  ["Strategic PR & communications", "Strategic PR & Comms"],
+  ["E-commerce growth", "E-commerce Growth"],
+  ["Not sure yet, recommend something", "Not sure / open to recommendation"],
+];
+const BUDGETS = [
+  ["Under ₹50K", "Under ₹50K / month"],
+  ["₹50K–₹2L", "₹50K to ₹2L / month"],
+  ["₹2L–₹5L", "₹2L to ₹5L / month"],
+  ["₹5L+", "₹5L+ / month"],
+  ["Not sure yet", "Not sure yet"],
+];
 
-function Select({ name, placeholder, options, required = true }) {
+function Select({ name, placeholder, options, required = true, className = "" }) {
   return (
-    <div className="relative">
+    <div className={`relative ${className}`}>
       <select name={name} required={required} defaultValue="" aria-label={placeholder} className="gs-field">
         <option value="" disabled={required}>{placeholder}{required ? " *" : ""}</option>
-        {options.map((o) => (
-          <option key={o} value={o}>{o}</option>
+        {options.map(([label, value]) => (
+          <option key={value} value={value}>{label}</option>
         ))}
-        <option value="Not sure / open to recommendation">Not sure / open to recommendation</option>
       </select>
       <svg viewBox="0 0 24 24" className="pointer-events-none absolute right-1 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--brand)]" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
         <path d="m6 9 6 6 6-6" />
@@ -40,11 +58,11 @@ export default function LeadForm({ className = "" }) {
       const res = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...d, newsletter: Boolean(d.newsletter) }),
+        body: JSON.stringify({ ...d, newsletter: false }),
       });
       const data = await res.json().catch(() => ({}));
       if (res.status === 503) {
-        // Sheet not connected yet — hand the enquiry to the visitor's email app instead
+        // Sheet not connected yet: hand the enquiry to the visitor's email app instead
         const body = [
           `Name: ${d.firstName} ${d.lastName}`,
           `Phone: ${d.phone}`,
@@ -53,11 +71,10 @@ export default function LeadForm({ className = "" }) {
           `Location: ${d.location}`,
           `Service interest: ${d.service}`,
           `Estimated budget: ${d.budget || "Not specified"}`,
-          `Newsletter: ${d.newsletter ? "Yes" : "No"}`,
           "",
           d.message || "Project details: Not specified",
         ].join("\n");
-        window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`New enquiry — ${d.company}`)}&body=${encodeURIComponent(body)}`;
+        window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`New enquiry: ${d.company}`)}&body=${encodeURIComponent(body)}`;
         setState({ status: "done" });
         return;
       }
@@ -78,34 +95,29 @@ export default function LeadForm({ className = "" }) {
       transition={{ duration: 0.9, ease: EASE }}
       className={`relative grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-10 ${className}`}
     >
-      <input name="firstName" required placeholder="First Name *" aria-label="First Name" className="gs-field" />
-      <input name="lastName" required placeholder="Last Name *" aria-label="Last Name" className="gs-field" />
-      <input name="phone" type="tel" required placeholder="Contact Number *" aria-label="Contact Number" className="gs-field sm:col-span-2" />
-      <input name="email" type="email" required placeholder="Email Address *" aria-label="Email Address" className="gs-field sm:col-span-2" />
-      <input name="company" required placeholder="Brand Name *" aria-label="Brand Name" className="gs-field" />
-      <input name="location" required placeholder="Location *" aria-label="Location" className="gs-field" />
-      <Select name="service" placeholder="Service Interest" options={SERVICES.map((s) => s.tag)} />
-      <Select name="budget" placeholder="Estimated Budget" options={BUDGETS} required={false} />
-      <textarea name="message" rows={2} placeholder="Describe Your Project..." aria-label="Describe Your Project" className="gs-field sm:col-span-2 resize-none min-h-[69px]" />
+      <input name="firstName" required autoComplete="given-name" placeholder="First name *" aria-label="First name" className="gs-field" />
+      <input name="lastName" required autoComplete="family-name" placeholder="Last name *" aria-label="Last name" className="gs-field" />
+      <input name="phone" type="tel" required autoComplete="tel" placeholder="Phone number *" aria-label="Phone number" className="gs-field" />
+      <input name="email" type="email" required autoComplete="email" placeholder="Work email *" aria-label="Work email" className="gs-field" />
+      <input name="company" required autoComplete="organization" placeholder="Brand name *" aria-label="Brand name" className="gs-field" />
+      <input name="location" required autoComplete="address-level2" placeholder="City *" aria-label="City" className="gs-field" />
+      <Select name="service" placeholder="What do you need help with?" options={NEEDS} />
+      <Select name="budget" placeholder="Monthly marketing budget" options={BUDGETS} required={false} />
+      <textarea name="message" rows={2} placeholder="Tell us about your brand, goals and timeline" aria-label="Tell us about your brand, goals and timeline" className="gs-field sm:col-span-2 resize-none min-h-[69px]" />
 
       {/* Honeypot — hidden from people, bots fill it in */}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] w-px h-px opacity-0" />
-
-      <label className="sm:col-span-2 flex items-center gap-3 w-fit cursor-pointer text-[14px] font-bold text-white">
-        <input type="checkbox" name="newsletter" className="w-[18px] h-[18px] accent-[var(--brand)] cursor-pointer" />
-        Subscribe to Newsletter
-      </label>
 
       <div className="sm:col-span-2 flex flex-wrap items-center gap-6">
         <button
           type="submit"
           disabled={state.status === "sending"}
-          className="h-12 px-8 bg-[var(--brand)] text-white text-[12px] uppercase tracking-[0.6px] hover:bg-white hover:text-black transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-wait"
+          className="h-12 px-8 bg-[var(--brand)] text-black text-[15px] font-medium rounded-[8px] hover:bg-white hover:text-black transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-wait"
         >
-          {state.status === "sending" ? "Sending…" : "Submit Message"}
+          {state.status === "sending" ? "Sending…" : "Send enquiry"}
         </button>
         <span aria-live="polite" className="text-[13px] text-white/75">
-          {state.status === "done" && <>Thank you — we&apos;ll be in touch within a day.</>}
+          {state.status === "done" && <>Thank you. We reply within 24 hours.</>}
           {state.status === "error" && (
             <>
               Couldn&apos;t send right now. Please email us at{" "}
@@ -114,6 +126,11 @@ export default function LeadForm({ className = "" }) {
           )}
         </span>
       </div>
+
+      <p className="sm:col-span-2 -mt-4 text-[15px] font-light leading-[1.6] text-white/75">
+        Prefer to talk? Call <a href={`tel:${PHONES[0].tel}`} className="text-white underline underline-offset-4 hover:text-[var(--brand)]">{PHONES[0].label}</a> or email{" "}
+        <a href={`mailto:${EMAIL}`} className="text-white underline underline-offset-4 hover:text-[var(--brand)]">{EMAIL}</a>.
+      </p>
     </motion.form>
   );
 }

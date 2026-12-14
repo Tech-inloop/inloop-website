@@ -1,10 +1,18 @@
 import BlogClient from "@/components/BlogClient";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbLd, pageMeta } from "@/lib/seo";
 
-export const metadata = {
-  title: "Insights | Inloop Media Journal",
-  description: "Playbooks on SEO, paid media, branding and e-commerce, written by the team building growth for real brands.",
-};
+export const metadata = pageMeta({
+  path: "/blog",
+  title: "Digital Marketing Insights & Guides | Inloop Media Blog",
+  description: "Practical guides on SEO, performance marketing, branding, e-commerce, content and influencer marketing from the Inloop Media team in Noida.",
+});
 
 export default function BlogPage() {
-  return <BlogClient />;
+  return (
+    <>
+      <JsonLd data={[breadcrumbLd([["Insights", "/blog"]])]} />
+      <BlogClient />
+    </>
+  );
 }

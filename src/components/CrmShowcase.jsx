@@ -3,7 +3,7 @@
 // a headline with the big dashboard, the line of everything it tracks, three modules
 // (screenshot + what it does) and a grid of the rest.
 import { motion } from "framer-motion";
-import { Kicker } from "@/components/gs/Type";
+import { sizeOf } from "@/lib/media";
 import { RevealLines, FadeUp } from "@/components/home/SectionHead";
 import { domainOf } from "@/data/websites";
 
@@ -22,7 +22,7 @@ function Window({ src, alt, url, eager = false }) {
         <span className="w-[42px]" />
       </div>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt={alt} loading={eager ? "eager" : "lazy"} className="block w-full" />
+      <img src={src} alt={alt} {...sizeOf(src)} loading={eager ? "eager" : "lazy"} className="block h-auto w-full" />
     </div>
   );
 }
@@ -101,16 +101,15 @@ export default function CrmShowcase({ p }) {
       <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[260px] h-[620px] w-[1100px] -translate-x-1/2 rounded-full bg-[var(--brand)]/20 blur-[140px]" />
       <div className="gs-wrap-64 relative">
         <div className="flex flex-col items-center text-center">
-          <Kicker size="sm">{p.kicker}</Kicker>
-          <RevealLines as="h2" lines={[p.name]} className="mt-4 text-[56px] md:text-[104px] font-semibold leading-[1] tracking-[-0.03em] text-white" />
+                    <RevealLines as="h2" lines={[p.title]} className="mt-4 max-w-[1000px] text-[40px] md:text-[72px] font-semibold leading-[1.05] tracking-[-0.03em] text-white" />
           <FadeUp delay={0.2}>
             <p className="mx-auto mt-6 max-w-[820px] text-[20px] md:text-[26px] font-medium leading-[1.4] text-white">{p.headline}</p>
             <p className="mx-auto mt-4 max-w-[720px] text-[16px] md:text-[18px] font-light leading-[1.6] text-[#cecece]">{p.body}</p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <a href={p.url} target="_blank" rel="noopener noreferrer" className="liquid-btn liquid-btn-white" data-cursor="Open">
-                <span>View product ↗</span>
+                <span>View product →</span>
               </a>
-              <a href="/contact" className="liquid-btn liquid-btn-ghost">
+              <a href="/contact#form" className="liquid-btn liquid-btn-ghost">
                 <span>Get a demo</span>
               </a>
             </div>
@@ -129,7 +128,7 @@ export default function CrmShowcase({ p }) {
 
         <div className="mt-24 text-center">
           <div className="gs-kicker-sm">Tracks every step</div>
-          <p className="mx-auto mt-3 max-w-[640px] text-[16px] md:text-[18px] font-light leading-[1.6] text-white/70">From the first enquiry to the post the client signs off — nothing lives in WhatsApp threads or spreadsheets.</p>
+          <p className="mx-auto mt-3 max-w-[640px] text-[16px] md:text-[18px] font-light leading-[1.6] text-white/70">From the first enquiry to the post the client signs off, nothing lives in WhatsApp threads or spreadsheets.</p>
           <div className="mt-8">
             <Flow steps={p.flow} />
           </div>
@@ -152,7 +151,7 @@ export default function CrmShowcase({ p }) {
               className="bg-[#000000] p-7 md:p-9"
             >
               <div className="text-[13px] tabular-nums text-[var(--brand)]">{String(i + 1).padStart(2, "0")}</div>
-              <div className="mt-3 text-[20px] md:text-[22px] font-medium text-white">{f.t}</div>
+              <h3 className="mt-3 text-[20px] md:text-[22px] font-medium text-white">{f.t}</h3>
               <p className="mt-2 text-[15px] md:text-[16px] font-light leading-[1.6] text-[#cecece]">{f.d}</p>
             </motion.div>
           ))}

@@ -1,10 +1,18 @@
 import WorkClient from "@/components/WorkClient";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbLd, pageMeta } from "@/lib/seo";
 
-export const metadata = {
-  title: "Work | Inloop Media",
-  description: "Case studies, video creative and paid media results from Inloop Media — real brands, real numbers.",
-};
+export const metadata = pageMeta({
+  path: "/work",
+  title: "Case Studies & Work | Inloop Media",
+  description: "Real results from Inloop Media: 5M+ app downloads, a 40% conversion-rate lift and 4.3x ROAS in month one. Case studies, websites and video ads.",
+});
 
 export default function WorkPage() {
-  return <WorkClient />;
+  return (
+    <>
+      <JsonLd data={[breadcrumbLd([["Work", "/work"]])]} />
+      <WorkClient />
+    </>
+  );
 }

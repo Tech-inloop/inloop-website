@@ -227,7 +227,7 @@
 .gs-kicker { font-size: 22px; font-weight: 400; line-height: 1.5; letter-spacing: 1.1px; text-transform: uppercase; color: var(--brand); }
 .gs-kicker-sm { font-size: 16px; font-weight: 300; line-height: 1.5; letter-spacing: 1.8px; text-transform: uppercase; color: var(--brand); }
 .gs-kicker-ab { font-size: 16px; font-weight: 400; line-height: 1.5; letter-spacing: 2.88px; text-transform: uppercase; color: var(--brand); }
-.gs-h2 { font-size: 54px; font-weight: 400; line-height: 1.1; color: #fff; }
+.gs-h2 { font-size: 54px; font-weight: 400; line-height: 1.1; color: #fff; text-wrap: balance; }
 @media (max-width: 767px) {
   .gs-kicker { font-size: 16px; }
   .gs-h2 { font-size: 36px; }
@@ -345,4 +345,12 @@ select.gs-field option { background: #000; color: #fff; }
 .crm-flow-step { animation: crm-flow 5.5s linear infinite; }
 @media (prefers-reduced-motion: reduce) {
   .crm-flow-step { animation: none; }
+}
+
+/* Questions and job details: native <details>, opened smoothly where the browser can */
+.gs-details summary::-webkit-details-marker { display: none; }
+@supports (interpolate-size: allow-keywords) {
+  .gs-details { interpolate-size: allow-keywords; }
+  .gs-details::details-content { height: 0; overflow: clip; transition: height 0.35s ease, content-visibility 0.35s allow-discrete; }
+  .gs-details[open]::details-content { height: auto; }
 }

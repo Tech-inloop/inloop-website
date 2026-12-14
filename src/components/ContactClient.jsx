@@ -1,73 +1,51 @@
-"use client";
-
-import { motion } from "framer-motion";
 import CTA from "@/components/CTA";
-import Media from "@/components/gs/Media";
-import { Kicker } from "@/components/gs/Type";
-import { RevealLines, FadeUp } from "@/components/home/SectionHead";
+import { ArrowLink, P, PageHead, Section, Steps } from "@/components/gs/Blocks";
+import { FadeUp } from "@/components/home/SectionHead";
 import { EMAIL, PHONES, INSTAGRAM } from "@/data/team";
-
-const EASE = [0.16, 1, 0.3, 1];
+import { ADDRESS, DIRECTIONS } from "@/data/site";
 
 const WAYS = [
-  { h: "Email", v: EMAIL, cta: "Write to Us", href: `mailto:${EMAIL}` },
-  { h: "Call", v: PHONES[0].label, cta: "Call Us", href: `tel:${PHONES[0].tel}` },
-  { h: "Call", v: PHONES[1].label, cta: "Call Us", href: `tel:${PHONES[1].tel}` },
-  { h: "Instagram", v: "@inloop.media", cta: "Message Us", href: INSTAGRAM },
+  { h: "Email", v: [{ t: EMAIL, href: `mailto:${EMAIL}` }], cta: "Write to us", href: `mailto:${EMAIL}` },
+  { h: "Phone", v: PHONES.map((p) => ({ t: p.label, href: `tel:${p.tel}` })), cta: "Call us", href: `tel:${PHONES[0].tel}` },
+  { h: "Instagram", v: [{ t: "@inloop.media", href: INSTAGRAM }], cta: "Message us", href: INSTAGRAM },
+  { h: "Office", v: [{ t: ADDRESS.line, href: DIRECTIONS }], cta: "Get directions", href: DIRECTIONS },
+];
+
+const NEXT = [
+  { d: "We reply and book a short intro call." },
+  { d: "We run a 48-hour deep dive into your brand, numbers and competitors." },
+  { d: "We share a channel plan with targets, budgets and creative angles." },
+  { d: "Most engagements kick off within a week." },
 ];
 
 export default function ContactClient() {
   return (
     <>
-      <section className="relative h-[100svh] min-h-[560px] overflow-hidden bg-[#000000]">
-        <motion.div initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 1.8, ease: EASE }} className="absolute inset-0">
-          <Media src="/videos/ams-team-film.mp4" />
-        </motion.div>
-        <div className="absolute inset-0 bg-gradient-to-t from-[#000000] via-black/20 to-black/30" />
-      </section>
-
-      <section className="bg-[#000000] pt-20 pb-10">
-        <div className="gs-wrap-64">
-          <Kicker size="sm">Contact Us</Kicker>
-          <RevealLines
-            as="h1"
-            lines={["You do not need all the answers", "before you begin"]}
-            className="mt-5 max-w-[1100px] text-[40px] md:text-[72px] font-semibold leading-[1.1] text-white"
-          />
-          <FadeUp delay={0.2}>
-            <p className="mt-10 max-w-[820px] text-[18px] font-light leading-[1.5] text-white">
-              Early conversations create stronger growth plans. Tell us about your brand and we&apos;ll tell you exactly how we&apos;d grow it — most engagements begin within a week of enquiry.
-            </p>
-          </FadeUp>
-        </div>
-      </section>
+      <PageHead h1="Contact Inloop Media, a digital marketing agency in India" sub="You don't need all the answers before you begin.">
+        <P>Early conversations make better growth plans. Tell us about your brand, and we&apos;ll tell you exactly how we&apos;d grow it. Most engagements begin within a week of enquiry.</P>
+      </PageHead>
 
       <CTA id="form" />
 
-      <section className="bg-[#000000] pt-20 pb-[100px]">
-        <div className="gs-wrap-64">
-          <Kicker size="sm">Other ways To reach Us</Kicker>
-          <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {WAYS.map((w, i) => (
-              <motion.a
-                key={w.h}
-                href={w.href}
-                target={w.href.startsWith("http") ? "_blank" : undefined}
-                rel="noopener noreferrer"
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8, delay: i * 0.1, ease: EASE }}
-                className="group block h-[180px] rounded-[12px] border border-[#5b5b5b] px-[25px] pt-[33px] hover:border-[var(--brand)] transition-colors"
-              >
-                <h3 className="text-[24px] font-medium leading-[1.5] text-white">{w.h}</h3>
-                <p className="mt-3 text-[18px] font-light leading-[1.5] text-[#cecece]">{w.v}</p>
-                <div className="mt-3 text-[18px] font-light text-white group-hover:text-[var(--brand)] transition-colors">{w.cta} →</div>
-              </motion.a>
-            ))}
-          </div>
+      <Section title="Other ways to reach us">
+        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+          {WAYS.map((w, i) => (
+            <FadeUp key={w.h} delay={i * 0.06} className="flex flex-col rounded-[14px] border border-white/20 p-7">
+              <h3 className="text-[24px] font-medium text-white">{w.h}</h3>
+              <div className="mt-3 flex flex-1 flex-col gap-1">
+                {w.v.map((v) => (
+                  <a key={v.t} href={v.href} target={v.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className="break-words text-[16px] font-light leading-[1.5] text-white/80 transition-colors hover:text-white">{v.t}</a>
+                ))}
+              </div>
+              <ArrowLink href={w.href} className="mt-6">{w.cta}</ArrowLink>
+            </FadeUp>
+          ))}
         </div>
-      </section>
+      </Section>
+
+      <Section title="What happens after you get in touch">
+        <Steps items={NEXT} />
+      </Section>
     </>
   );
 }

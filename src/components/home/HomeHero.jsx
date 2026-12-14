@@ -82,7 +82,7 @@ function IntroFilm({ volume, controlsOpacity }) {
           loop
           playsInline
           preload="auto"
-          poster="/images/inloop-hero-poster.jpg"
+          poster="/images/posters/inloop-hero.webp"
           className="absolute inset-0 w-full h-full object-cover"
         >
           <source src="/videos/inloop-hero-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
@@ -128,7 +128,7 @@ export default function HomeHero() {
         <div className="sticky top-0 h-[100svh] overflow-hidden">
           {/* Inloop Media brand film — the only visual in the hero */}
           <IntroFilm volume={volume} controlsOpacity={controlsOp} />
-          <h1 className="sr-only">Inloop Media — we don&apos;t just market brands, we engineer their growth</h1>
+          <h1 className="sr-only">Inloop Media, a creative marketing agency in India</h1>
         </div>
       </section>
     </>

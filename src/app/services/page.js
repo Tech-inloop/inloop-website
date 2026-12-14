@@ -1,10 +1,18 @@
 import ServicesClient from "@/components/ServicesClient";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbLd, pageMeta } from "@/lib/seo";
 
-export const metadata = {
-  title: "Services | Inloop Media",
-  description: "Branding, social, websites, influencer, performance, creative studio, production, PR, content, SEO and e-commerce growth — every lever of growth under one roof.",
-};
+export const metadata = pageMeta({
+  path: "/services",
+  title: "Digital Marketing Services in India | Inloop Media",
+  description: "Branding, social media, content, websites, SEO and performance marketing from one team. See every Inloop Media service and how they work together.",
+});
 
 export default function ServicesPage() {
-  return <ServicesClient />;
+  return (
+    <>
+      <JsonLd data={[breadcrumbLd([["Services", "/services"]])]} />
+      <ServicesClient />
+    </>
+  );
 }
