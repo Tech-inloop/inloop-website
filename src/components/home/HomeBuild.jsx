@@ -82,8 +82,10 @@ function Cursor({ p }) {
 
 const SITE = "/images/websites/transform.webp";
 
-function Ad({ src, at = "50% 50%", line, button }) {
+function Ad({ src, at = "50% 50%", line, button, channel }) {
   return (
+    <div className="relative">
+    <span className="absolute -top-7 left-0 hidden whitespace-nowrap rounded bg-black px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--brand)] lg:block">{channel}</span>
     <div className="overflow-hidden rounded-[10px] bg-white text-black shadow-[0_30px_60px_-15px_rgba(0,0,0,0.9)] lg:rounded-[14px]">
       <div className="px-2.5 py-2 lg:px-3.5 lg:py-2.5">
         <div className="text-[10px] font-semibold leading-tight lg:text-[13px]">Transform</div>
@@ -96,6 +98,49 @@ function Ad({ src, at = "50% 50%", line, button }) {
         <div className="mt-1.5 hidden rounded-[6px] bg-[#1c0f9e] py-1.5 text-center text-[12px] font-medium text-white lg:block">{button}</div>
       </div>
     </div>
+    </div>
+  );
+}
+
+// People arriving: a light runs from each ad and the search result into the site
+const TRAILS = ["M21 22 C 32 22, 38 30, 50 30", "M79 28 C 68 28, 62 30, 50 30", "M50 58 C 50 48, 50 40, 50 30"];
+function Trails({ p }) {
+  const draw = useTransform(p, [0.86, 0.93], [0, 1]);
+  const on = useTransform(p, [0.85, 0.88], [0, 1]);
+  return (
+    <motion.svg aria-hidden="true" style={{ opacity: on }} viewBox="0 0 100 62.5" className="pointer-events-none absolute hidden lg:block inset-0 h-full w-full overflow-visible">
+      {TRAILS.map((d, i) => (
+        <g key={d}>
+          <motion.path d={d} style={{ pathLength: draw }} fill="none" stroke="rgba(129,140,248,0.75)" strokeWidth="1.5" strokeDasharray="1 5" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+          <circle r="0.7" fill="#fff">
+            <animateMotion dur="1.8s" begin={`${i * 0.6}s`} repeatCount="indefinite" path={d} />
+          </circle>
+        </g>
+      ))}
+      <circle cx="50" cy="30" r="1.6" fill="var(--brand)" />
+      <circle cx="50" cy="30" r="1.6" fill="none" stroke="var(--brand)" strokeWidth="0.4">
+        <animate attributeName="r" values="1.6;5" dur="1.8s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="1;0" dur="1.8s" repeatCount="indefinite" />
+      </circle>
+    </motion.svg>
+  );
+}
+
+// Orders landing on the site, one after another (pack sizes from the real Transform store)
+const ORDERS = [["New order", "Citrus Blue, 12 cans", 0.89], ["New order", "Citrus Blue, 24 cans", 0.92], ["New order", "Citrus Blue, 6 cans", 0.95]];
+function Order({ p, o: [title, what, at] }) {
+  const on = useTransform(p, [at, at + 0.025], [0, 1]);
+  const y = useTransform(p, [at, at + 0.025], [14, 0]);
+  return (
+    <motion.div style={{ opacity: on, y }} className="flex items-center gap-2.5 rounded-[10px] bg-white/95 px-2.5 py-1.5 text-black shadow-[0_20px_40px_-12px_rgba(0,0,0,0.8)] lg:gap-3 lg:rounded-[12px] lg:px-3.5 lg:py-2.5">
+      <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#16a34a] text-white lg:h-7 lg:w-7">
+        <svg viewBox="0 0 16 16" className="h-2.5 w-2.5 lg:h-3.5 lg:w-3.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="m3.5 8.5 3 3 6-7" /></svg>
+      </span>
+      <span className="leading-tight">
+        <span className="block text-[9px] font-semibold lg:text-[13px]">{title}</span>
+        <span className="block text-[8px] text-black/60 lg:text-[11px]">{what}</span>
+      </span>
+    </motion.div>
   );
 }
 
@@ -111,7 +156,7 @@ function Stage({ p }) {
   const page = useTransform(p, [0.48, 0.72], ["0%", "-62%"]);
   // 4. it steps back, and the ads come in around it
   const back = useTransform(p, [0.74, 0.86], [1, 0.8]);
-  const dim = useTransform(p, [0.74, 0.86], [0, 0.45]);
+  const dim = useTransform(p, [0.74, 0.86], [0, 0.3]);
   const adOn = useTransform(p, [0.76, 0.83], [0, 1]);
   const leftX = useTransform(p, [0.76, 0.9], ["-70%", "0%"]);
   const rightX = useTransform(p, [0.79, 0.93], ["70%", "0%"]);
@@ -159,13 +204,18 @@ function Stage({ p }) {
         </div>
       </motion.div>
 
+      <Trails p={p} />
+      <div aria-hidden="true" className="absolute left-1/2 top-[8%] flex w-[30%] -translate-x-1/2 flex-col gap-1.5 lg:top-[10%] lg:w-[26%] lg:gap-2.5">
+        {ORDERS.map((o, i) => <div key={o[1]} className={i ? "hidden lg:block" : ""}><Order p={p} o={o} /></div>)}
+      </div>
       <motion.div aria-hidden="true" style={{ x: leftX, opacity: adOn, rotate: -5 }} className="absolute -left-[1%] top-[4%] w-[25%] lg:-left-[3%] lg:w-[23%]">
-        <Ad src="/images/services/athlete.webp" line="Built for the work" button="Shop packs" />
+        <Ad src="/images/services/athlete.webp" line="Built for the work" button="Shop packs" channel="Instagram ad" />
       </motion.div>
       <motion.div aria-hidden="true" style={{ x: rightX, opacity: rightOn, rotate: 5 }} className="absolute -right-[1%] top-[12%] w-[25%] lg:right-0 lg:w-[23%]">
-        <Ad src="/images/services/can.webp" line="Citrus Blue, zero sugar" button="Buy Transform" />
+        <Ad src="/images/services/can.webp" line="Citrus Blue, zero sugar" button="Buy Transform" channel="Facebook ad" />
       </motion.div>
       <motion.div aria-hidden="true" style={{ y: findY, opacity: findOn }} className="absolute inset-x-0 -bottom-[8%] mx-auto w-[64%] rounded-[12px] bg-white p-3 text-black shadow-[0_30px_60px_-15px_rgba(0,0,0,0.9)] lg:-bottom-[5%] lg:w-[46%] lg:rounded-[16px] lg:p-4">
+        <span className="absolute -top-7 left-0 hidden whitespace-nowrap rounded bg-black px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--brand)] lg:block">Google search</span>
         <div className="flex items-center gap-2 rounded-full border border-black/15 px-3 py-1.5 text-[11px] lg:text-[14px]">
           <svg viewBox="0 0 16 16" className="h-3 w-3 shrink-0 lg:h-3.5 lg:w-3.5" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="7" cy="7" r="4.6" /><path d="m10.6 10.6 3.4 3.4" /></svg>
           energy drink for athletes
