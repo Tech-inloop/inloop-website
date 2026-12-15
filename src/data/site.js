@@ -24,4 +24,5 @@ export const ABOUT_LINE =
   "Inloop Media is a creative and digital marketing agency in Noida, India. We bring branding, content, websites, SEO and performance marketing together for brands built to scale.";
 
 // true = the homepage shows "Coming soon"; false = the full homepage. Every other page is open either way.
-export const COMING_SOON = true;
+// Only the live site shows Coming Soon; on your own computer (npm run dev) you always see the full homepage.
+export const COMING_SOON = process.env.NODE_ENV === "production";
