@@ -21,7 +21,7 @@ export default function ContactClient() {
     <>
       <section className="relative h-[100svh] min-h-[560px] overflow-hidden bg-[#000000]">
         <motion.div initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 1.8, ease: EASE }} className="absolute inset-0">
-          <Media src="/videos/ams-team-film.mp4" />
+          <Media src="/videos/ai-fashion.mp4" />
         </motion.div>
         <div className="absolute inset-0 bg-gradient-to-t from-[#000000] via-black/20 to-black/30" />
       </section>

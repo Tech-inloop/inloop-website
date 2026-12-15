@@ -1,6 +1,7 @@
 import Media from "@/components/gs/Media";
 import { sizeOf } from "@/lib/media";
-import { ArrowLink, Button, Closing, H2, P, PageHead, Section, Steps } from "@/components/gs/Blocks";
+import { ArrowLink, Button, Closing, H2, P, PageHead, Section } from "@/components/gs/Blocks";
+import HomeBrands from "@/components/home/HomeBrands";
 import { FadeUp, RevealLines } from "@/components/home/SectionHead";
 import { FOUNDERS, TEAM, COMPANY_LINKEDIN, altOf } from "@/data/team";
 
@@ -12,6 +13,9 @@ const STEPS = [
   { t: "Optimise", d: "Our optimisers watch performance live and refine targeting, budgets and creative every week, with transparent reporting." },
   { t: "Scale", d: "We double down on what converts, so growth compounds instead of spiking." },
 ];
+
+// Card colours, the same set as the homepage service strips: [background, text]
+const TONES = [["#ece7df", "#0e0e10"], ["#f4b9c7", "#0e0e10"], ["#19191c", "#fff"], ["#d8412f", "#fff"], ["#2a25c9", "#fff"], ["#818cf8", "#0e0e10"]];
 
 const FACTS = [
   { value: "25+", text: "brands grown across India and global markets" },
@@ -43,6 +47,13 @@ export default function AboutClient() {
     <>
       <PageHead kicker="About Inloop Media" h1="A growth marketing agency in India where creativity leads" sub="Your creative brand and growth partner." />
 
+      {/* our own production shoot, wide */}
+      <section className="bg-[#000000] pb-[40px]">
+        <div className="gs-wrap">
+          <div className="relative h-[46svh] overflow-hidden rounded-[22px] md:h-[72svh]"><Media src="/videos/ai-fashion.mp4" /></div>
+        </div>
+      </section>
+
       <Section id="who-we-are">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,420px)_1fr] lg:gap-24">
           <RevealLines lines={["Who we are"]} className={H2} />
@@ -57,20 +68,32 @@ export default function AboutClient() {
         </div>
         <ul className="mt-20 grid list-none grid-cols-1 border-y border-white/20 p-0 md:grid-cols-3">
           {FACTS.map((f) => (
-            <li key={f.value} className="border-b border-white/15 py-8 last:border-b-0 md:border-b-0 md:border-l md:px-8 md:first:border-l-0 md:first:pl-0">
+            <li key={f.value} className="border-b border-white/15 py-10 text-center last:border-b-0 md:border-b-0 md:border-l md:px-8 md:first:border-l-0">
               <span className="block text-[42px] md:text-[56px] font-light leading-none tracking-[-0.03em] text-white">{f.value}</span>
-              <span className="mt-4 block max-w-[300px] text-[16px] font-light leading-[1.5] text-white/80">{f.text}</span>
+              <span className="mx-auto mt-4 block max-w-[300px] text-[16px] font-light leading-[1.5] text-white/80">{f.text}</span>
             </li>
           ))}
         </ul>
       </Section>
 
       <Section id="how-we-work" title="How we work: our six-step growth process">
-        <Steps items={STEPS} headings />
+        <div role="list" className="mt-12 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+          {STEPS.map((st, i) => (
+            <FadeUp key={st.t} delay={(i % 3) * 0.08}>
+              <div role="listitem" style={{ background: TONES[i][0], color: TONES[i][1] }} className="flex h-full min-h-[300px] flex-col justify-between rounded-[22px] p-7 lg:min-h-[360px] lg:p-9">
+                <span className="text-[72px] font-medium leading-none tracking-[-0.06em] opacity-90 lg:text-[104px]">{String(i + 1).padStart(2, "0")}</span>
+                <span>
+                  <h3 className="text-[28px] font-medium leading-none tracking-[-0.04em] lg:text-[36px]">{st.t}</h3>
+                  <p className="mt-3 text-[15px] leading-[1.5] opacity-85 lg:text-[16px]">{st.d}</p>
+                </span>
+              </div>
+            </FadeUp>
+          ))}
+        </div>
       </Section>
 
-      <Section title="Our founders">
-        <div className="mt-12 flex flex-wrap gap-x-16 gap-y-14">
+      <Section title="Our founders" className="text-center">
+        <div className="mt-12 flex flex-wrap justify-center gap-x-16 gap-y-14">
           {FOUNDERS.map((f, i) => (
             <Person key={f.name} p={f} delay={i * 0.1}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -80,8 +103,8 @@ export default function AboutClient() {
         </div>
       </Section>
 
-      <Section id="team" title="The Inloop team">
-        <div className="mt-12 flex flex-wrap gap-x-16 gap-y-14">
+      <Section id="team" title="The Inloop team" className="text-center">
+        <div className="mt-12 flex flex-wrap justify-center gap-x-16 gap-y-14">
           {TEAM.map((m, i) => (
             <Person key={m.name} p={m} delay={i * 0.1}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -91,7 +114,7 @@ export default function AboutClient() {
         </div>
       </Section>
 
-      <section className="relative h-[60svh] overflow-hidden md:h-[85svh]"><Media src="/videos/ams-team-film.mp4" /></section>
+      <HomeBrands />
 
       <Closing title="Want a growth partner, not another vendor?" text="Tell us about your brand. We'll share how we'd grow it within a week.">
         <Button href="/contact#form">Get a proposal</Button>

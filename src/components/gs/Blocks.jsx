@@ -68,20 +68,99 @@ export function CardGrid({ items, numbered = true, cols = "sm:grid-cols-2 lg:gri
 }
 
 /** Process steps, one per row with a big number. h = heading level text style stays the same. */
+// Step card colours, the same set as the homepage service strips: [background, text]
+const STEP_TONES = [["#ece7df", "#0e0e10"], ["#f4b9c7", "#0e0e10"], ["#818cf8", "#0e0e10"], ["#d8412f", "#fff"], ["#2a25c9", "#fff"], ["#19191c", "#fff"]];
+
+/** Numbered steps as a staircase: each card stands a little taller than the one before, so the process reads as climbing. */
 export function Steps({ items, headings = false }) {
   const T = headings ? "h3" : "strong";
+  const n = items.length;
   return (
-    <ol className="mt-12 list-none border-b border-white/15 p-0">
-      {items.map((s, i) => (
-        <li key={s.t || s.d} className="border-t border-white/15">
-          <FadeUp className="grid grid-cols-[56px_1fr] items-baseline gap-x-4 py-7 md:grid-cols-[120px_320px_1fr] md:gap-x-10 md:py-9">
-            <span aria-hidden="true" className="text-[30px] md:text-[44px] font-light leading-none text-[var(--brand)]">{i + 1}</span>
-            {s.t && <T className="block text-[22px] md:text-[28px] font-medium leading-[1.2] text-white">{s.t}</T>}
-            <P className={s.t ? "col-start-2 mt-2 md:col-start-3 md:mt-0" : "col-start-2 md:col-span-2 !text-white"}>{s.d}</P>
-          </FadeUp>
-        </li>
-      ))}
+    <ol className="mt-12 grid list-none grid-cols-1 gap-3 p-0 md:grid-cols-2 lg:items-end lg:gap-3 lg:[grid-template-columns:repeat(var(--n),minmax(0,1fr))]" style={{ "--n": n }}>
+      {items.map((s, i) => {
+        const [bg, ink] = STEP_TONES[i % STEP_TONES.length];
+        return (
+          <li key={s.t || s.d} className="contents">
+            <FadeUp delay={i * 0.08} className="h-full lg:h-auto">
+              <div
+                style={{ background: bg, color: ink, "--h": `${300 + (i * 220) / Math.max(1, n - 1)}px` }}
+                className="relative flex h-full min-h-[220px] flex-col justify-between overflow-hidden rounded-[22px] p-6 lg:h-(--h) lg:min-h-0 lg:p-7"
+              >
+                <div className="flex items-start justify-between">
+                  <span aria-hidden="true" className="text-[64px] font-medium leading-[0.8] tracking-[-0.06em] lg:text-[clamp(56px,5.5vw,96px)]">{String(i + 1).padStart(2, "0")}</span>
+                  {i < n - 1 && <span aria-hidden="true" className="mt-1 text-[22px] leading-none opacity-60">↗</span>}
+                </div>
+                <div className="mt-8">
+                  {s.t && <T className="block text-[26px] font-medium leading-none tracking-[-0.04em] lg:text-[30px]">{s.t}</T>}
+                  <p className={`text-[15px] leading-[1.5] opacity-85 ${s.t ? "mt-3" : "text-[17px]"}`}>{s.d}</p>
+                </div>
+              </div>
+            </FadeUp>
+          </li>
+        );
+      })}
     </ol>
+  );
+}
+
+/** Examples as coloured cards. */
+export function Examples({ items }) {
+  return (
+    <ul className="mt-12 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
+      {items.map((x, i) => {
+        const [bg, ink] = STEP_TONES[i % STEP_TONES.length];
+        return (
+          <li key={x.t || x.d} className="contents">
+            <FadeUp delay={(i % 3) * 0.08}>
+              <div
+                style={{ background: bg, color: ink }}
+                className="flex h-full min-h-[240px] flex-col justify-between rounded-[22px] p-7 lg:min-h-[280px] lg:p-8"
+              >
+                <span className="text-[13px] uppercase tracking-[0.14em] opacity-60">{String(i + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}</span>
+                <div className="mt-10">
+                  {x.t && <h3 className="text-[28px] font-medium leading-[1] tracking-[-0.04em] lg:text-[34px]">{x.t}</h3>}
+                  <p className="mt-3 text-[15px] leading-[1.5] opacity-85 lg:text-[16px]">{x.d}</p>
+                </div>
+              </div>
+            </FadeUp>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/** A table shown as cards: the first column names each card (on a coloured band), the other columns become numbered frames, like a storyboard. */
+export function TableCards({ head, rows }) {
+  return (
+    <ul className="mt-12 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-2 lg:grid-cols-3">
+      {rows.map((r, i) => {
+        const [bg, ink] = STEP_TONES[i % STEP_TONES.length];
+        return (
+          <li key={r.join("|")} className="contents">
+            <FadeUp delay={(i % 3) * 0.08}>
+              <div className="flex h-full flex-col overflow-hidden rounded-[22px] border border-white/10 bg-[#0d0d10]">
+                <div style={{ background: bg, color: ink }} className="px-7 pb-6 pt-7">
+                  <span className="text-[12px] uppercase tracking-[0.14em] opacity-60">{head[0]}</span>
+                  <h3 className="mt-2 text-[26px] font-medium leading-none tracking-[-0.04em] lg:text-[30px]">{r[0]}</h3>
+                </div>
+                <ol className="flex flex-1 list-none flex-col p-0">
+                  {r.slice(1).map((c, j) => (
+                    <li key={j} className="flex gap-4 border-t border-white/10 px-7 py-5 first:border-t-0">
+                      <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/25 text-[12px] text-white/70">{j + 1}</span>
+                      <span>
+                        <span className="block text-[12px] uppercase tracking-[0.14em] text-[var(--brand)]">{head[j + 1]}</span>
+                        <span className={`mt-1 block leading-[1.4] text-white ${j === 0 ? "text-[19px] font-medium" : "text-[16px] font-light text-white/85"}`}>{c}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </FadeUp>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 

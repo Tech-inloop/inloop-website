@@ -3,7 +3,6 @@ import HomeHero, { LogoStrip } from "@/components/home/HomeHero";
 import HomeIntro from "@/components/home/HomeIntro";
 import HomeBuild from "@/components/home/HomeBuild";
 import HomeReels from "@/components/home/HomeReels";
-import HomeWork from "@/components/home/HomeWork";
 import HomeScripts from "@/components/home/HomeScripts";
 import HomeServices from "@/components/home/HomeServices";
 import IndustriesRing from "@/components/home/IndustriesRing";
@@ -25,7 +24,6 @@ export default function FullHome() {
         <HomeIntro />
         <HomeBuild />
         <HomeReels />
-        <HomeWork />
         <HomeScripts />
         <HomeServices />
         <IndustriesRing />

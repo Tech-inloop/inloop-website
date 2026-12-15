@@ -5,7 +5,11 @@ import { RevealLines, FadeUp } from "@/components/home/SectionHead";
 import { BRAND_WORK, workImage, workPoster, workVideo } from "@/data/brandWork";
 
 const SHAPE = { p: "aspect-[4/5]", s: "aspect-square", r: "aspect-[9/16]", w: "aspect-video" };
-const FIRST = 12; // shown before "Show all"
+const FIRST = 7; // a taste of each brand; the full portfolio is shared on request
+const guard = { onContextMenu: (e) => e.preventDefault(), onDragStart: (e) => e.preventDefault() };
+
+/** Small Inloop mark on every piece, so a screenshot still says whose work it is */
+const Mark = () => <span aria-hidden="true" className="pointer-events-none absolute bottom-2.5 right-3 select-none font-mono text-[10px] uppercase tracking-[0.18em] text-white/55 [text-shadow:0_1px_4px_rgba(0,0,0,0.7)]">Inloop Media</span>;
 
 function PlayMark({ long }) {
   return (
@@ -33,6 +37,7 @@ function Tile({ brand, item: [kind, file, shape], open }) {
       onMouseEnter={() => hover(true)}
       onMouseLeave={() => hover(false)}
       aria-label={`Open ${brand.name} ${isVideo ? "video" : "creative"}`}
+      {...guard}
       className={`group relative mb-3 block w-full cursor-pointer overflow-hidden rounded-[14px] bg-[#131315] ring-1 ring-white/10 [break-inside:avoid] lg:mb-4 ${SHAPE[shape]}`}
     >
       {isVideo ? (
@@ -41,18 +46,39 @@ function Tile({ brand, item: [kind, file, shape], open }) {
           <img src={workPoster(brand.slug, file)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
           {kind === "v" && <video ref={vid} src={workVideo(brand.slug, file)} muted loop playsInline preload="none" className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100" />}
           <PlayMark long={kind === "l"} />
+          <Mark />
         </>
       ) : (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={workImage(brand.slug, file)} alt={`${brand.name} creative by Inloop Media`} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={workImage(brand.slug, file)} alt={`${brand.name} creative by Inloop Media`} loading="lazy" draggable={false} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+          <Mark />
+        </>
       )}
     </button>
   );
 }
 
+/** The last tile: the rest of the brand's work, blurred, with a way to ask for it */
+function Locked({ brand, more }) {
+  const [kind, file] = brand.items[FIRST];
+  return (
+    <a href="/contact#form" className="group relative mb-3 block aspect-[4/5] w-full overflow-hidden rounded-[14px] bg-[#131315] ring-1 ring-white/10 [break-inside:avoid] lg:mb-4" {...guard}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={kind === "i" ? workImage(brand.slug, file, 120) : workPoster(brand.slug, file, 120)} alt="" draggable={false} className="absolute inset-0 h-full w-full scale-125 object-cover blur-2xl brightness-50" />
+      <span className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
+        <svg viewBox="0 0 24 24" className="h-7 w-7 text-white/80" fill="none" stroke="currentColor" strokeWidth="1.6"><rect x="5" y="10.5" width="14" height="10" rx="2" /><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" /></svg>
+        <span className="text-[22px] font-medium leading-tight lg:text-[26px]">+{more} more</span>
+        <span className="max-w-[220px] text-[14px] leading-snug text-white/70">The full {brand.name} portfolio is shared on a call.</span>
+        <span className="mt-1 rounded-full bg-white px-4 py-2 text-[13px] font-medium text-black transition-transform group-hover:scale-105">Ask for it</span>
+      </span>
+    </a>
+  );
+}
+
 /** Full-size view with next / previous. Videos play with sound here. */
 function Viewer({ brand, at, setAt }) {
-  const n = brand.items.length;
+  const n = Math.min(brand.items.length, FIRST);
   const go = useCallback((d) => setAt((i) => (i + d + n) % n), [n, setAt]);
   useEffect(() => {
     const key = (e) => {
@@ -74,13 +100,14 @@ function Viewer({ brand, at, setAt }) {
   return (
     <div role="dialog" aria-modal="true" aria-label={`${brand.name} work`} className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-sm" onClick={() => setAt(null)}>
       <div className={`relative ${box}`} onClick={(e) => e.stopPropagation()}>
-        <div className={`overflow-hidden rounded-[14px] bg-[#131315] ${SHAPE[shape]}`}>
+        <div {...guard} className={`relative select-none overflow-hidden rounded-[14px] bg-[#131315] ${SHAPE[shape]}`}>
           {kind === "i" ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={workImage(brand.slug, file, 1600)} alt={`${brand.name} creative by Inloop Media`} className="h-full w-full object-contain" />
+            <img src={workImage(brand.slug, file, 900)} alt={`${brand.name} creative by Inloop Media`} draggable={false} className="h-full w-full object-contain" />
           ) : (
-            <video key={file} src={workVideo(brand.slug, file)} poster={workPoster(brand.slug, file, 1280)} controls autoPlay playsInline className="h-full w-full bg-black object-contain" />
+            <video key={file} src={workVideo(brand.slug, file)} poster={workPoster(brand.slug, file, 1280)} controls controlsList="nodownload noplaybackrate" disablePictureInPicture autoPlay playsInline className="h-full w-full bg-black object-contain" />
           )}
+          <Mark />
         </div>
         <div className="mt-3 flex items-center justify-between text-[13px] text-white/60">
           <span>{brand.name} · {brand.did}</span>
@@ -103,14 +130,11 @@ function Viewer({ brand, at, setAt }) {
 /** Our work, brand by brand: pick a brand, see everything we made for it. */
 export default function HomeWork() {
   const [b, setB] = useState(0);
-  const [all, setAll] = useState(false);
   const [at, setAt] = useState(null);
   const brand = BRAND_WORK[b];
-  const items = all ? brand.items : brand.items.slice(0, FIRST);
-  const pick = (i) => {
-    setB(i);
-    setAll(false);
-  };
+  const items = brand.items.slice(0, FIRST);
+  const more = brand.items.length - items.length;
+  const pick = (i) => setB(i);
   // "#work-evara" (from the brands list) opens that brand's tab
   useEffect(() => {
     const open = () => {
@@ -130,14 +154,14 @@ export default function HomeWork() {
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <RevealLines lines={["Our work, brand by brand"]} className="gs-h2" />
           <FadeUp delay={0.15}>
-            <p className="max-w-[420px] text-[16px] leading-[1.5] text-white/70 lg:text-[18px]">Films, ads and creatives our team made. Pick a brand to see everything we did for it.</p>
+            <p className="max-w-[420px] text-[16px] leading-[1.5] text-white/70 lg:text-[18px]">A few pieces from each brand we work with. Pick a brand to see a sample; the full portfolio is shared on a call.</p>
           </FadeUp>
         </div>
 
         <div role="tablist" aria-label="Brands" className="-mx-5 mt-10 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] lg:mx-0 lg:mt-12 lg:flex-wrap lg:px-0">
           {BRAND_WORK.map((w, i) => (
             <button key={w.slug} type="button" role="tab" aria-selected={i === b} onClick={() => pick(i)} className={`shrink-0 cursor-pointer rounded-full px-4 py-2 text-[14px] font-medium transition-colors lg:px-5 lg:text-[15px] ${i === b ? "bg-white text-black" : "text-white/70 ring-1 ring-white/15 hover:text-white hover:ring-white/40"}`}>
-              {w.name} <span className={i === b ? "text-black/45" : "text-white/35"}>{w.items.length}</span>
+              {w.name}
             </button>
           ))}
         </div>
@@ -149,15 +173,9 @@ export default function HomeWork() {
 
         <div key={brand.slug} className="mt-6 columns-2 gap-3 sm:columns-3 lg:columns-4 lg:gap-4">
           {items.map((item, i) => <Tile key={item[1]} brand={brand} item={item} open={() => setAt(i)} />)}
+          {more > 0 && <Locked brand={brand} more={more} />}
         </div>
 
-        {brand.items.length > FIRST && (
-          <div className="mt-6 flex justify-center">
-            <button type="button" onClick={() => setAll((a) => !a)} className="cursor-pointer rounded-full px-6 py-3 text-[14px] font-medium ring-1 ring-white/25 transition-colors hover:bg-white hover:text-black">
-              {all ? "Show less" : `Show all ${brand.items.length}`}
-            </button>
-          </div>
-        )}
       </div>
       {at !== null && <Viewer brand={brand} at={at} setAt={setAt} />}
     </section>

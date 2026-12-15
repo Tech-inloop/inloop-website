@@ -11,7 +11,7 @@ export const CASE_STUDIES = [
     strip: ["5M+ app downloads", "3.2x monthly installs in 60 days", "Lower cost per install on every iteration"],
     metric: { value: 5, suffix: "M+", label: "App downloads" },
     bars: [18, 26, 24, 38, 46, 58, 72, 100],
-    media: "/videos/ai-saas.mp4",
+    media: "https://res.cloudinary.com/ttndngfd/video/upload/q_auto/inloop/flyball/film-slm-120.mp4",
     overview: "Apploft is a fast-growing mobile app publisher with a varied portfolio of apps. We built its Instagram from zero into an active brand presence. At the same time, precision-targeted Google App Campaigns drove more than 5 million downloads, taking Apploft from a new name in the app industry to a recognised brand in its space.",
     challenge: "Apploft's apps had strong potential, but the company had no organic social presence. It also had no structured funnel for cost-efficient installs in a crowded app market. Brand visibility and a sustainable user-acquisition strategy were both missing.",
     goal: "Build brand credibility from scratch and create a growth funnel that would maximise downloads, improve install-to-retention ratios and bring cost per install (CPI) down.",
@@ -62,7 +62,7 @@ export const CASE_STUDIES = [
     strip: ["4.3x ROAS in month one", "Brand built from scratch", "Logo to packaging to launch"],
     metric: { value: 4.3, decimals: 1, suffix: "x", label: "ROAS in month one" },
     bars: [12, 22, 35, 41, 55, 63, 80, 92],
-    media: "/videos/ai-beauty.mp4",
+    media: "https://res.cloudinary.com/ttndngfd/video/upload/q_auto/inloop/moneshrey/ugc-video-1.mp4",
     overview: "Snack Shack came to us as an idea for a healthy FMCG snack brand. We built it from scratch: the full brand identity, from logo to packaging. Then we launched it with a full growth engine of influencer collaborations and Meta ad funnels.",
     challenge: "A new brand was entering a crowded FMCG shelf with no name recognition, no visual identity and no audience. It had to look credible and earn trust from day one.",
     goal: "Create a brand identity that stands out on shelf and on screen, and reach profitable ROAS from the first month of launch.",
@@ -82,15 +82,15 @@ export const CASE_STUDIES = [
 export const getCaseStudy = (slug) => CASE_STUDIES.find((c) => c.slug === slug);
 
 // Our video creative and ad dashboards on the Work page. The title says what the tile shows ("[Project] video ad for a [industry] brand").
-const video = (title, type, f) => ({ title, type, media: { kind: "video", src: `/videos/${f}.mp4` } });
+const video = (title, type, f) => ({ title, type, media: { kind: "video", src: f.startsWith("inloop/") ? `https://res.cloudinary.com/ttndngfd/video/upload/q_auto/${f}.mp4` : `/videos/${f}.mp4` } });
 const media = (title, f) => ({ title, type: "Paid media", media: { kind: "image", src: `/images/${f}.webp` } });
 export const PAST_PROJECTS = [
-  video("UGC routine video ad for a beauty brand", "Video · Beauty & wellness", "ai-beauty"),
-  video("Try-on video ad for a fashion brand", "Video · Fashion & apparel", "ai-fashion"),
-  video("3-click dashboard demo video ad for a SaaS brand", "Video · SaaS & tech", "ai-saas"),
-  video("Expert breakdown video ad for a professional services brand", "Video · Professional services", "ai-services"),
-  video("360° product spin video ad for a D2C brand", "Video · D2C & e-commerce", "ai-d2c"),
-  video("Styled walkthrough video ad for a real estate brand", "Video · Real estate", "ai-realestate"),
+  video("Creator video for Monèshrey lip colour", "Video · Beauty", "inloop/moneshrey/ugc-video-1"),
+  video("Fashion production shoot", "Video · Fashion & apparel", "ai-fashion"),
+  video("Creator review for Flyball microphones", "Video · Consumer tech", "inloop/flyball/film-slm-120"),
+  video("Project film for Atmosfere", "Video · Architecture & design", "inloop/atmosfere/video-18"),
+  video("Product reel for Transform energy drink", "Video · FMCG", "inloop/transform/video-4"),
+  video("Site story reel for Atmosfere", "Video · Real estate", "inloop/atmosfere/video-19"),
   media("Google Ads campaign overview", "ad-1"),
   media("Google Ads search performance", "ad-2"),
   media("Meta Ads campaign results", "ad-4"),

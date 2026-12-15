@@ -16,22 +16,20 @@ const STEPS = [
 const STARTS = [0, 0.17, 0.45, 0.74]; // where each step begins in the scroll
 const stepAt = (v) => STARTS.reduce((n, s, i) => (v >= s ? i : n), 0);
 
-// The Transform homepage as a designer's wireframe: [left, top, width, height] in %, kind, label, when it draws in
+// The Atmosfere Spaces homepage (atmosfere.in) as a designer's wireframe: [left, top, width, height] in %, kind, label, when it draws in
 const WIRE = [
-  [3.5, 4, 9, 4, "fill", "Logo", 0.01],
-  [31, 3, 44, 6, "pill", "Menu", 0.02],
-  [77, 3, 20, 6, "pill", "", 0.03],
-  [44, 14, 53, 66, "img", "Hero photo", 0.035],
-  [3.5, 15, 27, 8, "fill", "Headline", 0.05],
-  [3.5, 26, 22, 8, "fill", "", 0.056],
-  [3.5, 39, 34, 3, "line", "", 0.064],
-  [3.5, 56, 33, 2, "line", "", 0.072],
-  [3.5, 61, 30, 2, "line", "", 0.077],
-  [3.5, 66, 24, 2, "line", "", 0.082],
-  [3.5, 73, 10, 6, "btn", "Buy button", 0.09],
-  [15, 73, 13, 6, "pill", "", 0.096],
-  [3.5, 83.5, 93, 0.3, "line", "", 0.1],
-  ...[0, 1, 2, 3, 4, 5].map((i) => [3.5 + i * 16, 87, 11, 6, "fill", i ? "" : "Key facts", 0.105 + i * 0.005]),
+  [0, 10, 100, 90, "img", "Hero photo", 0.01],
+  [3.5, 3, 15, 5, "fill", "Logo", 0.02],
+  [33, 3.5, 34, 4, "pill", "Menu", 0.03],
+  [84, 2.5, 12, 6, "pill", "", 0.04],
+  [5, 51, 26, 2, "line", "", 0.05],
+  [5, 56, 45, 6.5, "fill", "Headline", 0.056],
+  [5, 64.5, 40, 6.5, "fill", "", 0.064],
+  [5, 74, 34, 2, "line", "", 0.072],
+  [5, 78, 32, 2, "line", "", 0.077],
+  [5, 82, 20, 2, "line", "", 0.082],
+  [5, 87, 13, 6.5, "btn", "Get a quote", 0.09],
+  [20, 87, 11, 6.5, "pill", "", 0.096],
 ];
 const LOOK = {
   fill: "rounded-[3px] bg-white/[0.14]",
@@ -61,8 +59,8 @@ function WireBit({ p, b: [x, y, w, h, kind, label, at] }) {
 
 // A designer's cursor working on the page: draws the plan, picks up the headline, clicks the buy button
 const CUR_AT = [0, 0.06, 0.13, 0.22, 0.29, 0.41, 0.46, 0.5, 0.58, 0.72, 0.75];
-const CUR_X = ["62%", "14%", "70%", "30%", "16%", "16%", "8%", "8%", "55%", "60%", "60%"];
-const CUR_Y = ["66%", "24%", "48%", "40%", "27%", "27%", "76%", "76%", "52%", "48%", "48%"];
+const CUR_X = ["62%", "12%", "70%", "30%", "22%", "22%", "11%", "11%", "55%", "60%", "60%"];
+const CUR_Y = ["66%", "6%", "40%", "50%", "62%", "62%", "90%", "90%", "52%", "48%", "48%"];
 function Cursor({ p }) {
   const left = useTransform(p, CUR_AT, CUR_X);
   const top = useTransform(p, CUR_AT, CUR_Y);
@@ -80,7 +78,7 @@ function Cursor({ p }) {
   );
 }
 
-const SITE = "/images/websites/transform.webp";
+const SITE = "/images/websites/full/atmosfere-spaces.webp";
 
 function Ad({ src, at = "50% 50%", line, button, channel }) {
   return (
@@ -88,14 +86,14 @@ function Ad({ src, at = "50% 50%", line, button, channel }) {
     <span className="absolute -top-7 left-0 hidden whitespace-nowrap rounded bg-black px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--brand)] lg:block">{channel}</span>
     <div className="overflow-hidden rounded-[10px] bg-white text-black shadow-[0_30px_60px_-15px_rgba(0,0,0,0.9)] lg:rounded-[14px]">
       <div className="px-2.5 py-2 lg:px-3.5 lg:py-2.5">
-        <div className="text-[10px] font-semibold leading-tight lg:text-[13px]">Transform</div>
+        <div className="text-[10px] font-semibold leading-tight lg:text-[13px]">Atmosfere</div>
         <div className="text-[9px] leading-tight text-black/60 lg:text-[11px]">Sponsored</div>
       </div>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={src} alt="" loading="lazy" style={{ objectPosition: at }} className="block aspect-[4/5] w-full object-cover" />
       <div className="px-2.5 py-2 lg:px-3.5 lg:py-3">
         <div className="text-[10px] font-medium leading-tight lg:text-[13px]">{line}</div>
-        <div className="mt-1.5 hidden rounded-[6px] bg-[#1c0f9e] py-1.5 text-center text-[12px] font-medium text-white lg:block">{button}</div>
+        <div className="mt-1.5 hidden rounded-[6px] bg-[#2b2724] py-1.5 text-center text-[12px] font-medium text-white lg:block">{button}</div>
       </div>
     </div>
     </div>
@@ -126,8 +124,8 @@ function Trails({ p }) {
   );
 }
 
-// Orders landing on the site, one after another (pack sizes from the real Transform store)
-const ORDERS = [["New order", "Citrus Blue, 12 cans", 0.89], ["New order", "Citrus Blue, 24 cans", 0.92], ["New order", "Citrus Blue, 6 cans", 0.95]];
+// Enquiries landing on the site, one after another (example enquiries for the services Atmosfere offers)
+const ORDERS = [["New enquiry", "Home interiors, 3 BHK", 0.89], ["Site visit booked", "Office fit-out", 0.92], ["New enquiry", "Turnkey interiors", 0.95]];
 function Order({ p, o: [title, what, at] }) {
   const on = useTransform(p, [at, at + 0.025], [0, 1]);
   const y = useTransform(p, [at, at + 0.025], [14, 0]);
@@ -173,28 +171,26 @@ function Stage({ p }) {
             <i className="h-2 w-2 rounded-full bg-white/25 lg:h-2.5 lg:w-2.5" />
             <i className="h-2 w-2 rounded-full bg-white/25 lg:h-2.5 lg:w-2.5" />
           </span>
-          <span className="mx-auto rounded-md bg-white/[0.08] px-3 py-0.5 text-[11px] text-white/75">drinktransform.com</span>
+          <span className="mx-auto rounded-md bg-white/[0.08] px-3 py-0.5 text-[11px] text-white/75">atmosfere.in/spaces</span>
           <span className="w-8" />
         </motion.div>
 
         <div className="relative aspect-[16/10] overflow-hidden bg-[#08080a] ring-1 ring-white/15">
           <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(rgba(129,140,248,0.13)_1px,transparent_1px),linear-gradient(90deg,rgba(129,140,248,0.13)_1px,transparent_1px)] bg-[size:6.25%_10%]" />
-          <div role="img" aria-label="Wireframe of the Transform website" className="absolute inset-0">
+          <div role="img" aria-label="Wireframe of the Atmosfere Spaces website" className="absolute inset-0">
             {WIRE.map((b, i) => <WireBit key={i} p={p} b={b} />)}
           </div>
 
           <motion.div style={{ clipPath: clip }} className="absolute inset-0">
             <motion.div style={{ y: page }} className="absolute inset-x-0 top-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={SITE} alt="The finished Transform website, built by Inloop Media" className="block aspect-[16/10] w-full object-cover" />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/build/page.webp" alt="" className="block aspect-[1100/2900] w-full" />
+              <img src={SITE} alt="The finished Atmosfere Spaces website, built by Inloop Media" className="block aspect-[1100/4574] w-full" />
             </motion.div>
           </motion.div>
           <motion.span aria-hidden="true" style={{ left: edge, opacity: edgeOn }} className="absolute inset-y-0 w-[2px] bg-white shadow-[0_0_24px_4px_rgba(129,140,248,0.9)]" />
 
           {/* the headline, picked up in a design tool */}
-          <motion.div aria-hidden="true" style={{ opacity: pick }} className="absolute left-[3%] top-[12%] h-[25%] w-[27%] border-[1.5px] border-[var(--brand)]">
+          <motion.div aria-hidden="true" style={{ opacity: pick }} className="absolute left-[4%] top-[54.5%] h-[18%] w-[47%] border-[1.5px] border-[var(--brand)]">
             {["-left-1 -top-1", "-right-1 -top-1", "-left-1 -bottom-1", "-right-1 -bottom-1"].map((c) => (
               <i key={c} className={`absolute h-2 w-2 border-[1.5px] border-[var(--brand)] bg-white ${c}`} />
             ))}
@@ -209,19 +205,19 @@ function Stage({ p }) {
         {ORDERS.map((o, i) => <div key={o[1]} className={i ? "hidden lg:block" : ""}><Order p={p} o={o} /></div>)}
       </div>
       <motion.div aria-hidden="true" style={{ x: leftX, opacity: adOn, rotate: -5 }} className="absolute -left-[1%] top-[4%] w-[25%] lg:-left-[3%] lg:w-[23%]">
-        <Ad src="/images/services/athlete.webp" line="Built for the work" button="Shop packs" channel="Instagram ad" />
+        <Ad src="https://res.cloudinary.com/ttndngfd/image/upload/f_auto,q_auto,w_800/inloop/atmosfere/image-1.jpg" line="What the home told us" button="Get a quote" channel="Instagram ad" />
       </motion.div>
       <motion.div aria-hidden="true" style={{ x: rightX, opacity: rightOn, rotate: 5 }} className="absolute -right-[1%] top-[12%] w-[25%] lg:right-0 lg:w-[23%]">
-        <Ad src="/images/services/can.webp" line="Citrus Blue, zero sugar" button="Buy Transform" channel="Facebook ad" />
+        <Ad src="https://res.cloudinary.com/ttndngfd/image/upload/f_auto,q_auto,w_800/inloop/atmosfere/image-9.jpg" line="Interiors, designed and delivered end to end" button="View projects" channel="Facebook ad" />
       </motion.div>
       <motion.div aria-hidden="true" style={{ y: findY, opacity: findOn }} className="absolute inset-x-0 -bottom-[8%] mx-auto w-[64%] rounded-[12px] bg-white p-3 text-black shadow-[0_30px_60px_-15px_rgba(0,0,0,0.9)] lg:-bottom-[5%] lg:w-[46%] lg:rounded-[16px] lg:p-4">
         <span className="absolute -top-7 left-0 hidden whitespace-nowrap rounded bg-black px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--brand)] lg:block">Google search</span>
         <div className="flex items-center gap-2 rounded-full border border-black/15 px-3 py-1.5 text-[11px] lg:text-[14px]">
           <svg viewBox="0 0 16 16" className="h-3 w-3 shrink-0 lg:h-3.5 lg:w-3.5" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="7" cy="7" r="4.6" /><path d="m10.6 10.6 3.4 3.4" /></svg>
-          energy drink for athletes
+          interior designers near me
         </div>
-        <div className="mt-2 text-[12px] font-medium leading-tight text-[#1a0dab] lg:mt-3 lg:text-[17px]">Transform: performance energy drink</div>
-        <div className="mt-1 hidden text-[13px] leading-snug text-black/70 lg:block">100 mg caffeine, 100 mg L-Theanine, zero sugar.</div>
+        <div className="mt-2 text-[12px] font-medium leading-tight text-[#1a0dab] lg:mt-3 lg:text-[17px]">Atmosfere Spaces: turnkey interiors</div>
+        <div className="mt-1 hidden text-[13px] leading-snug text-black/70 lg:block">Interiors, designed and delivered end to end.</div>
       </motion.div>
     </div>
   );

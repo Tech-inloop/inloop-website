@@ -1,18 +1,14 @@
 "use client";
 
-import { useRef, useState } from "react";
 import Link from "next/link";
-import { motion, useMotionValue, useSpring } from "framer-motion";
 import { RevealLines } from "@/components/home/SectionHead";
 import { WEBSITES } from "@/data/websites";
 import { CASE_STUDIES } from "@/data/caseStudies";
 import { BRAND_WORK, workImage, workPoster } from "@/data/brandWork";
 
-// Every brand we've worked with: the case studies first (with their result), then the websites we built.
-// Hover a name and a picture of the real work follows the cursor.
-const POSTER = { apploft: "ai-saas", "luxe-apparel": "ai-fashion", "snack-shack-fmcg-brand-launch": "ai-beauty" };
+// Every brand we've worked with, on two moving strips. Case studies show their result; the rest show real work.
 const BRANDS = [
-  ...CASE_STUDIES.map((c) => ({ name: c.name, what: c.category.split(" · ")[0], did: c.card.result.replace(/\.$/, ""), img: `/images/posters/${POSTER[c.slug]}.webp`, href: `/work/${c.slug}` })),
+  ...CASE_STUDIES.map((c) => ({ name: c.name, what: c.category.split(" · ")[0], did: c.card.result.replace(/\.$/, ""), stat: c.card.result.replace(/\.$/, ""), href: `/work/${c.slug}` })),
   ...WEBSITES.map((w) => ({ name: w.name, what: w.industry, did: w.built.split(", ")[0], img: w.img, href: w.url, out: true })),
 ];
 // Brands from "Our work" that aren't listed yet: clicking opens their tab further down the page
@@ -20,79 +16,84 @@ const cover = (b) => {
   const [kind, file] = b.items.find((it) => it[0] === "i") || b.items[0];
   return kind === "i" ? workImage(b.slug, file, 680) : workPoster(b.slug, file, 680);
 };
+// A short clip for brands that have one: it plays on the card (small and muted)
+const clipOf = (name) => {
+  const b = BRAND_WORK.find((w) => w.name.toLowerCase() === name.toLowerCase());
+  const v = b?.items.find((it) => it[0] === "v");
+  return v && `https://res.cloudinary.com/ttndngfd/video/upload/q_auto,w_480/inloop/${b.slug}/${v[1]}.mp4`;
+};
+BRANDS.forEach((b) => (b.vid = clipOf(b.name)));
 const known = (name) => BRANDS.some((x) => x.name.toLowerCase() === name.toLowerCase());
-BRAND_WORK.filter((b) => b.slug !== "samples" && !known(b.name)).forEach((b) => BRANDS.push({ name: b.name, what: b.what, did: b.did, img: cover(b), href: `#work-${b.slug}` }));
+BRAND_WORK.filter((b) => b.slug !== "samples" && !known(b.name)).forEach((b) => BRANDS.push({ name: b.name, what: b.what, did: b.did, img: cover(b), vid: clipOf(b.name) }));
 
-function Row({ b, i, on, setOn }) {
-  const dim = on !== null && on !== i;
-  const inner = (
+const half = Math.ceil(BRANDS.length / 2);
+const ROWS = [BRANDS.slice(0, half), BRANDS.slice(half)];
+const TILT = [-3, 2, -1.5, 3, -2.5, 1.5];
+
+function Card({ b, i }) {
+  const label = b.out ? `${b.name}, ${b.what} (opens their website)` : `${b.name} case study`;
+  const cls = "group/card relative block h-[230px] w-[180px] shrink-0 overflow-hidden rounded-[18px] bg-[#131315] ring-1 ring-white/10 transition-[transform,opacity] duration-500 [transform:rotate(var(--r))] hover:z-10 hover:![transform:rotate(0deg)_scale(1.08)] group-hover/row:opacity-50 hover:!opacity-100 lg:h-[340px] lg:w-[270px] lg:rounded-[22px]";
+  const style = { "--r": `${TILT[i % TILT.length]}deg` };
+  const inner = b.stat ? (
+    <div className="flex h-full flex-col justify-between bg-[var(--brand)] p-5 text-[#0a0a0a] lg:p-6">
+      <span className="font-mono text-[11px] uppercase tracking-[0.14em]">Case study</span>
+      <span className="text-[30px] font-medium leading-[1.02] tracking-[-0.03em] lg:text-[44px]">{b.stat}</span>
+      <span>
+        <span className="block text-[17px] font-medium leading-tight lg:text-[20px]">{b.name}</span>
+        <span className="mt-1 block text-[13px] opacity-70">{b.what}</span>
+      </span>
+    </div>
+  ) : (
     <>
-      <span className="font-mono text-[11px] text-white/35 lg:w-10">{String(i + 1).padStart(2, "0")}</span>
-      <span className={`flex-1 text-[28px] font-medium leading-[1.1] tracking-[-0.03em] transition-[color,transform] duration-500 lg:text-[48px] ${dim ? "text-white/25" : "text-white"} ${on === i ? "lg:translate-x-3" : ""}`}>{b.name}</span>
-      <span className={`hidden w-[260px] text-[15px] leading-snug transition-colors duration-500 lg:block ${dim ? "text-white/20" : "text-white/60"}`}>{b.what}</span>
-      <span className={`hidden w-[280px] text-[15px] leading-snug transition-colors duration-500 lg:block ${dim ? "text-white/20" : "text-white/80"}`}>{b.did}</span>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={b.img} alt="" loading="lazy" className="h-12 w-[76px] shrink-0 rounded-[6px] object-cover object-top lg:hidden" />
-      <svg viewBox="0 0 16 16" className={`hidden h-4 w-4 shrink-0 transition-[opacity,transform] duration-500 lg:block ${on === i ? "translate-x-0 opacity-100" : "-translate-x-2 opacity-0"}`} fill="none" stroke="currentColor" strokeWidth="1.6"><path d={b.out ? "M5 11 11 5M6 5h5v5" : "M3 8h10M9 4l4 4-4 4"} /></svg>
+      <img src={b.img} alt="" loading="lazy" draggable={false} className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover/card:scale-110" />
+      {b.vid && <video src={b.vid} poster={b.img} autoPlay muted loop playsInline preload="metadata" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover/card:scale-110" />}
+      <span className="absolute inset-0 bg-[linear-gradient(transparent_45%,rgba(0,0,0,0.88))]" />
+      <span className="absolute inset-x-0 bottom-0 p-4 lg:p-5">
+        <span className="block text-[18px] font-medium leading-tight tracking-[-0.02em] text-white lg:text-[22px]">{b.name}</span>
+        <span className="mt-1 block text-[12px] text-white/65 lg:text-[13px]">{b.what}</span>
+        <span className="mt-2 block max-h-0 overflow-hidden text-[13px] text-white/90 opacity-0 transition-all duration-500 group-hover/card:max-h-10 group-hover/card:opacity-100">{b.did} →</span>
+      </span>
     </>
   );
-  const cls = "flex items-center gap-4 border-t border-white/10 py-4 lg:gap-8 lg:py-5";
-  const ev = { onMouseEnter: () => setOn(i), onFocus: () => setOn(i) };
+  // Brands without a page or website: just the card
+  if (!b.href) return <div className={cls} style={style}>{inner}</div>;
+  return b.out ? (
+    <a href={b.href} {...(b.out ? { target: "_blank", rel: "noopener noreferrer" } : {})} aria-label={label} className={cls} style={style}>{inner}</a>
+  ) : (
+    <Link href={b.href} aria-label={label} className={cls} style={style}>{inner}</Link>
+  );
+}
+
+function Strip({ list, back }) {
   return (
-    <li>
-      {b.out ? (
-        <a href={b.href} target="_blank" rel="noopener noreferrer" aria-label={`${b.name}, ${b.what} (opens their website)`} className={cls} {...ev}>{inner}</a>
-      ) : b.href.startsWith("#") ? (
-        <a href={b.href} aria-label={`See our work for ${b.name}`} className={cls} {...ev}>{inner}</a>
-      ) : (
-        <Link href={b.href} aria-label={`${b.name} case study`} className={cls} {...ev}>{inner}</Link>
-      )}
-    </li>
+    <div className="group/row flex w-max hover:[animation-play-state:paused] motion-reduce:animation-none" style={{ animation: `${back ? "oem-marquee-right" : "oem-marquee-left"} ${list.length * 5}s linear infinite` }}>
+      {[0, 1].map((copy) => (
+        <div key={copy} aria-hidden={copy === 1 || undefined} className="flex gap-5 pr-5 lg:gap-7 lg:pr-7">
+          {list.map((b, i) => <Card key={b.name} b={b} i={i + (back ? 3 : 0)} />)}
+        </div>
+      ))}
+    </div>
   );
 }
 
 export default function HomeBrands() {
-  const box = useRef(null);
-  const [on, setOn] = useState(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 260, damping: 28 });
-  const sy = useSpring(y, { stiffness: 260, damping: 28 });
-  const move = (e) => {
-    const r = box.current.getBoundingClientRect();
-    x.set(e.clientX - r.left);
-    y.set(e.clientY - r.top);
-  };
-
   return (
-    <section id="brands" className="relative bg-[#000000] py-[100px] lg:py-[140px]">
+    <section id="brands" className="relative overflow-hidden bg-[#000000] py-[90px] lg:py-[120px]">
       <div className="gs-wrap">
-        <div className="flex flex-col gap-4 pb-10 lg:flex-row lg:items-end lg:justify-between lg:pb-14">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <RevealLines lines={["Brands we've worked with"]} className="gs-h2" />
           <p className="max-w-[380px] text-[16px] leading-[1.5] text-white/60 lg:text-[18px]">
-            {BRANDS.length} brands across fashion, beauty, FMCG, travel, apps and more. Hover a name to see the work.
+            {BRANDS.length} brands across fashion, beauty, FMCG, travel, apps and more. Tap a card to see more.
           </p>
         </div>
+      </div>
 
-        <div ref={box} onMouseMove={move} onMouseLeave={() => setOn(null)} className="relative">
-          <ul className="border-b border-white/10">
-            {BRANDS.map((b, i) => <Row key={b.name} b={b} i={i} on={on} setOn={setOn} />)}
-          </ul>
-
-          {/* the picture that follows the cursor */}
-          <motion.div aria-hidden="true" style={{ x: sx, y: sy }} className="pointer-events-none absolute left-0 top-0 z-10 hidden lg:block">
-            <motion.div
-              animate={{ opacity: on === null ? 0 : 1, scale: on === null ? 0.85 : 1, rotate: on === null ? 0 : -4 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="relative ml-[48px] -mt-[120px] h-[240px] w-[340px] overflow-hidden rounded-[14px] bg-[#131315] shadow-[0_40px_80px_-20px_rgba(0,0,0,0.9)] ring-1 ring-white/15"
-            >
-              {BRANDS.map((b, i) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img key={b.name} src={b.img} alt="" className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-300 ${on === i ? "opacity-100" : "opacity-0"}`} />
-              ))}
-            </motion.div>
-          </motion.div>
-        </div>
+      <div className="relative mt-14 -rotate-[4deg] space-y-6 py-8 lg:mt-20 lg:space-y-8">
+        <Strip list={ROWS[0]} />
+        <Strip list={ROWS[1]} back />
+        <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-[12vw] bg-[linear-gradient(90deg,#000,transparent)]" />
+        <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-[12vw] bg-[linear-gradient(270deg,#000,transparent)]" />
       </div>
     </section>
   );

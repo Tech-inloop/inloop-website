@@ -23,8 +23,9 @@ export function LogoStrip() {
   );
 }
 
-// The showreel: eleven cuts. A new word lands on every second one. New edit? Update CUTS with the second each cut starts.
-const CUTS = [0, 1.067, 1.967, 2.533, 3.3, 3.967, 5.067, 5.567, 6.567, 7.267, 8.167];
+// The showreel: one scene per word, each 1.6s (Monèshrey packaging, our studio shoot, a Monèshrey creator reel,
+// atmosfere.in, an ads dashboard, the Transform campaign). New edit? Update CUTS with the second each scene starts.
+const CUTS = [0, 1.6, 3.2, 4.8, 6.4, 8.0];
 const WORDS = ["Branding", "Content", "Social", "Websites", "Performance", "Campaigns"];
 
 function Showreel() {
@@ -39,7 +40,7 @@ function Showreel() {
     let raf = 0;
     const follow = () => {
       const cut = CUTS.findLastIndex((t) => v.currentTime >= t - 0.02);
-      setWord(Math.floor(Math.max(0, cut) / 2));
+      setWord(Math.max(0, cut));
       raf = requestAnimationFrame(follow);
     };
     const go = () => {

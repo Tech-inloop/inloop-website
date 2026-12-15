@@ -6,9 +6,9 @@ const AUTHOR = "Inloop Media Team";
 const IMG = {
   seo: "/images/ad-2.webp",
   performance: "/images/ad-1.webp",
-  ecommerce: "/videos/ai-d2c.mp4",
-  branding: "/videos/ai-services.mp4",
-  content: "/videos/ai-beauty.mp4",
+  ecommerce: "https://res.cloudinary.com/ttndngfd/video/upload/q_auto/inloop/transform/video-4.mp4",
+  branding: "https://res.cloudinary.com/ttndngfd/video/upload/q_auto/inloop/atmosfere/video-18.mp4",
+  content: "https://res.cloudinary.com/ttndngfd/video/upload/q_auto/inloop/moneshrey/ugc-video-1.mp4",
   influencer: "/videos/ai-fashion.mp4",
 };
 

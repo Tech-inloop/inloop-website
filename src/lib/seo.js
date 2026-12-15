@@ -1,8 +1,9 @@
+import { posterOf } from "@/lib/media";
 // Titles, descriptions, canonicals, share cards and structured data (JSON-LD) for every page.
 import { SITE_URL, SITE_NAME, ADDRESS, OFFICE_HOURS_SCHEMA, GEO, GOOGLE_PROFILE } from "@/data/site";
 import { EMAIL, PHONES, INSTAGRAM, COMPANY_LINKEDIN } from "@/data/team";
 
-const abs = (path) => `${SITE_URL}${path === "/" ? "" : path}`;
+const abs = (path) => (path.startsWith("http") ? path : `${SITE_URL}${path === "/" ? "" : path}`);
 const ORG = { "@id": `${SITE_URL}/#organization` };
 const OG_IMAGE = { url: "/images/og.jpg", width: 1200, height: 630, alt: "Inloop Media" };
 
@@ -94,7 +95,7 @@ export const postLd = (p) => ({
   headline: p.title,
   description: p.description,
   url: abs(`/blog/${p.slug}`),
-  image: abs(p.media.endsWith(".mp4") ? p.media.replace("/videos/", "/images/posters/").replace(".mp4", ".webp") : p.media),
+  image: abs(p.media.endsWith(".mp4") ? posterOf(p.media) : p.media),
   datePublished: p.date,
   dateModified: p.updated,
   author: p.person ? { "@type": "Person", name: p.person } : { "@type": "Organization", name: p.author, url: SITE_URL },

@@ -1,28 +1,31 @@
 import CTA from "@/components/CTA";
-import Media from "@/components/gs/Media";
 import CaseVisual from "@/components/gs/CaseVisual";
 import WebsiteCards from "@/components/WebsiteCards";
+import { ServiceScene } from "@/components/ServiceCards";
 import { Kicker } from "@/components/gs/Type";
 import { FadeUp, RevealLines } from "@/components/home/SectionHead";
-import { ArrowLink, Button, CardGrid, Chips, Faq, H2, P, Points, Section, Steps, Table } from "@/components/gs/Blocks";
+import { ArrowLink, Button, CardGrid, Chips, Examples, Faq, H2, P, Points, Section, Steps, TableCards } from "@/components/gs/Blocks";
 import { getService } from "@/data/services";
 import { getCaseStudy } from "@/data/caseStudies";
 
 function Hero({ s }) {
   return (
-    <section className="relative flex min-h-[100svh] items-end overflow-hidden bg-[#000000] pb-16 pt-[140px] md:items-center md:pb-20">
-      <div className="absolute inset-0"><Media src={s.media} /></div>
-      <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/75 to-black/30" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#000000] via-transparent to-black/40" />
-      <div className="gs-wrap-64 relative">
+    <section className="relative overflow-hidden bg-[#000000] pb-16 pt-[130px] md:pb-20 lg:pt-[160px]">
+      <div aria-hidden="true" className="pointer-events-none absolute -right-[10%] -top-[40%] h-[120%] w-[70%] bg-[radial-gradient(closest-side,rgba(129,140,248,0.18),transparent)]" />
+      <div className="gs-wrap-64 relative grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:gap-16">
+        <div>
         <Kicker size="sm">{s.kicker}</Kicker>
-        <RevealLines as="h1" lines={[s.h1]} className="mt-5 max-w-[960px] text-[40px] md:text-[72px] font-medium leading-[1.04] tracking-[-0.03em] text-white" />
+        <RevealLines as="h1" lines={[s.h1]} className="mt-5 max-w-[960px] text-[40px] md:text-[64px] font-medium leading-[1.04] tracking-[-0.03em] text-white" />
         <FadeUp delay={0.25}>
           <p className="mt-7 max-w-[640px] text-[17px] md:text-[19px] font-light leading-[1.55] text-white/85">{s.intro}</p>
           <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5">
             <Button href="#contact">{s.cta}</Button>
             <ArrowLink href={s.link.href}>{s.link.label}</ArrowLink>
           </div>
+        </FadeUp>
+        </div>
+        <FadeUp delay={0.15}>
+          <ServiceScene href={`/services/${s.slug}`} className="aspect-[4/3.4] w-full rounded-[22px]" />
         </FadeUp>
       </div>
     </section>
@@ -80,13 +83,13 @@ export default function ServiceDetailClient({ slug }) {
 
       {s.examples && (
         <Section kicker="Examples" title={s.examples.h}>
-          <Points items={s.examples.items.map((x) => ({ ...x, d: upper(x.d) }))} />
+          <Examples items={s.examples.items.map((x) => ({ ...x, d: upper(x.d) }))} />
         </Section>
       )}
 
       {s.table && (
         <Section kicker={s.table.kicker} title={s.table.h}>
-          <Table head={s.table.head} rows={s.table.rows} className="mt-10" />
+          <TableCards head={s.table.head} rows={s.table.rows} />
         </Section>
       )}
 
