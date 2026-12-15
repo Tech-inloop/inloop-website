@@ -6,18 +6,81 @@ import { RevealLines } from "@/components/home/SectionHead";
 import { ArrowLink } from "@/components/gs/Blocks";
 
 // One real client website, built in front of you as you scroll:
-// its line sketch, then its design, then the live page, then the ads and search result that bring people to it.
+// its wireframe, then its design, then the live page, then the ads and search result that bring people to it.
 const STEPS = [
-  { label: "Strategy", href: "/services/branding", items: ["Growth strategy", "Brand positioning", "Creative direction", "Market discovery", "Competitive research"] },
-  { label: "Creative", href: "/services/content", items: ["Art direction", "UX / UI design", "Motion and animation", "Interactive design", "Visual identity"] },
-  { label: "Tech", href: "/services/website", items: ["Next.js and React apps", "Marketing automation", "WebGL / Three.js", "API integrations", "Full-stack engineering"] },
-  { label: "Growth", href: "/services/performance", items: ["SEO and content systems", "Paid ads and funnels", "Email automation", "Analytics and tracking", "Conversion optimisation"] },
+  { label: "Strategy", href: "/services/branding", line: "We study your market and plan what to build, and why.", items: ["Growth strategy", "Brand positioning", "Creative direction", "Market research"] },
+  { label: "Creative", href: "/services/content", line: "We design how your brand looks, moves and feels.", items: ["Art direction", "UX / UI design", "Motion", "Visual identity"] },
+  { label: "Tech", href: "/services/website", line: "We build it fast, and ready to sell from day one.", items: ["Next.js and React", "WebGL / Three.js", "API integrations", "Automation"] },
+  { label: "Growth", href: "/services/performance", line: "We bring the right people to it, with ads and search.", items: ["SEO", "Paid ads and funnels", "Email automation", "Analytics"] },
 ];
 const STARTS = [0, 0.17, 0.45, 0.74]; // where each step begins in the scroll
 const stepAt = (v) => STARTS.reduce((n, s, i) => (v >= s ? i : n), 0);
 
+// The Transform homepage as a designer's wireframe: [left, top, width, height] in %, kind, label, when it draws in
+const WIRE = [
+  [3.5, 4, 9, 4, "fill", "Logo", 0.01],
+  [31, 3, 44, 6, "pill", "Menu", 0.02],
+  [77, 3, 20, 6, "pill", "", 0.03],
+  [44, 14, 53, 66, "img", "Hero photo", 0.035],
+  [3.5, 15, 27, 8, "fill", "Headline", 0.05],
+  [3.5, 26, 22, 8, "fill", "", 0.056],
+  [3.5, 39, 34, 3, "line", "", 0.064],
+  [3.5, 56, 33, 2, "line", "", 0.072],
+  [3.5, 61, 30, 2, "line", "", 0.077],
+  [3.5, 66, 24, 2, "line", "", 0.082],
+  [3.5, 73, 10, 6, "btn", "Buy button", 0.09],
+  [15, 73, 13, 6, "pill", "", 0.096],
+  [3.5, 83.5, 93, 0.3, "line", "", 0.1],
+  ...[0, 1, 2, 3, 4, 5].map((i) => [3.5 + i * 16, 87, 11, 6, "fill", i ? "" : "Key facts", 0.105 + i * 0.005]),
+];
+const LOOK = {
+  fill: "rounded-[3px] bg-white/[0.14]",
+  line: "rounded-full bg-white/[0.1]",
+  pill: "rounded-full border border-white/25",
+  btn: "rounded-[4px] bg-[var(--brand)]/70",
+  img: "rounded-[4px] border border-dashed border-white/25 bg-white/[0.025]",
+};
+
+function WireBit({ p, b: [x, y, w, h, kind, label, at] }) {
+  const on = useTransform(p, [at, at + 0.03], [0, 1]);
+  return (
+    <motion.div style={{ left: `${x}%`, top: `${y}%`, width: `${w}%`, height: `${h}%`, opacity: on, scaleX: on }} className={`absolute origin-left ${LOOK[kind]}`}>
+      {kind === "img" && (
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full text-white/15" fill="none" stroke="currentColor" strokeWidth="0.25">
+          <path d="M0 0 100 100M100 0 0 100" vectorEffect="non-scaling-stroke" />
+        </svg>
+      )}
+      {label && (
+        <span className={`absolute whitespace-nowrap font-mono text-[8px] uppercase tracking-[0.12em] text-[var(--brand)] lg:text-[10px] ${kind === "img" ? "left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded bg-black px-2 py-1" : "-top-[13px] left-0 lg:-top-[16px]"}`}>
+          {label}
+        </span>
+      )}
+    </motion.div>
+  );
+}
+
+// A designer's cursor working on the page: draws the plan, picks up the headline, clicks the buy button
+const CUR_AT = [0, 0.06, 0.13, 0.22, 0.29, 0.41, 0.46, 0.5, 0.58, 0.72, 0.75];
+const CUR_X = ["62%", "14%", "70%", "30%", "16%", "16%", "8%", "8%", "55%", "60%", "60%"];
+const CUR_Y = ["66%", "24%", "48%", "40%", "27%", "27%", "76%", "76%", "52%", "48%", "48%"];
+function Cursor({ p }) {
+  const left = useTransform(p, CUR_AT, CUR_X);
+  const top = useTransform(p, CUR_AT, CUR_Y);
+  const opacity = useTransform(p, [0, 0.02, 0.72, 0.75], [0, 1, 1, 0]);
+  const scale = useTransform(p, [0.27, 0.29, 0.31, 0.47, 0.49, 0.51], [1, 0.78, 1, 1, 0.78, 1]);
+  const ring = useTransform(p, [0.47, 0.49, 0.53], [0, 1, 0]);
+  const ringScale = useTransform(p, [0.47, 0.53], [0.4, 1.8]);
+  return (
+    <motion.div aria-hidden="true" style={{ left, top, opacity }} className="pointer-events-none absolute z-10">
+      <motion.span style={{ opacity: ring, scale: ringScale }} className="absolute -left-3 -top-3 h-6 w-6 rounded-full border-2 border-white" />
+      <motion.svg style={{ scale }} viewBox="0 0 24 24" className="h-5 w-5 origin-top-left drop-shadow-[0_4px_10px_rgba(0,0,0,0.6)] lg:h-6 lg:w-6">
+        <path d="M3 2l7.5 19 2.6-7.9L21 10.5z" fill="#fff" stroke="#000" strokeWidth="1.2" strokeLinejoin="round" />
+      </motion.svg>
+    </motion.div>
+  );
+}
+
 const SITE = "/images/websites/transform.webp";
-const img = "absolute inset-0 block h-full w-full object-cover";
 
 function Ad({ src, at = "50% 50%", line, button }) {
   return (
@@ -42,8 +105,6 @@ function Stage({ p }) {
   const clip = useMotionTemplate`inset(0 ${ink}% 0 0)`;
   const edge = useTransform(ink, (v) => `${100 - v}%`);
   const edgeOn = useTransform(p, [0.165, 0.18, 0.39, 0.405], [0, 1, 1, 0]);
-  const sketchIn = useTransform(p, [0, 0.12], [35, 0]);
-  const sketchClip = useMotionTemplate`inset(0 0 ${sketchIn}% 0)`;
   const pick = useTransform(p, [0.28, 0.32, 0.42, 0.45], [0, 1, 1, 0]);
   // 3. it becomes a live page, and scrolls
   const bar = useTransform(p, [0.43, 0.47], [0, 1]);
@@ -73,10 +134,9 @@ function Stage({ p }) {
 
         <div className="relative aspect-[16/10] overflow-hidden bg-[#08080a] ring-1 ring-white/15">
           <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(rgba(129,140,248,0.13)_1px,transparent_1px),linear-gradient(90deg,rgba(129,140,248,0.13)_1px,transparent_1px)] bg-[size:6.25%_10%]" />
-          <motion.div style={{ clipPath: sketchClip }} className="absolute inset-0">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/build/sketch.webp" alt="Line sketch of the Transform website" className={img} />
-          </motion.div>
+          <div role="img" aria-label="Wireframe of the Transform website" className="absolute inset-0">
+            {WIRE.map((b, i) => <WireBit key={i} p={p} b={b} />)}
+          </div>
 
           <motion.div style={{ clipPath: clip }} className="absolute inset-0">
             <motion.div style={{ y: page }} className="absolute inset-x-0 top-0">
@@ -94,6 +154,7 @@ function Stage({ p }) {
               <i key={c} className={`absolute h-2 w-2 border-[1.5px] border-[var(--brand)] bg-white ${c}`} />
             ))}
           </motion.div>
+          <Cursor p={p} />
           <motion.span aria-hidden="true" style={{ opacity: dim }} className="absolute inset-0 bg-black" />
         </div>
       </motion.div>
@@ -116,13 +177,27 @@ function Stage({ p }) {
   );
 }
 
+// One part of the progress bar: fills while its step plays
+function Seg({ p, i, on, go }) {
+  const end = STARTS[i + 1] ?? 1;
+  const fill = useTransform(p, [STARTS[i], end], [0, 1]);
+  return (
+    <button type="button" aria-current={i === on ? "step" : undefined} onClick={() => go(i)} className="group flex-1 cursor-pointer pt-3 text-left">
+      <span className="block h-[2px] overflow-hidden bg-white/15">
+        <motion.i style={{ scaleX: fill }} className="block h-full w-full origin-left bg-white" />
+      </span>
+      <span className={`mt-2.5 block text-[12px] font-medium lg:text-[13px] ${i === on ? "text-white" : "text-white/45 group-hover:text-white/80"}`}>{STEPS[i].label}</span>
+    </button>
+  );
+}
+
 export default function HomeBuild() {
   const ref = useRef(null);
   const [on, setOn] = useState(0);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const p = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.0005 });
   useMotionValueEvent(p, "change", (v) => setOn(stepAt(v)));
-  const line = useTransform(p, [0, 1], [0, 1]);
+  const step = STEPS[on];
 
   const go = (i) => {
     const el = ref.current;
@@ -133,34 +208,29 @@ export default function HomeBuild() {
 
   return (
     <section ref={ref} className="relative h-[420vh] bg-[#000000]">
-      <div className="sticky top-0 flex h-[100svh] flex-col overflow-hidden pt-[96px] lg:pt-[110px]">
-        <div className="gs-wrap w-full">
-          <RevealLines lines={["We don't just consult, we build"]} className="gs-h2" />
-        </div>
-        <div className="gs-wrap flex w-full flex-1 flex-col gap-12 pt-14 lg:min-h-0 lg:flex-row lg:items-center lg:justify-between lg:gap-14 lg:pb-12 lg:pt-6">
-          <div className="order-2 lg:order-1 lg:w-[290px] lg:shrink-0">
-            <div className="relative lg:pl-7">
-              <span aria-hidden="true" className="absolute bottom-0 left-0 top-0 hidden w-[2px] bg-white/15 lg:block">
-                <motion.i style={{ scaleY: line }} className="block h-full w-full origin-top bg-white" />
-              </span>
-              {STEPS.map((s, i) => (
-                <div key={s.label} className={i === on ? "" : "hidden lg:block"}>
-                  <button type="button" aria-expanded={i === on} onClick={() => go(i)} className={`block cursor-pointer py-1.5 text-left font-medium leading-[1.1] tracking-[-0.03em] transition-[font-size,color] duration-500 ${i === on ? "text-[38px] text-white lg:text-[48px]" : "text-[26px] text-white/55 hover:text-white"}`}>
-                    {s.label}
-                  </button>
-                  <div className={`grid transition-[grid-template-rows,opacity] duration-500 ${i === on ? "grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0"}`}>
-                    <div className="overflow-hidden">
-                      <ul className="flex flex-col gap-1 pb-4 pt-2 text-[16px] leading-[1.45] text-white/80">
-                        {s.items.map((t) => <li key={t}>{t}</li>)}
-                      </ul>
-                      <div className="pb-5"><ArrowLink href={s.href}>Explore {s.label}</ArrowLink></div>
-                    </div>
-                  </div>
-                </div>
-              ))}
+      <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden pb-6 pt-[84px] lg:pb-0 lg:pt-[72px]">
+        <div className="gs-wrap flex w-full flex-col gap-7 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
+          <div className="contents lg:flex lg:w-[380px] lg:shrink-0 lg:flex-col">
+            <RevealLines lines={["We don't just", "consult, we build"]} className="order-1 lg:order-none text-[34px] font-medium leading-[1.05] tracking-[-0.035em] lg:text-[52px]" />
+
+            <div className="order-3 lg:order-none lg:mt-14 lg:min-h-[250px]">
+                <motion.div key={on} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}>
+                  <div className="font-mono text-[12px] tracking-[0.14em] text-[var(--brand)]">0{on + 1} / 04</div>
+                  <h3 className="mt-2 text-[30px] font-medium leading-[1.1] tracking-[-0.03em] lg:mt-3 lg:text-[40px]">{step.label}</h3>
+                  <p className="mt-2 max-w-[340px] text-[16px] leading-[1.5] text-white/70 lg:mt-3 lg:text-[18px]">{step.line}</p>
+                  <ul className="mt-5 hidden flex-wrap gap-2 lg:flex">
+                    {step.items.map((t) => <li key={t} className="rounded-full border border-white/15 px-3 py-1 text-[13px] text-white/80">{t}</li>)}
+                  </ul>
+                  <div className="mt-4 lg:mt-6"><ArrowLink href={step.href}>Explore {step.label}</ArrowLink></div>
+                </motion.div>
+            </div>
+
+            <div className="order-4 flex gap-3 lg:order-none lg:mt-8">
+              {STEPS.map((s, i) => <Seg key={s.label} p={p} i={i} on={on} go={go} />)}
             </div>
           </div>
-          <div className="order-1 w-full lg:order-2 lg:w-[min(940px,calc((100svh-300px)*1.6))]">
+
+          <div className="order-2 w-full pt-6 lg:w-[min(1000px,calc((100svh-200px)*1.6))] lg:pt-0">
             <Stage p={p} />
           </div>
         </div>
