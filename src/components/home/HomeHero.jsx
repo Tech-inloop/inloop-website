@@ -23,8 +23,8 @@ export function LogoStrip() {
   );
 }
 
-// The showreel: one scene per word, each 1.6s (Monèshrey packaging, our studio shoot, a Monèshrey creator reel,
-// atmosfere.in, an ads dashboard, the Transform campaign). New edit? Update CUTS with the second each scene starts.
+// The showreel: one still shot per word, each 1.6s (Monèshrey pouch, our studio shoot, Monèshrey faces,
+// atmosfere.in, a Khuraak ad, the Transform campaign). Bump ?v= when the file changes so browsers fetch the new one. New edit? Update CUTS with the second each scene starts.
 const CUTS = [0, 1.6, 3.2, 4.8, 6.4, 8.0];
 const WORDS = ["Branding", "Content", "Social", "Websites", "Performance", "Campaigns"];
 
@@ -67,8 +67,8 @@ function Showreel() {
   return (
     <div aria-hidden="true" className="absolute inset-0">
       <video ref={ref} muted loop playsInline preload="auto" className="absolute inset-0 h-full w-full object-cover">
-        <source src="/videos/hero-reel-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
-        <source src="/videos/hero-reel.mp4" type="video/mp4" />
+        <source src="/videos/hero-reel-mobile.mp4?v=3" type="video/mp4" media="(max-width: 767px)" />
+        <source src="/videos/hero-reel.mp4?v=3" type="video/mp4" />
       </video>
       {/* keeps the white word readable over the brightest shots */}
       <div className="absolute inset-0 bg-black/45" />
