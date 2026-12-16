@@ -65,8 +65,8 @@ function Showreel() {
         className="h-full w-full object-contain md:![mask-image:var(--edge-md)] md:![-webkit-mask-image:var(--edge-md)] [@media(min-aspect-ratio:16/9)]:object-cover [@media(min-aspect-ratio:16/9)]:![mask-image:none] [@media(min-aspect-ratio:16/9)]:![-webkit-mask-image:none]"
         style={{ maskImage: EDGE, WebkitMaskImage: EDGE, maskComposite: "intersect", WebkitMaskComposite: "source-in", "--edge-md": EDGE_MD }}
       >
-        <source src="/videos/hero-banner-mobile.mp4?v=1" type="video/mp4" media="(max-width: 767px)" />
-        <source src="/videos/hero-banner.mp4?v=1" type="video/mp4" />
+        <source src="/videos/hero-banner-mobile.mp4?v=2" type="video/mp4" media="(max-width: 767px)" />
+        <source src="/videos/hero-banner.mp4?v=2" type="video/mp4" />
       </video>
       {/* desktop: the film fills the screen, so the line and buttons at its foot get a dark floor */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-[22%] bg-gradient-to-t from-black/85 to-transparent md:block" />
