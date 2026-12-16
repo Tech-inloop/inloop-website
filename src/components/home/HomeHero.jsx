@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowLink, Button } from "@/components/gs/Blocks";
 
@@ -23,32 +23,20 @@ export function LogoStrip() {
   );
 }
 
-// The showreel: one still shot per word, each 1.6s (Monèshrey pouch, our studio shoot, Monèshrey faces,
-// atmosfere.in, a Khuraak ad, the Transform campaign). Bump ?v= when the file changes so browsers fetch the new one. New edit? Update CUTS with the second each scene starts.
-const CUTS = [0, 1.6, 3.2, 4.8, 6.4, 8.0];
-const WORDS = ["Branding", "Content", "Social", "Websites", "Performance", "Campaigns"];
+// The homepage banner film (made by the team, has its own words). Shown whole, never cropped: the dark
+// around it is the film's own black, so the edges disappear. Bump ?v= when the file changes.
+const FILM_BG = "#050505";
+const EDGE = "linear-gradient(to right, transparent, #000 3%, #000 97%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent)";
 
 function Showreel() {
   const ref = useRef(null);
-  const [word, setWord] = useState(0);
   useEffect(() => {
     const v = ref.current;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return v.pause();
     // starts as the intro loader lifts, and rests while it is off screen
     let seen = true;
     let ready = false;
-    let raf = 0;
-    const follow = () => {
-      const cut = CUTS.findLastIndex((t) => v.currentTime >= t - 0.02);
-      setWord(Math.max(0, cut));
-      raf = requestAnimationFrame(follow);
-    };
-    const go = () => {
-      cancelAnimationFrame(raf);
-      if (!seen || !ready) return v.pause();
-      v.play().catch(() => {});
-      follow();
-    };
+    const go = () => (seen && ready ? v.play().catch(() => {}) : v.pause());
     const id = setTimeout(() => {
       ready = true;
       go();
@@ -60,23 +48,24 @@ function Showreel() {
     io.observe(v);
     return () => {
       clearTimeout(id);
-      cancelAnimationFrame(raf);
       io.disconnect();
     };
   }, []);
   return (
-    <div aria-hidden="true" className="absolute inset-0">
-      <video ref={ref} muted loop playsInline preload="auto" className="absolute inset-0 h-full w-full object-cover">
-        <source src="/videos/hero-reel-mobile.mp4?v=3" type="video/mp4" media="(max-width: 767px)" />
-        <source src="/videos/hero-reel.mp4?v=3" type="video/mp4" />
+    <div aria-hidden="true" className="absolute inset-x-0 top-[64px] bottom-[170px] md:top-[72px] md:bottom-[110px]">
+      {/* soft edges: some screens draw video black a shade off the page's black, so no hard line shows */}
+      <video
+        ref={ref}
+        muted
+        loop
+        playsInline
+        preload="auto"
+        className="h-full w-full object-contain"
+        style={{ maskImage: EDGE, WebkitMaskImage: EDGE, maskComposite: "intersect", WebkitMaskComposite: "source-in" }}
+      >
+        <source src="/videos/hero-banner-mobile.mp4?v=1" type="video/mp4" media="(max-width: 767px)" />
+        <source src="/videos/hero-banner.mp4?v=1" type="video/mp4" />
       </video>
-      {/* keeps the white word readable over the brightest shots */}
-      <div className="absolute inset-0 bg-black/45" />
-      <div className="absolute inset-0 flex items-center justify-center">
-        <span className="whitespace-nowrap font-medium leading-none tracking-[-0.06em] text-white" style={{ fontSize: `${168 / Math.max(6.4, WORDS[word].length)}vw` }}>
-          {WORDS[word]}
-        </span>
-      </div>
     </div>
   );
 }
@@ -88,11 +77,9 @@ export default function HomeHero() {
   const lift = useTransform(scrollY, range(80, 480, 0, -50));
 
   return (
-    <section className="relative h-[calc(100svh+700px)] bg-[#000000]">
+    <section className="relative h-[calc(100svh+700px)]" style={{ background: FILM_BG }}>
       <div className="sticky top-0 h-[100svh] min-h-[600px] overflow-hidden">
         <Showreel />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[150px] bg-gradient-to-b from-black/70 to-transparent" />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[32%] bg-gradient-to-t from-black via-black/60 to-transparent" />
         <motion.div style={{ opacity: words, y: lift }} className="absolute inset-x-0 bottom-0 z-10 pb-8 md:pb-12">
           <div className="gs-wrap flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-12">
             <h1 className="max-w-[360px] text-balance text-[19px] font-medium leading-[1.3] text-white md:text-[22px]">
