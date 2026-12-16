@@ -23,9 +23,11 @@ export function LogoStrip() {
   );
 }
 
-// The homepage banner film (made by the team, has its own words). Shown whole, never cropped: the dark
-// around it is the film's own black, so the edges disappear. Bump ?v= when the file changes.
+// The homepage banner film (made by the team, has its own words). Desktop: full screen edge to edge (wide
+// screens fill completely; 16:10 laptops keep a thin black band top and bottom so no words get cut). Phones: shown
+// whole (a tall screen would cut its words). Soft edges let any band melt into the black around it. Bump ?v= when the file changes.
 const FILM_BG = "#050505";
+const EDGE_MD = "linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent)";
 const EDGE = "linear-gradient(to right, transparent, #000 3%, #000 97%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent)";
 
 function Showreel() {
@@ -52,7 +54,7 @@ function Showreel() {
     };
   }, []);
   return (
-    <div aria-hidden="true" className="absolute inset-x-0 top-[64px] bottom-[170px] md:top-[72px] md:bottom-[110px]">
+    <div aria-hidden="true" className="absolute inset-x-0 top-[64px] bottom-[170px] md:inset-0">
       {/* soft edges: some screens draw video black a shade off the page's black, so no hard line shows */}
       <video
         ref={ref}
@@ -60,12 +62,14 @@ function Showreel() {
         loop
         playsInline
         preload="auto"
-        className="h-full w-full object-contain"
-        style={{ maskImage: EDGE, WebkitMaskImage: EDGE, maskComposite: "intersect", WebkitMaskComposite: "source-in" }}
+        className="h-full w-full object-contain md:![mask-image:var(--edge-md)] md:![-webkit-mask-image:var(--edge-md)] [@media(min-aspect-ratio:16/9)]:object-cover [@media(min-aspect-ratio:16/9)]:![mask-image:none] [@media(min-aspect-ratio:16/9)]:![-webkit-mask-image:none]"
+        style={{ maskImage: EDGE, WebkitMaskImage: EDGE, maskComposite: "intersect", WebkitMaskComposite: "source-in", "--edge-md": EDGE_MD }}
       >
         <source src="/videos/hero-banner-mobile.mp4?v=1" type="video/mp4" media="(max-width: 767px)" />
         <source src="/videos/hero-banner.mp4?v=1" type="video/mp4" />
       </video>
+      {/* desktop: the film fills the screen, so the line and buttons at its foot get a dark floor */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-[22%] bg-gradient-to-t from-black/85 to-transparent md:block" />
     </div>
   );
 }
