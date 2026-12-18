@@ -79,6 +79,8 @@ export default function LeadForm({ className = "" }) {
         return;
       }
       if (!res.ok || !data.ok) throw new Error(data.error || "Something went wrong");
+      // Meta Pixel: count a lead only once the enquiry is saved (d.website is the bot trap)
+      if (!d.website) window.fbq?.("track", "Lead");
       form.reset();
       setState({ status: "done" });
     } catch (err) {
