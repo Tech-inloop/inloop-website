@@ -30,6 +30,8 @@ export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Creative Marketing Agency in India | Inloop Media",
   description: "Inloop Media is a creative and digital marketing agency in India. Branding, social media, websites, SEO and performance marketing for growing brands.",
+  // Proves to Meta Business that this domain is ours
+  verification: { other: { "facebook-domain-verification": "ohputrbvv0qi1om95uwdy7301auczi" } },
 };
 
 export default function RootLayout({ children }) {
