@@ -1,5 +1,5 @@
 "use client";
-// The websites we've built, each in a browser window with its whole page scrolling slowly. Work page + website service page.
+// The websites we've built, each in a browser window with its whole page scrolling slowly. Work page only.
 import { motion } from "framer-motion";
 import { sizeOf } from "@/lib/media";
 import { WEBSITES, domainOf, siteAlt } from "@/data/websites";

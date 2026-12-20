@@ -1,5 +1,5 @@
 // Every service page. A page shows only the sections it has here, in this order:
-//   hero → services (what's included) → approach → process → examples / portfolio → results → fit → pricing → FAQ → related
+//   hero → services (what's included) → approach → process → examples → results → fit → pricing → FAQ → related
 // `seo: false` = no full copy yet: the page works and is linked, but stays out of Google until it's written.
 // `crm` (in LeadForm) is separate: renaming a service here doesn't affect enquiries.
 
@@ -11,7 +11,6 @@ export const SERVICES = [
     nav: "Branding",
     group: "Strategy and brand",
     hub: { t: "Branding agency services", d: "brand strategy, logo and visual identity, messaging and guidelines.", cta: "Branding" },
-    media: "https://res.cloudinary.com/ttndngfd/video/upload/q_auto/inloop/atmosfere/video-18.mp4",
     meta: { title: "Branding Agency in India | Brand Strategy & Identity", description: "Inloop Media is a branding agency in India. We build brand strategy, logos, visual identity, messaging and brand guidelines for growing brands." },
     kicker: "Brand strategy & identity",
     h1: "Branding agency in India for brands people remember",
@@ -77,7 +76,6 @@ export const SERVICES = [
     nav: "Social Media Marketing",
     group: "Creative and content",
     hub: { t: "Social media marketing", d: "strategy, content calendars, design, captions and community.", cta: "Social media marketing" },
-    media: "https://res.cloudinary.com/ttndngfd/video/upload/q_auto/inloop/moneshrey/ugc-video-1.mp4",
     meta: { title: "Social Media Marketing Agency in India | Inloop Media", description: "Social media marketing and management for brands across India: strategy, content calendars, reels, design, captions and community." },
     kicker: "Social media marketing & management",
     h1: "Social media marketing agency in India for social that earns attention",
@@ -132,7 +130,6 @@ export const SERVICES = [
     nav: "Content Creation",
     group: "Creative and content",
     hub: { t: "Content creation and UGC", d: "reels, UGC ads, product video and copywriting.", cta: "Content creation" },
-    media: "/videos/ai-fashion.mp4",
     meta: { title: "Content Creation Agency in India | UGC, Video & Copy", description: "Inloop Media is a content creation agency in India. Reels, UGC ads, product videos, social creatives and copywriting made to perform on every platform." },
     kicker: "Content creation & UGC",
     h1: "Content creation agency in India for content with a purpose",
@@ -186,7 +183,6 @@ export const SERVICES = [
     nav: "Creative Studio",
     group: "Creative and content",
     hub: { t: "Creative studio", d: "ad concepts, hooks, scripts, moodboards and storyboards.", cta: "Creative studio" },
-    media: "/videos/ai-fashion.mp4",
     meta: { title: "Ad Creative Studio in India | Concepts, Scripts & Storyboards", description: "Inloop Media's creative studio turns strategy into ad concepts, hooks, scripts, moodboards and storyboards, so brands test more ideas faster." },
     kicker: "Creative studio",
     h1: "Ad creative studio for ideas, concepts and content at scale",
@@ -234,13 +230,12 @@ export const SERVICES = [
     nav: "Website Design & Development",
     group: "Websites and tech",
     hub: { t: "Website design and development", d: "UI/UX, responsive builds, Shopify stores and landing pages.", cta: "Website design" },
-    media: "https://res.cloudinary.com/ttndngfd/video/upload/q_auto/inloop/flyball/film-slm-120.mp4",
     meta: { title: "Website Design & Development Company in India | Inloop", description: "Website design and development for brands across India. Conversion-focused UI/UX, responsive builds, Shopify stores and landing pages." },
     kicker: "Website design & development",
     h1: "Website design and development company in India for websites built to convert",
     intro: "We design and build fast, responsive websites and Shopify stores that make a strong first impression and turn visitors into customers. Strategy, UI/UX, development and SEO setup, all from one team.",
     cta: "Get a website proposal",
-    link: { label: "See websites we've built", href: "#websites" },
+    link: { label: "See websites we've built", href: "/work#websites" },
     services: {
       h: "Our website services",
       items: [
@@ -257,7 +252,6 @@ export const SERVICES = [
       h: "Fix the page where buying happens",
       p: ["Most shoppers land straight on a product or service page from an ad or a search, usually on a phone. We make sure that page answers every question in seconds. Price, offer and delivery date sit above the fold, and reviews sit next to the buy button. Payment options include UPI and COD where relevant."],
     },
-    portfolio: true,
     results: {
       h: "Website results: DaLuxera",
       caseSlug: "luxe-apparel",
@@ -279,7 +273,6 @@ export const SERVICES = [
     nav: "Performance Marketing",
     group: "Growth and performance",
     hub: { t: "Performance marketing", d: "Meta ads, Google ads, funnels and ad creative strategy.", cta: "Performance marketing" },
-    media: "https://res.cloudinary.com/ttndngfd/video/upload/q_auto/inloop/transform/video-4.mp4",
     meta: { title: "Performance Marketing Agency in India | Meta & Google Ads", description: "Inloop Media is a performance marketing agency in India. We plan, run and scale Meta and Google ads around ROAS, with weekly testing and clear reporting." },
     kicker: "Performance & paid media",
     h1: "Performance marketing agency in India for paid media that pays back",
@@ -338,7 +331,6 @@ export const SERVICES = [
     footer: "SEO Services",
     group: "Growth and performance",
     hub: { t: "SEO services", d: "technical SEO, keyword strategy, content and local SEO.", cta: "SEO services" },
-    media: "https://res.cloudinary.com/ttndngfd/video/upload/q_auto/inloop/flyball/film-slm-120.mp4",
     meta: { title: "SEO Agency in India | SEO Services for Growing Brands", description: "SEO services for brands across India: technical SEO, keyword strategy, content clusters and local SEO that turn organic search into steady leads and sales." },
     kicker: "SEO services",
     h1: "SEO agency in India for organic growth that compounds",
@@ -389,7 +381,6 @@ export const SERVICES = [
   {
     slug: "influencer",
     nav: "Influencer Marketing",
-    media: "/videos/ai-fashion.mp4",
     seo: false,
     meta: { title: "Influencer Marketing | Inloop Media", description: "Creator discovery, briefing, contracts and campaign management with influencers whose audiences trust them enough to buy." },
     kicker: "Influencer marketing",
@@ -406,7 +397,6 @@ export const SERVICES = [
   {
     slug: "experiential",
     nav: "Experiential Marketing & Events",
-    media: "https://res.cloudinary.com/ttndngfd/video/upload/q_auto/inloop/evara/video-29.mp4",
     seo: false,
     meta: { title: "Experiential Marketing & Events | Inloop Media", description: "Brand experiences, launch events, pop-ups and on-ground activations that put people face to face with your brand." },
     kicker: "Experiential marketing",
@@ -419,7 +409,6 @@ export const SERVICES = [
   {
     slug: "atl-btl",
     nav: "ATL & BTL Marketing",
-    media: "https://res.cloudinary.com/ttndngfd/video/upload/q_auto/inloop/transform/video-4.mp4",
     seo: false,
     meta: { title: "ATL and BTL Marketing | Inloop Media", description: "Above-the-line campaigns across TV, radio, print and outdoor, plus below-the-line activations, in-store promotions, sampling and direct marketing." },
     kicker: "ATL & BTL",
@@ -432,7 +421,6 @@ export const SERVICES = [
   {
     slug: "campaigns",
     nav: "Integrated Campaign Marketing",
-    media: "https://res.cloudinary.com/ttndngfd/video/upload/q_auto/inloop/moneshrey/ugc-video-1.mp4",
     seo: false,
     meta: { title: "Integrated Campaign Marketing | Inloop Media", description: "Campaigns built around one big idea and run across digital, influencers, on-ground and traditional media." },
     kicker: "Integrated campaigns",

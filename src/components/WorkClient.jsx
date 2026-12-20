@@ -12,6 +12,7 @@ import { PRODUCT } from "@/data/websites";
 import WebsiteCards from "@/components/WebsiteCards";
 import { H2, P } from "@/components/gs/Blocks";
 import WorkWall from "@/components/WorkWall";
+import WorkFilm from "@/components/work/WorkFilm";
 import CrmShowcase from "@/components/CrmShowcase";
 
 const EASE = [0.16, 1, 0.3, 1];
@@ -131,7 +132,7 @@ export default function WorkClient() {
           </FadeUp>
         </div>
         <div className="px-5 md:px-16 lg:px-0">
-          <WorkWall className="aspect-square w-full rounded-[22px] lg:aspect-auto lg:h-full lg:rounded-none" />
+          <WorkWall set="work" className="aspect-square w-full rounded-[22px] lg:aspect-auto lg:h-full lg:rounded-none" />
         </div>
       </section>
 
@@ -155,6 +156,8 @@ export default function WorkClient() {
       </section>
 
       <CrmShowcase p={PRODUCT} />
+
+      <WorkFilm />
 
       <section id="video-work" className="bg-[#000000] pt-20 pb-[100px]">
         <div className="gs-wrap-64">

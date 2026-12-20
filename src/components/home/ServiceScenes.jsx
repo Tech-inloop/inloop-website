@@ -5,14 +5,14 @@ import { motion } from "framer-motion";
 import { posterOf } from "@/lib/media";
 
 // One small moving picture per service (home page strips): each one shows the work being done.
-// They are drawn in container units (cqh / cqw), so a scene fits whatever box it sits in. `play` starts and rests them.
+// They are drawn in container units (cqh / cqw), so a scene fits whatever box it sits in. `play` starts and rests them;
+// `media` is the work they show (SCENE_MEDIA in src/data/placements.js).
 const EASE = [0.76, 0, 0.24, 1];
-const IMG = "/images/services/";
 const INK = "#0e0e10";
 
 const Img = ({ src, className = "" }) => (
   // eslint-disable-next-line @next/next/no-img-element
-  <img src={/^(\/|http)/.test(src) ? src : `${IMG}${src}.webp`} alt="" loading="lazy" draggable={false} className={`h-full w-full object-cover ${className}`} />
+  <img src={src} alt="" loading="lazy" draggable={false} className={`h-full w-full object-cover ${className}`} />
 );
 
 function Clip({ src, play, className = "" }) {
@@ -57,8 +57,8 @@ function Branding({ play }) {
 }
 
 // Social: a feed being scrolled, post by post
-function Social({ play }) {
-  const posts = ["https://res.cloudinary.com/ttndngfd/image/upload/f_auto,q_auto,w_800/inloop/rayve/post-1.jpg", "https://res.cloudinary.com/ttndngfd/image/upload/f_auto,q_auto,w_800/inloop/rayve/post-2.jpg", "https://res.cloudinary.com/ttndngfd/image/upload/f_auto,q_auto,w_800/inloop/rayve/post-3.jpg", "https://res.cloudinary.com/ttndngfd/video/upload/so_2,f_auto,q_auto,w_800/inloop/rayve/film-1.jpg"]; // House of Rayve
+function Social({ play, media }) {
+  const posts = media.social;
   const i = useBeat(play, posts.length, 1500);
   return (
     <div className="absolute inset-0 flex justify-center gap-[5cqw] pt-[8cqh]">
@@ -83,13 +83,13 @@ function Social({ play }) {
 }
 
 // Content: the clip in the edit, with its captions and timeline
-function Content({ play }) {
+function Content({ play, media }) {
   const words = ["Real", "hands.", "Real", "use."];
   const i = useBeat(play, 4, 520);
   return (
     <div className="absolute inset-0 flex flex-col gap-[3cqh] px-[5cqw] pt-[7cqh]">
       <div className="relative min-h-0 flex-1 overflow-hidden">
-        <Clip src="https://res.cloudinary.com/ttndngfd/video/upload/q_auto/inloop/moneshrey/ugc-video-1.mp4" play={play} />
+        <Clip src={media.content} play={play} />
         {["left-[2cqh] top-[2cqh] border-l-2 border-t-2", "right-[2cqh] top-[2cqh] border-r-2 border-t-2", "bottom-[2cqh] left-[2cqh] border-b-2 border-l-2", "bottom-[2cqh] right-[2cqh] border-b-2 border-r-2"].map((c) => <i key={c} className={`absolute h-[7cqh] w-[7cqh] border-white ${c}`} />)}
         <span className="absolute left-[6cqh] top-[6cqh] flex items-center gap-[1.6cqh] text-[4cqh] leading-none text-white"><motion.i initial={false} animate={play ? { opacity: [1, 0.15, 1] } : { opacity: 1 }} transition={{ duration: 1, repeat: play ? Infinity : 0 }} className="h-[3cqh] w-[3cqh] rounded-full bg-[#ff3b30]" />REC</span>
         <p className="absolute inset-x-0 bottom-[7cqh] whitespace-nowrap text-center text-[min(11cqh,7.5cqw)] font-semibold leading-none tracking-[-0.04em]">
@@ -105,8 +105,8 @@ function Content({ play }) {
 }
 
 // Influencer: going through creators until one fits
-function Influencer({ play }) {
-  const cards = ["model", "https://res.cloudinary.com/ttndngfd/image/upload/f_auto,q_auto,w_1080/inloop/transform/image-2.jpg", "https://res.cloudinary.com/ttndngfd/video/upload/so_1,f_auto,q_auto,w_640/inloop/moneshrey/ugc-video-1.jpg"];
+function Influencer({ play, media }) {
+  const cards = media.creators;
   const i = useBeat(play, 3, 1700);
   return (
     <div className="absolute inset-0 flex items-center justify-center">
@@ -129,9 +129,9 @@ const SKETCH = [
   "M44 82V34l22-4v50zM50 30V16l10-2v14M78 80c10-30 34-30 42-8M84 52c10-16 26-14 30 2",
   "M18 60c18-30 50-30 66-6M30 64c14 20 44 18 56-6M96 80V30l18-4v52zM100 26V12h10v12",
 ];
-function Studio({ play }) {
+function Studio({ play, media }) {
   const i = useBeat(play, 5, 900);
-  const shots = ["https://res.cloudinary.com/ttndngfd/image/upload/f_auto,q_auto,w_640/inloop/moneshrey/b-c2-a7.jpg", "https://res.cloudinary.com/ttndngfd/image/upload/f_auto,q_auto,w_640/inloop/moneshrey/b-c1-a13.jpg", "https://res.cloudinary.com/ttndngfd/image/upload/f_auto,q_auto,w_640/inloop/moneshrey/c-c1-a6.jpg"];
+  const shots = media.shots;
   return (
     <div className="absolute inset-0 grid grid-cols-3 items-center gap-[2.4cqw] px-[5cqw] pt-[4cqh] text-[#0e0e10]">
       {shots.map((s, k) => (
@@ -148,14 +148,14 @@ function Studio({ play }) {
 }
 
 // Websites: one of ours, scrolling
-function Website({ play }) {
+function Website({ play, media }) {
   return (
     <div className="absolute inset-0 px-[6cqw] pt-[9cqh]">
       <div className="relative h-full overflow-hidden rounded-t-[2.4cqh] bg-white">
         <div className="relative z-10 flex h-[8cqh] items-center gap-[1.6cqh] bg-[#0e0e10] px-[3cqh]">{["#d8412f", "#f4b9c7", "#818cf8"].map((c) => <i key={c} style={{ background: c }} className="h-[2.4cqh] w-[2.4cqh] rounded-full" />)}</div>
         <motion.div initial={false} animate={{ y: play ? ["0%", "0%", "-17%", "-17%", "-33%", "-33%", "-50%", "0%"] : "0%" }} transition={play ? { duration: 11, times: [0, 0.08, 0.2, 0.34, 0.46, 0.6, 0.74, 1], ease: "easeInOut", repeat: Infinity } : { duration: 0 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/websites/full/atmosfere-spaces.webp" alt="" loading="lazy" className="w-full" />
+          <img src={media.site} alt="" loading="lazy" className="w-full" />
         </motion.div>
       </div>
     </div>
@@ -163,13 +163,13 @@ function Website({ play }) {
 }
 
 // Performance: four ads go out, three stop, the winner takes the budget
-function Performance({ play }) {
+function Performance({ play, media }) {
   const i = useBeat(play, 4, 1300);
   const won = play && i >= 2;
   return (
     <div className="absolute inset-0 px-[5cqw] pt-[8cqh] text-[#0e0e10]">
       <div className="relative h-[74cqh]">
-        {["gloss", "can", "drip", "pack"].map((s, k) => {
+        {media.ads.map((s, k) => {
           const win = k === 2;
           const out = play && i >= 1 && !win;
           return (
@@ -212,10 +212,10 @@ function Seo({ play }) {
 }
 
 // Events: the crowd, and your pass swinging in front
-function Events({ play }) {
+function Events({ play, media }) {
   return (
     <div className="absolute inset-0 overflow-hidden">
-      <div className="absolute inset-x-[5cqw] bottom-0 top-[8cqh] overflow-hidden"><Clip src="https://res.cloudinary.com/ttndngfd/video/upload/q_auto/inloop/evara/video-29.mp4" play={play} /></div>
+      <div className="absolute inset-x-[5cqw] bottom-0 top-[8cqh] overflow-hidden"><Clip src={media.event} play={play} /></div>
       <motion.div initial={false} animate={{ rotate: play ? [9, -9, 9] : 0 }} transition={play ? { duration: 3.4, ease: "easeInOut", repeat: Infinity } : { duration: 0.4 }} style={{ transformOrigin: "50% -20cqh" }} className="absolute right-[13cqw] top-0 flex w-[40cqh] flex-col items-center">
         <span className="h-[22cqh] w-[5cqh] bg-[#d8412f]" />
         <span className="flex h-[56cqh] w-full flex-col justify-between bg-[#ece7df] p-[4cqh] text-[#0e0e10]">
@@ -230,15 +230,15 @@ function Events({ play }) {
 
 // ATL and BTL: a hoarding whose slats turn from one poster to the next
 const SLATS = 9;
-function Hoarding({ play }) {
+function Hoarding({ play, media }) {
   const i = useBeat(play, 2, 2600);
-  const face = (src) => ({ backgroundImage: `url(${IMG}${src}.webp)`, backgroundSize: `${SLATS * 100}% auto` });
+  const face = (src) => ({ backgroundImage: `url(${src})`, backgroundSize: `${SLATS * 100}% auto` });
   return (
     <div className="absolute inset-0 flex flex-col items-center pt-[10cqh]">
       <div className="flex h-[62cqh] w-[84cqw] border-[1.4cqh] border-[#0e0e10] bg-[#0e0e10] [perspective:900px]">
         {Array.from({ length: SLATS }, (_, k) => (
           <motion.span key={k} initial={false} animate={{ rotateY: i ? 180 : 0 }} transition={{ duration: 0.9, delay: k * 0.06, ease: EASE }} className="relative h-full flex-1 [transform-style:preserve-3d]">
-            {["pack", "drip"].map((s, f) => (
+            {media.posters.map((s, f) => (
               <i key={s} style={{ ...face(s), backgroundPosition: `${(k / (SLATS - 1)) * 100}% 45%`, transform: f ? "rotateY(180deg)" : undefined }} className="absolute inset-0 bg-no-repeat [backface-visibility:hidden]" />
             ))}
           </motion.span>
@@ -250,13 +250,13 @@ function Hoarding({ play }) {
 }
 
 // Campaigns: one picture, every format
-function Campaign({ play }) {
+function Campaign({ play, media }) {
   const boxes = ["col-span-3 row-span-4", "col-span-5 row-span-2", "col-span-2 row-span-2", "col-span-3 row-span-2"];
   return (
     <div className="absolute inset-0 grid grid-cols-8 grid-rows-4 gap-[1.8cqh] px-[5cqw] pt-[8cqh] pb-[3cqh]">
       {boxes.map((b, k) => (
         <motion.div key={k} initial={false} animate={{ clipPath: play ? "inset(0% 0% 0% 0%)" : "inset(50% 50% 50% 50%)" }} transition={{ duration: play ? 0.9 : 0, delay: play ? 0.25 + k * 0.22 : 0, ease: EASE }} className={`relative overflow-hidden bg-[#0e0e10] ${b}`}>
-          <motion.div initial={false} animate={{ scale: play ? [1.35, 1] : 1.35 }} transition={{ duration: 5, ease: "easeOut" }} className="h-full w-full"><Img src="https://res.cloudinary.com/ttndngfd/image/upload/f_auto,q_auto,w_1080/inloop/transform/image-2.jpg" className="object-[50%_60%]" /></motion.div>
+          <motion.div initial={false} animate={{ scale: play ? [1.35, 1] : 1.35 }} transition={{ duration: 5, ease: "easeOut" }} className="h-full w-full"><Img src={media.campaign} className="object-[50%_60%]" /></motion.div>
         </motion.div>
       ))}
     </div>

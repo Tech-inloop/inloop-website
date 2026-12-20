@@ -1,15 +1,18 @@
 // The Insights articles. Blocks: h (heading), h3, p, ul, ol, quote, table {head, rows}, code-like `box` (a worked example).
 // title = the page title and H1; excerpt = the one-line summary on cards; service = the page it links to.
+import { clip, photo } from "@/data/placements";
+
 const UPDATED = "2026-12-14";
 const AUTHOR = "Inloop Media Team";
 
+// Each of these shows with its article only (see src/data/placements.js)
 const IMG = {
-  seo: "/images/ad-2.webp",
-  performance: "/images/ad-1.webp",
-  ecommerce: "https://res.cloudinary.com/ttndngfd/video/upload/q_auto/inloop/transform/video-4.mp4",
-  branding: "https://res.cloudinary.com/ttndngfd/video/upload/q_auto/inloop/atmosfere/video-18.mp4",
-  content: "https://res.cloudinary.com/ttndngfd/video/upload/q_auto/inloop/moneshrey/ugc-video-1.mp4",
-  influencer: "/videos/ai-fashion.mp4",
+  seo: "/images/ad-3.webp",
+  performance: "/images/ad-6.webp",
+  ecommerce: "/images/websites/parts/transform-pack.webp",
+  branding: photo("atmosfere-living/image-4", 1280),
+  content: clip("flyball/reel-306-pro", 1280),
+  influencer: clip("flyball/film-520-vla-dual", 1280),
 };
 
 export const POST_CATEGORIES = ["All posts", "SEO", "Performance marketing", "E-commerce", "Branding", "Content", "Influencer marketing"];

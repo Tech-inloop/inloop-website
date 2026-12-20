@@ -5,6 +5,7 @@ import { useInView, useReducedMotion } from "framer-motion";
 import { RevealLines, FadeUp } from "@/components/home/SectionHead";
 import { ArrowLink } from "@/components/gs/Blocks";
 import { SCENES } from "@/components/home/ServiceScenes";
+import { SCENE_MEDIA } from "@/data/placements";
 import { HOME_SERVICES } from "@/data/home";
 
 function Strip({ s, on, wide, onOpen }) {
@@ -30,7 +31,7 @@ function Strip({ s, on, wide, onOpen }) {
       {/* Open: fixed width, so nothing inside moves while the strip grows */}
       <div className={`absolute inset-y-0 left-0 flex w-full flex-col lg:w-[43.2vw] lg:transition-opacity ${on ? "lg:opacity-100 lg:delay-200 lg:duration-500" : "lg:pointer-events-none lg:opacity-0 lg:duration-150"}`}>
         <div aria-hidden="true" className="relative min-h-0 flex-1 overflow-hidden [container-type:size]">
-          <Scene play={play} />
+          <Scene play={play} media={SCENE_MEDIA.home} />
         </div>
         <div className="relative px-6 pb-7 pt-6 lg:px-[2.2vw] lg:pb-9 lg:pt-7" style={{ background: bg }}>
           <h3 className="text-balance text-[30px] font-medium leading-[1] tracking-[-0.045em] lg:text-[clamp(34px,3.4vw,62px)]">{s.t}</h3>

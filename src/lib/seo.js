@@ -58,7 +58,7 @@ export const localBusinessLd = {
   ...(GOOGLE_PROFILE ? { hasMap: GOOGLE_PROFILE } : {}),
 };
 
-/** crumbs: [["Services", "/services"], ["Branding", "/services/branding"]] — Home is added. */
+/** crumbs: [["Work", "/work"], ["Apploft", "/work/apploft"]] — Home is added. */
 export const breadcrumbLd = (crumbs) => ({
   "@type": "BreadcrumbList",
   itemListElement: [["Home", "/"], ...crumbs].map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: abs(path) })),

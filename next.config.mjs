@@ -9,7 +9,8 @@ const nextConfig = {
       ["/services/creator-management", "/services/influencer"],
       ["/services/production", "/services/content"],
       ["/services/ecommerce", "/services/website"],
-      ["/services/pr", "/services"],
+      ["/services", "/#our-services"],
+      ["/services/pr", "/#our-services"],
       ["/work/fmcg-health-brand", "/work/snack-shack-fmcg-brand-launch"],
     ].map(([source, destination]) => ({ source, destination, permanent: true }));
   },

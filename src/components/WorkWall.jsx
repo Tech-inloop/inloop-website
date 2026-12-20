@@ -1,29 +1,14 @@
 "use client";
 
-// A wall of our real work that never stops: columns of websites and reels drifting up and down in turn.
+// A wall of our real work that never stops: columns of posts and reels drifting up and down in turn.
 // Hover the wall and it slows to a crawl; hover a piece and it lifts and says what it is.
 // Videos only play while they're on screen.
 import { useEffect, useRef, useState } from "react";
-import { WEBSITES } from "@/data/websites";
-import { CLIPS } from "@/data/reels";
-import { sizeOf, posterOf } from "@/lib/media";
+import { WALLS } from "@/data/placements";
+import { posterOf } from "@/lib/media";
 
-const sites = WEBSITES.map((w) => ({ kind: "site", src: w.img, title: w.name, sub: w.industry }));
-const reels = CLIPS.map((r) => ({ kind: "reel", ...r }));
-
-/** Spread the work over n columns, a reel every few sites, so no column is all one kind. */
-function columns(n) {
-  const cols = Array.from({ length: n }, () => []);
-  let s = 0;
-  let r = 0;
-  for (let k = 0; s < sites.length || r < reels.length; k++) {
-    const col = cols[k % n];
-    const wantReel = (k + Math.floor(k / n)) % 3 === 1;
-    if ((wantReel && r < reels.length) || s >= sites.length) col.push(reels[r++]);
-    else col.push(sites[s++]);
-  }
-  return cols;
-}
+/** Deal the work out over n columns. */
+const columns = (items, n) => Array.from({ length: n }, (_, k) => items.filter((_, i) => i % n === k));
 
 function Tile({ item }) {
   const vid = useRef(null);
@@ -35,17 +20,16 @@ function Tile({ item }) {
     return () => io.disconnect();
   }, []);
   return (
-    <figure className={`group/tile relative overflow-hidden rounded-2xl bg-white/[0.04] ring-1 ring-white/10 transition duration-500 ease-out hover:z-10 hover:scale-[1.03] hover:ring-white/30 ${item.kind === "reel" ? "aspect-[9/16]" : "aspect-[16/10]"}`}>
+    <figure className={`group/tile relative overflow-hidden rounded-2xl bg-white/[0.04] ring-1 ring-white/10 transition duration-500 ease-out hover:z-10 hover:scale-[1.03] hover:ring-white/30 ${item.kind === "reel" ? "aspect-[9/16]" : "aspect-[4/5]"}`}>
       {item.kind === "reel" ? (
         <video ref={vid} src={item.src} muted loop playsInline preload="none" poster={posterOf(item.src)} className="h-full w-full object-cover" />
       ) : (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={item.src} alt="" {...sizeOf(item.src)} loading="lazy" className="h-full w-full object-cover object-top" />
+        <img src={item.src} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
       )}
       <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-2 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-3.5 pb-3 pt-8 opacity-0 transition duration-300 group-hover/tile:translate-y-0 group-hover/tile:opacity-100">
         <span className="block text-[13px] font-medium text-white">{item.title}</span>
         <span className="block text-[11px] text-white/60">
-          {item.kind === "reel" ? "Reel · " : "Website · "}
           {item.sub}
         </span>
       </figcaption>
@@ -89,7 +73,8 @@ function Column({ items, dir, speed, slow }) {
   );
 }
 
-export default function WorkWall({ className = "" }) {
+/** `set`: which wall, "home" or "work" (src/data/placements.js) */
+export default function WorkWall({ set = "home", className = "" }) {
   const box = useRef(null);
   const slow = useRef(false);
   const [n, setN] = useState(3);
@@ -99,13 +84,13 @@ export default function WorkWall({ className = "" }) {
     ro.observe(box.current);
     return () => ro.disconnect();
   }, []);
-  const cols = columns(n);
+  const cols = columns(WALLS[set], n);
   return (
     <div
       ref={box}
       onPointerEnter={() => (slow.current = true)}
       onPointerLeave={() => (slow.current = false)}
-      aria-label="Our work — websites and reels by Inloop Media"
+      aria-label="Our work — posts and reels by Inloop Media"
       className={`relative overflow-hidden bg-[#070707] ${className}`}
     >
       <div className="absolute inset-0 flex gap-3 px-3 md:-top-[6%] md:gap-4 md:px-4">

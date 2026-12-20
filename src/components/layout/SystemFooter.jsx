@@ -49,7 +49,7 @@ export default function SystemFooter() {
           </div>
 
           <div>
-            <Link href="/services" className={`${label} block hover:text-white transition-colors`}>Capabilities</Link>
+            <Link href="/#our-services" className={`${label} block hover:text-white transition-colors`}>Capabilities</Link>
             <ul className="mt-6 flex flex-col gap-4">
               {CAPABILITIES.map((l) => (
                 <li key={l.label}><Link href={l.href} className={link}>{l.label}</Link></li>

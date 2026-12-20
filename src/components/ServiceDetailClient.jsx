@@ -1,7 +1,6 @@
 import CTA from "@/components/CTA";
 import CaseVisual from "@/components/gs/CaseVisual";
-import WebsiteCards from "@/components/WebsiteCards";
-import { ServiceScene } from "@/components/ServiceCards";
+import ServiceScene from "@/components/ServiceScene";
 import { Kicker } from "@/components/gs/Type";
 import { FadeUp, RevealLines } from "@/components/home/SectionHead";
 import { ArrowLink, Button, CardGrid, Chips, Examples, Faq, H2, P, Points, Section, Steps, TableCards } from "@/components/gs/Blocks";
@@ -90,12 +89,6 @@ export default function ServiceDetailClient({ slug }) {
       {s.table && (
         <Section kicker={s.table.kicker} title={s.table.h}>
           <TableCards head={s.table.head} rows={s.table.rows} />
-        </Section>
-      )}
-
-      {s.portfolio && (
-        <Section id="websites" kicker="Portfolio" title="Websites and online stores we've built">
-          <WebsiteCards />
         </Section>
       )}
 

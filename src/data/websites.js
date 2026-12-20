@@ -3,6 +3,7 @@
 
 export const WEBSITES = [
   { name: "Transform", industry: "Performance energy drink", built: "D2C store, UI/UX, product storytelling", url: "https://www.drinktransform.com/", img: "/images/websites/transform.webp", full: "/images/websites/full/transform.webp" },
+  { name: "RZZ", industry: "Streetwear", built: "Shopify store, product drops, lookbook", url: "https://therzz.com/", img: "/images/websites/rzz.webp", full: "/images/websites/full/rzz.webp" },
   { name: "House of Rayve", industry: "Eyewear", built: "E-commerce store, try-on experience", url: "https://www.houseofrayve.com/", img: "/images/websites/rayve.webp", full: "/images/websites/full/rayve.webp" },
   { name: "Monèshrey", industry: "Beauty & cosmetics", built: "Brand website, e-commerce, shade finder", url: "https://moneshrey-inloop.vercel.app/", img: "/images/websites/monshrey.webp", full: "/images/websites/full/monshrey.webp" },
   { name: "Shankara Build Pro", industry: "Building materials", built: "Corporate website, investor pages, online store", url: "https://www.shankarabuildpro.com/", img: "/images/websites/shankara.webp", full: "/images/websites/full/shankara.webp" },

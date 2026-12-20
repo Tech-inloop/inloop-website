@@ -6,7 +6,8 @@ import HomeReels from "@/components/home/HomeReels";
 import HomeScripts from "@/components/home/HomeScripts";
 import HomeServices from "@/components/home/HomeServices";
 import IndustriesRing from "@/components/home/IndustriesRing";
-import HomeBrands from "@/components/home/HomeBrands";
+import WorkCollage from "@/components/work/WorkCollage";
+import WorkSentence from "@/components/work/WorkSentence";
 import HomeCrm from "@/components/home/HomeCrm";
 import HomeTeam from "@/components/home/HomeTeam";
 import HomeMethod from "@/components/home/HomeMethod";
@@ -23,11 +24,12 @@ export default function FullHome() {
         </div>
         <HomeIntro />
         <HomeBuild />
+        <WorkSentence />
         <HomeReels />
         <HomeScripts />
         <HomeServices />
         <IndustriesRing />
-        <HomeBrands />
+        <WorkCollage />
         <HomeCrm />
         <HomeTeam />
         <HomeMethod />

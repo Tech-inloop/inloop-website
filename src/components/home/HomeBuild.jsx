@@ -6,7 +6,7 @@ import { ArrowLink } from "@/components/gs/Blocks";
 // One client, start to finish, in four cards: the brief, the moodboard, the website, the ad.
 // All of it is Atmosfere Spaces (atmosfere.in). The brief's wording and the enquiry are examples, the photos and the site are real.
 const IMG = "https://res.cloudinary.com/ttndngfd/image/upload/f_auto,q_auto,w_500/inloop/atmosfere/";
-const SITE = "/images/websites/full/atmosfere-spaces.webp";
+const SITE = "/images/websites/parts/atmosfere.webp";
 
 function Brief() {
   return (
@@ -114,7 +114,7 @@ export default function HomeBuild() {
                 </article>
               </FadeUp>
               {i < STEPS.length - 1 && (
-                <span aria-hidden="true" className="absolute -right-[18px] top-[38%] z-10 hidden h-8 w-8 items-center justify-center rounded-full bg-black text-[15px] text-white ring-1 ring-white/20 lg:flex">→</span>
+                <span aria-hidden="true" className="absolute -right-[18px] top-1/2 z-10 -translate-y-1/2 hidden h-8 w-8 items-center justify-center rounded-full bg-black text-[15px] text-white ring-1 ring-white/20 lg:flex">→</span>
               )}
             </li>
           ))}

@@ -1,7 +1,6 @@
 import Media from "@/components/gs/Media";
 import { sizeOf } from "@/lib/media";
 import { ArrowLink, Button, Closing, H2, P, PageHead, Section } from "@/components/gs/Blocks";
-import HomeBrands from "@/components/home/HomeBrands";
 import { FadeUp, RevealLines } from "@/components/home/SectionHead";
 import { FOUNDERS, TEAM, COMPANY_LINKEDIN, altOf } from "@/data/team";
 
@@ -113,8 +112,6 @@ export default function AboutClient() {
           ))}
         </div>
       </Section>
-
-      <HomeBrands />
 
       <Closing title="Want a growth partner, not another vendor?" text="Tell us about your brand. We'll share how we'd grow it within a week.">
         <Button href="/contact#form">Get a proposal</Button>

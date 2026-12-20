@@ -1,5 +1,4 @@
 import CaseVisual from "@/components/gs/CaseVisual";
-import Media from "@/components/gs/Media";
 import { Kicker } from "@/components/gs/Type";
 import { FadeUp, RevealLines } from "@/components/home/SectionHead";
 import { Button, CardGrid, Chips, Closing, P, Section } from "@/components/gs/Blocks";
@@ -35,9 +34,8 @@ export default function CaseStudyClient({ slug }) {
       </section>
 
       <section className="bg-[#000000]">
-        <div className="gs-wrap-64 grid grid-cols-1 gap-5 md:grid-cols-2">
-          <div aria-hidden="true" className="relative aspect-[4/3] overflow-hidden"><CaseVisual c={c} /></div>
-          <div className="relative aspect-[4/3] overflow-hidden bg-[#111]"><Media src={c.media} /></div>
+        <div className="gs-wrap-64">
+          <div aria-hidden="true" className="relative aspect-[4/3] overflow-hidden md:aspect-[1310/548]"><CaseVisual c={c} big /></div>
         </div>
       </section>
 

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Media from "@/components/gs/Media";
+import { clip } from "@/data/placements";
 import { Kicker } from "@/components/gs/Type";
 import { RevealLines, FadeUp } from "@/components/home/SectionHead";
 import { ROLES, HIRING_STEPS } from "@/data/careers";
@@ -62,7 +63,7 @@ export default function CareersClient() {
     <>
       <section className="relative h-[85svh] min-h-[520px] overflow-hidden bg-[#000000]">
         <motion.div initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 1.8, ease: EASE }} className="absolute inset-0">
-          <Media src="/videos/ai-fashion.mp4" />
+          <Media src={clip("flyball/amazon-ug-500-uhh", 1280)} />
         </motion.div>
         <div className="absolute inset-0 bg-gradient-to-t from-[#000000] via-black/30 to-black/40" />
         <div className="absolute left-0 right-0 bottom-14">

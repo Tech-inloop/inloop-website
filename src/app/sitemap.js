@@ -5,7 +5,7 @@ import { POSTS } from "@/data/posts";
 import { ROLES } from "@/data/careers";
 
 export default function sitemap() {
-  const pages = ["", "/about", "/services", "/work", "/blog", "/careers", "/contact", "/digital-marketing-agency-noida"];
+  const pages = ["", "/about", "/work", "/blog", "/careers", "/contact", "/digital-marketing-agency-noida"];
   return [
     ...pages.map((p) => ({ url: `${SITE_URL}${p}` })),
     ...SERVICES.filter((s) => s.seo !== false).map((s) => ({ url: `${SITE_URL}/services/${s.slug}` })),

@@ -20,7 +20,7 @@ export default async function Page({ params }) {
   if (!x) notFound();
   return (
     <>
-      <JsonLd data={[breadcrumbLd([["Services", "/services"], [x.nav, `/services/${x.slug}`]]), serviceLd(x), ...(x.faqs ? [faqLd(x.faqs)] : [])]} />
+      <JsonLd data={[breadcrumbLd([[x.nav, `/services/${x.slug}`]]), serviceLd(x), ...(x.faqs ? [faqLd(x.faqs)] : [])]} />
       <ServiceDetailClient slug={x.slug} />
     </>
   );

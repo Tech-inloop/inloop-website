@@ -11,7 +11,6 @@ export const CASE_STUDIES = [
     strip: ["5M+ app downloads", "3.2x monthly installs in 60 days", "Lower cost per install on every iteration"],
     metric: { value: 5, suffix: "M+", label: "App downloads" },
     bars: [18, 26, 24, 38, 46, 58, 72, 100],
-    media: "https://res.cloudinary.com/ttndngfd/video/upload/q_auto/inloop/flyball/film-slm-120.mp4",
     overview: "Apploft is a fast-growing mobile app publisher with a varied portfolio of apps. We built its Instagram from zero into an active brand presence. At the same time, precision-targeted Google App Campaigns drove more than 5 million downloads, taking Apploft from a new name in the app industry to a recognised brand in its space.",
     challenge: "Apploft's apps had strong potential, but the company had no organic social presence. It also had no structured funnel for cost-efficient installs in a crowded app market. Brand visibility and a sustainable user-acquisition strategy were both missing.",
     goal: "Build brand credibility from scratch and create a growth funnel that would maximise downloads, improve install-to-retention ratios and bring cost per install (CPI) down.",
@@ -37,7 +36,6 @@ export const CASE_STUDIES = [
     strip: ["+40% conversion rate", "2 brands on Instagram", "1 new luxury e-commerce store"],
     metric: { value: 40, prefix: "+", suffix: "%", label: "Conversion rate" },
     bars: [30, 32, 31, 34, 52, 60, 66, 74],
-    media: "/videos/ai-fashion.mp4",
     overview: "The Luxe Drop (TLD) and DaLuxera had access to high-end apparel and accessories, but not the digital presence to match. We built UGC-driven Instagram communities for both brands and a luxury-first, mobile-optimised website for DaLuxera. The result is a smooth journey from discovery on Instagram to purchase on the site.",
     challenge: "In luxury fashion, trust and perception decide whether someone buys. Without consistent branding, content and a professional store, both brands risked losing buyers who want authenticity and reassurance before a high-value purchase.",
     goal: "Build trust and visibility for both brands, and give DaLuxera a store that works as both a sales driver and a credibility anchor.",
@@ -62,7 +60,6 @@ export const CASE_STUDIES = [
     strip: ["4.3x ROAS in month one", "Brand built from scratch", "Logo to packaging to launch"],
     metric: { value: 4.3, decimals: 1, suffix: "x", label: "ROAS in month one" },
     bars: [12, 22, 35, 41, 55, 63, 80, 92],
-    media: "https://res.cloudinary.com/ttndngfd/video/upload/q_auto/inloop/moneshrey/ugc-video-1.mp4",
     overview: "Snack Shack came to us as an idea for a healthy FMCG snack brand. We built it from scratch: the full brand identity, from logo to packaging. Then we launched it with a full growth engine of influencer collaborations and Meta ad funnels.",
     challenge: "A new brand was entering a crowded FMCG shelf with no name recognition, no visual identity and no audience. It had to look credible and earn trust from day one.",
     goal: "Create a brand identity that stands out on shelf and on screen, and reach profitable ROAS from the first month of launch.",
@@ -82,15 +79,15 @@ export const CASE_STUDIES = [
 export const getCaseStudy = (slug) => CASE_STUDIES.find((c) => c.slug === slug);
 
 // Our video creative and ad dashboards on the Work page. The title says what the tile shows ("[Project] video ad for a [industry] brand").
-const video = (title, type, f) => ({ title, type, media: { kind: "video", src: f.startsWith("inloop/") ? `https://res.cloudinary.com/ttndngfd/video/upload/q_auto/${f}.mp4` : `/videos/${f}.mp4` } });
+const video = (title, type, f) => ({ title, type, media: { kind: "video", src: `https://res.cloudinary.com/ttndngfd/video/upload/q_auto/inloop/${f}.mp4` } });
 const media = (title, f) => ({ title, type: "Paid media", media: { kind: "image", src: `/images/${f}.webp` } });
 export const PAST_PROJECTS = [
-  video("Creator video for Monèshrey lip colour", "Video · Beauty", "inloop/moneshrey/ugc-video-1"),
-  video("Fashion production shoot", "Video · Fashion & apparel", "ai-fashion"),
-  video("Creator review for Flyball microphones", "Video · Consumer tech", "inloop/flyball/film-slm-120"),
-  video("Project film for Atmosfere", "Video · Architecture & design", "inloop/atmosfere/video-18"),
-  video("Product reel for Transform energy drink", "Video · FMCG", "inloop/transform/video-4"),
-  video("Site story reel for Atmosfere", "Video · Real estate", "inloop/atmosfere/video-19"),
+  video("Creator video for Monèshrey lip colour", "Video · Beauty", "moneshrey/ugc-video-2"),
+  video("Fashion reel for Feminista", "Video · Fashion & lifestyle", "feminista/video-2"),
+  video("Creator review for Flyball microphones", "Video · Consumer tech", "flyball/film-td5"),
+  video("Product film for Atmosfere Living", "Video · Furniture & design", "atmosfere-living/video-6"),
+  video("Product reel for Transform energy drink", "Video · FMCG", "transform/video-4"),
+  video("Influencer video for ITC Fiama", "Video · Personal care", "itc-fiama/video-1"),
   media("Google Ads campaign overview", "ad-1"),
   media("Google Ads search performance", "ad-2"),
   media("Meta Ads campaign results", "ad-4"),
