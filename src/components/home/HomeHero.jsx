@@ -8,8 +8,8 @@ import { ArrowLink, Button } from "@/components/gs/Blocks";
 const range = (from, to, a, b) => (v) => a + (b - a) * Math.min(1, Math.max(0, (v - from) / (to - from)));
 
 // The homepage banner film (made by the team, has its own words). Desktop: full screen edge to edge (wide
-// screens fill completely; 16:10 laptops keep a thin black band top and bottom so no words get cut). Phones: shown
-// whole (a tall screen would cut its words). Soft edges let any band melt into the black around it. Bump ?v= when the file changes.
+// screens fill completely; 16:10 laptops keep a thin black band top and bottom so no words get cut). Phones: a vertical cut
+// of the film fills the screen. Soft edges let any band melt into the black around it. Bump ?v= when the file changes.
 const FILM_BG = "#050505";
 const EDGE_MD = "linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent)";
 const EDGE = "linear-gradient(to right, transparent, #000 3%, #000 97%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent)";
@@ -99,7 +99,7 @@ function Showreel() {
     return () => cancelAnimationFrame(id);
   }, []);
   return (
-    <div className="absolute inset-x-0 top-[64px] bottom-[170px] md:inset-0">
+    <div className="absolute inset-0">
       {/* soft edges: some screens draw video black a shade off the page's black, so no hard line shows */}
       <video
         aria-hidden="true"
@@ -108,20 +108,20 @@ function Showreel() {
         loop
         playsInline
         preload="auto"
-        className="h-full w-full object-contain md:![mask-image:var(--edge-md)] md:![-webkit-mask-image:var(--edge-md)] [@media(min-aspect-ratio:16/9)]:object-cover [@media(min-aspect-ratio:16/9)]:![mask-image:none] [@media(min-aspect-ratio:16/9)]:![-webkit-mask-image:none]"
+        className="h-full w-full object-contain max-md:object-cover max-md:![mask-image:none] max-md:![-webkit-mask-image:none] md:![mask-image:var(--edge-md)] md:![-webkit-mask-image:var(--edge-md)] [@media(min-aspect-ratio:16/9)]:object-cover [@media(min-aspect-ratio:16/9)]:![mask-image:none] [@media(min-aspect-ratio:16/9)]:![-webkit-mask-image:none]"
         style={{ maskImage: EDGE, WebkitMaskImage: EDGE, maskComposite: "intersect", WebkitMaskComposite: "source-in", "--edge-md": EDGE_MD }}
       >
-        <source src="/videos/hero-banner-mobile.mp4?v=3" type="video/mp4" media="(max-width: 767px)" />
+        <source src="/videos/hero-banner-vertical.mp4?v=1" type="video/mp4" media="(max-width: 767px)" />
         <source src="/videos/hero-banner.mp4?v=3" type="video/mp4" />
       </video>
-      {/* desktop: the film fills the screen, so the line and buttons at its foot get a dark floor */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-[22%] bg-gradient-to-t from-black/85 to-transparent md:block" />
+      {/* the film fills the screen, so the line and buttons at its foot get a dark floor */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[30%] bg-gradient-to-t from-black/90 to-transparent md:h-[22%] md:from-black/85" />
       <button
         ref={btn}
         type="button"
         onClick={() => toggle(!sound)}
         aria-label={sound ? "Turn the film's sound off" : "Turn the film's sound on"}
-        className="absolute right-4 top-4 z-10 flex items-center gap-2 rounded-full border border-white/20 bg-black/50 px-3.5 py-2 text-[11px] font-medium uppercase tracking-[0.12em] text-white/85 backdrop-blur transition hover:bg-black/70 md:right-8 md:top-[96px]"
+        className="absolute right-4 top-[84px] z-10 flex items-center gap-2 rounded-full border border-white/20 bg-black/50 px-3.5 py-2 text-[11px] font-medium uppercase tracking-[0.12em] text-white/85 backdrop-blur transition hover:bg-black/70 md:right-8 md:top-[96px]"
       >
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M11 5 6 9H2v6h4l5 4V5z" />
@@ -130,7 +130,7 @@ function Showreel() {
         {sound ? "Sound on" : "Sound off"}
       </button>
       {/* shows while scrolling has the film running fast */}
-      <div aria-hidden className={`pointer-events-none absolute right-4 top-16 z-10 flex items-center gap-1.5 rounded-full bg-[var(--brand)] px-3 py-1.5 text-[11px] font-semibold tracking-[0.08em] text-black transition-opacity duration-300 md:right-8 md:top-[146px] ${fast > 1 ? "opacity-100" : "opacity-0"}`}>
+      <div aria-hidden className={`pointer-events-none absolute right-4 top-[130px] z-10 flex items-center gap-1.5 rounded-full bg-[var(--brand)] px-3 py-1.5 text-[11px] font-semibold tracking-[0.08em] text-black transition-opacity duration-300 md:right-8 md:top-[146px] ${fast > 1 ? "opacity-100" : "opacity-0"}`}>
         <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M2 5v14l9-7zM12 5v14l9-7z" /></svg>
         {fast > 1 ? `${fast}x` : ""}
       </div>
