@@ -2,8 +2,6 @@
 
 import { motion } from "framer-motion";
 import GetInTouch from "@/components/GetInTouch";
-import Media from "@/components/gs/Media";
-import { clip } from "@/data/placements";
 import { Kicker } from "@/components/gs/Type";
 import { RevealLines, FadeUp } from "@/components/home/SectionHead";
 import { EMAIL, PHONES, INSTAGRAM } from "@/data/team";
@@ -20,14 +18,7 @@ const WAYS = [
 export default function ContactClient() {
   return (
     <>
-      <section className="relative h-[100svh] min-h-[560px] overflow-hidden bg-[#000000]">
-        <motion.div initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 1.8, ease: EASE }} className="absolute inset-0">
-          <Media src={clip("flyball/amazon-ug-900-uhh", 1280)} />
-        </motion.div>
-        <div className="absolute inset-0 bg-gradient-to-t from-[#000000] via-black/20 to-black/30" />
-      </section>
-
-      <section className="bg-[#000000] pt-20 pb-10">
+      <section className="bg-[#000000] pt-36 pb-10 lg:pt-48">
         <div className="gs-wrap-64">
           <Kicker size="sm">Contact Us</Kicker>
           <RevealLines
