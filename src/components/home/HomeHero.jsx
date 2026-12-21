@@ -20,6 +20,7 @@ function Showreel() {
   // Browsers only let a film play out loud after the visitor has clicked or tapped once: it starts quiet,
   // the first tap anywhere turns the sound on, and the button switches it off / on again.
   const [sound, setSound] = useState(false);
+  const [fast, setFast] = useState(1);
   const toggle = (on) => {
     const v = ref.current;
     if (!v) return;
@@ -74,6 +75,29 @@ function Showreel() {
       io.disconnect();
     };
   }, []);
+  // Scrolling fast-forwards the film: the quicker the scroll, the faster it plays (up to 4x), easing back to
+  // normal once the page stops, so a visitor sees more of it before moving on.
+  useEffect(() => {
+    const v = ref.current;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let last = scrollY;
+    let rate = 1;
+    let shown = 1;
+    let id;
+    const tick = () => {
+      const dy = Math.abs(scrollY - last);
+      last = scrollY;
+      const aim = Math.min(4, 1 + dy * 0.18);
+      // speed up quickly, slow down gently
+      rate += (aim - rate) * (aim > rate ? 0.25 : 0.04);
+      if (Math.abs(rate - v.playbackRate) > 0.05) v.playbackRate = rate < 1.05 ? 1 : rate;
+      const label = rate < 1.3 ? 1 : Math.round(rate * 2) / 2;
+      if (label !== shown) setFast((shown = label));
+      id = requestAnimationFrame(tick);
+    };
+    id = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(id);
+  }, []);
   return (
     <div className="absolute inset-x-0 top-[64px] bottom-[170px] md:inset-0">
       {/* soft edges: some screens draw video black a shade off the page's black, so no hard line shows */}
@@ -105,18 +129,24 @@ function Showreel() {
         </svg>
         {sound ? "Sound on" : "Sound off"}
       </button>
+      {/* shows while scrolling has the film running fast */}
+      <div aria-hidden className={`pointer-events-none absolute right-4 top-16 z-10 flex items-center gap-1.5 rounded-full bg-[var(--brand)] px-3 py-1.5 text-[11px] font-semibold tracking-[0.08em] text-black transition-opacity duration-300 md:right-8 md:top-[146px] ${fast > 1 ? "opacity-100" : "opacity-0"}`}>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M2 5v14l9-7zM12 5v14l9-7z" /></svg>
+        {fast > 1 ? `${fast}x` : ""}
+      </div>
     </div>
   );
 }
 
-/** The hero: the film full screen, the words at its foot. It stays pinned while the page slides up over it. */
+/** The hero: the film full screen, the words at its foot. It stays pinned for a long stretch of scrolling (which
+ * fast-forwards the film, see Showreel) before the page slides up over it. */
 export default function HomeHero() {
   const { scrollY } = useScroll();
   const words = useTransform(scrollY, range(80, 480, 1, 0));
   const lift = useTransform(scrollY, range(80, 480, 0, -50));
 
   return (
-    <section className="relative h-[calc(100svh+700px)]" style={{ background: FILM_BG }}>
+    <section className="relative h-[calc(100svh+2200px)] md:h-[calc(100svh+2600px)]" style={{ background: FILM_BG }}>
       <div className="sticky top-0 h-[100svh] min-h-[600px] overflow-hidden">
         <Showreel />
         <motion.div style={{ opacity: words, y: lift }} className="absolute inset-x-0 bottom-0 z-10 pb-8 md:pb-12">
