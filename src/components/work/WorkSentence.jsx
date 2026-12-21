@@ -210,8 +210,10 @@ export default function WorkSentence() {
   }, []);
 
   return (
-    <section ref={sec} id="what" data-chapter="What we make" className="relative h-[100svh] min-h-[720px] touch-pan-y overflow-hidden bg-black px-5 pt-14 lg:min-h-[800px] lg:px-20 lg:pt-20">
+    <section ref={sec} id="what" data-chapter="What we make" className="relative z-10 -mb-0.5 h-[100svh] min-h-[720px] touch-pan-y overflow-hidden bg-black px-5 pt-14 lg:min-h-[800px] lg:px-20 lg:pt-20">
       <canvas ref={cvs} aria-hidden className="pointer-events-none absolute inset-0 h-full w-full" />
+      {/* The shapes sink into black here, so the work wall below reads as its own section */}
+      <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[180px] bg-[linear-gradient(transparent,#000_82%)] lg:h-[240px]" />
       <div className="relative">
         <h2 className="text-[46px] font-medium leading-[1.05] tracking-[-0.05em] lg:max-w-[11.5em] lg:text-[clamp(76px,7.4vw,150px)]">
           We make <span className="text-[var(--brand)]">films, stores, reels and ads</span> people stop for.
