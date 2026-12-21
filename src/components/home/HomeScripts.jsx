@@ -3,10 +3,10 @@
 import { useRef } from "react";
 import { useAnimationFrame, useInView, useReducedMotion } from "framer-motion";
 import { RevealLines, FadeUp } from "@/components/home/SectionHead";
-import { ArrowLink, Button } from "@/components/gs/Blocks";
+import { Button } from "@/components/gs/Blocks";
 import { SCRIPTS } from "@/data/scripts";
 
-// The same never-ending tilted wall as the CRM section, built from real reel scripts and shot lists.
+// A never-ending tilted wall, built from real reel scripts and shot lists.
 const GAP = 24;
 const TOP = -1850;
 const BOTTOM = 1000;
@@ -127,7 +127,6 @@ export default function HomeScripts() {
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
               <Button href="/contact#form">Get scripts like these</Button>
-              <ArrowLink href="/services/content">Content services</ArrowLink>
             </div>
           </FadeUp>
         </div>

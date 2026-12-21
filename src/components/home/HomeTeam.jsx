@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowLink } from "@/components/gs/Blocks";
-import { RevealLines } from "@/components/home/SectionHead";
+import { FadeUp, RevealLines } from "@/components/home/SectionHead";
 import { sizeOf } from "@/lib/media";
 import { TEAM, COMPANY_LINKEDIN, altOf } from "@/data/team";
 
@@ -10,9 +10,14 @@ const EASE = [0.16, 1, 0.3, 1];
 
 export default function HomeTeam() {
   return (
-    <section className="relative bg-[#000000] pt-[100px] pb-[100px] overflow-hidden">
+    <section id="people" data-chapter="The team" className="relative bg-[#000000] pt-[100px] pb-[100px] overflow-hidden">
       <div className="gs-wrap">
         <RevealLines lines={["The people in the loop"]} className="gs-h2" />
+        <FadeUp delay={0.1}>
+          <p className="mt-6 max-w-[560px] text-[17px] font-light leading-[1.55] text-white/75 md:text-[19px]">
+            Senior people lead every project. There are no extra layers between the ones thinking and the ones doing.
+          </p>
+        </FadeUp>
         <div className="relative mt-12">
           {/* Group strip */}
           <div className="relative z-10 grid grid-cols-3 gap-0 md:h-[546px]">

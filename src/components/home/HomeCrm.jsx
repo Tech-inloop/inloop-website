@@ -90,7 +90,7 @@ export default function HomeCrm() {
   const still = useReducedMotion();
   const seen = useInView(ref, { margin: "200px" });
   return (
-    <section ref={ref} id="crm" className="relative flex flex-col overflow-hidden bg-[#000000] pt-[100px] lg:h-[min(100svh,980px)] lg:min-h-[700px] lg:justify-center lg:pt-0">
+    <section ref={ref} id="crm" data-chapter="Our CRM" className="relative flex flex-col overflow-hidden bg-[#000000] pt-[100px] lg:h-[min(100svh,980px)] lg:min-h-[700px] lg:justify-center lg:pt-0">
       <div role="img" aria-label="Cards from Inloop CRM: leads, pipeline, content calendar, brand plans and tasks" className="relative order-2 mt-6 h-[460px] overflow-hidden lg:absolute lg:inset-0 lg:mt-0 lg:h-auto [perspective:2200px]">
         <div className="absolute left-1/2 top-1/2 flex h-0 gap-6 [transform-style:preserve-3d] [transform:translateX(-50%)_rotateX(46deg)_rotateZ(-26deg)_scale(0.62)] lg:left-[68%] lg:[transform:translateX(-50%)_rotateX(46deg)_rotateZ(-26deg)]">
           {COLUMNS.map((c, i) => <Column key={i} c={c} run={seen && !still} />)}

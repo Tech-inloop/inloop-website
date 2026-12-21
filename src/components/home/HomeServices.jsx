@@ -67,12 +67,12 @@ export default function HomeServices() {
   }, [active, seen, held, still, wide]);
 
   return (
-    <section id="our-services" className="overflow-hidden bg-[#000000] pt-[100px] pb-[100px]">
+    <section id="our-services" data-chapter="Services" className="overflow-hidden bg-[#000000] pt-[100px] pb-[100px]">
       <div className="gs-wrap flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-20">
         <RevealLines lines={["Digital and on‑ground marketing services under one roof"]} className="gs-h2 max-w-[760px]" />
         <FadeUp delay={0.15}>
           <p className="max-w-[440px] text-[16px] font-light leading-[1.55] text-white/70 md:text-[18px]">
-            Strategy, creative, tech, growth and real-world activations, built to work together. Pick one service or bring us the whole funnel.
+            Start with one, or hand us the whole loop. Eleven services, already at work for apps, fashion, FMCG, SaaS, D2C, professional services and real estate.
           </p>
         </FadeUp>
       </div>

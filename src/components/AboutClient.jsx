@@ -2,6 +2,7 @@ import Media from "@/components/gs/Media";
 import { sizeOf } from "@/lib/media";
 import { ArrowLink, Button, Closing, H2, P, PageHead, Section } from "@/components/gs/Blocks";
 import { FadeUp, RevealLines } from "@/components/home/SectionHead";
+import IndustriesRing from "@/components/home/IndustriesRing";
 import { FOUNDERS, TEAM, COMPANY_LINKEDIN, altOf } from "@/data/team";
 
 const STEPS = [
@@ -74,6 +75,8 @@ export default function AboutClient() {
           ))}
         </ul>
       </Section>
+
+      <IndustriesRing />
 
       <Section id="how-we-work" title="How we work: our six-step growth process">
         <div role="list" className="mt-12 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">

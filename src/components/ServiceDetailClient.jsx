@@ -1,6 +1,8 @@
 import CTA from "@/components/CTA";
 import CaseVisual from "@/components/gs/CaseVisual";
 import ServiceScene from "@/components/ServiceScene";
+import HomeReels from "@/components/home/HomeReels";
+import HomeScripts from "@/components/home/HomeScripts";
 import { Kicker } from "@/components/gs/Type";
 import { FadeUp, RevealLines } from "@/components/home/SectionHead";
 import { ArrowLink, Button, CardGrid, Chips, Examples, Faq, H2, P, Points, Section, Steps, TableCards } from "@/components/gs/Blocks";
@@ -58,6 +60,8 @@ export default function ServiceDetailClient({ slug }) {
           <CardGrid items={s.services.items} />
         </Section>
       )}
+
+      {s.slug === "content" && <><HomeReels /><HomeScripts /></>}
 
       {s.approach && (
         <section className="relative overflow-hidden bg-[#000000] py-16 md:py-28">

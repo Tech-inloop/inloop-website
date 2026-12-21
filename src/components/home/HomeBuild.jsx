@@ -86,13 +86,13 @@ const STEPS = [
 /** We don't just consult, we build: one client's journey in four steps, left to right. */
 export default function HomeBuild() {
   return (
-    <section className="bg-[#000000] py-[100px]">
+    <section id="how" data-chapter="How we work" className="bg-[#000000] pb-[100px] pt-[40px]">
       <div className="gs-wrap">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
           <RevealLines lines={["We don't just consult, we build"]} className="gs-h2 max-w-[760px]" />
           <FadeUp delay={0.15}>
             <p className="max-w-[420px] text-[16px] font-light leading-[1.55] text-white/70 md:text-[18px]">
-              One client, start to finish: Atmosfere Spaces. From the first brief to the enquiries coming in.
+              One team does all of it, so nothing gets lost on the way. Here is one client from start to finish: Atmosfere Spaces, from the first brief to the enquiries coming in.
             </p>
           </FadeUp>
         </div>

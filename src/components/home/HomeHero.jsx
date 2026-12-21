@@ -7,22 +7,6 @@ import { ArrowLink, Button } from "@/components/gs/Blocks";
 // Function-form transforms keep scroll-linked values on the JS path
 const range = (from, to, a, b) => (v) => a + (b - a) * Math.min(1, Math.max(0, (v - from) / (to - from)));
 
-const LOGOS = ["Meta", "Google", "Shopify", "TikTok", "YouTube", "Instagram", "LinkedIn", "Taboola", "Microsoft Ads", "Jio Ads"];
-
-export function LogoStrip() {
-  return (
-    <div className="relative h-[160px] flex items-center overflow-hidden gs-marquee-mask">
-      <div className="gs-marquee flex items-center w-max">
-        {[...LOGOS, ...LOGOS].map((l, i) => (
-          <span key={i} className="px-12 text-[30px] font-bold tracking-tight text-white/80 whitespace-nowrap">
-            {l}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 // The homepage banner film (made by the team, has its own words). Desktop: full screen edge to edge (wide
 // screens fill completely; 16:10 laptops keep a thin black band top and bottom so no words get cut). Phones: shown
 // whole (a tall screen would cut its words). Soft edges let any band melt into the black around it. Bump ?v= when the file changes.

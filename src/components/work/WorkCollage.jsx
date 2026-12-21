@@ -36,12 +36,13 @@ export default function WorkCollage() {
   const box = useRef(null);
   const { scrollYProgress } = useScroll({ target: box, offset: ["start end", "end start"] });
   return (
-    <section ref={box} id="our-work" className="relative h-[150vh] overflow-clip lg:h-[230vh] bg-black">
+    <section ref={box} id="our-work" data-chapter="Our work" className="relative h-[150vh] overflow-clip lg:h-[230vh] bg-black">
       <div className="absolute inset-x-[-4vw] top-0 grid grid-cols-2 items-start gap-2 lg:grid-cols-5 lg:gap-4">
         {COLS.map((c, i) => <Column key={i} c={c} p={scrollYProgress} className={i !== 0 && i !== 2 ? "max-lg:hidden" : ""} />)}
       </div>
       <div className="pointer-events-none sticky top-0 z-20 flex h-screen flex-col items-center justify-center">
-        <h2 className="text-center text-[60px] font-medium leading-[0.9] tracking-[-0.055em] text-white [text-shadow:0_2px_50px_rgba(0,0,0,0.65)] lg:text-[clamp(110px,13vw,210px)]">Made to<br />be noticed.</h2>
+        <h2 className="text-center text-[60px] font-medium leading-[0.9] tracking-[-0.055em] text-white [text-shadow:0_2px_50px_rgba(0,0,0,0.65)] lg:text-[clamp(110px,13vw,210px)]">Made to<br />be noticed</h2>
+        <p className="mt-6 max-w-[300px] text-center text-[17px] leading-[1.4] text-white [text-shadow:0_1px_24px_#000] lg:mt-9 lg:max-w-none lg:text-[24px]">For beauty, audio, food, furniture, fashion and wedding brands.</p>
         <ArrowLink href="/work" className="pointer-events-auto mt-8 rounded-full bg-black/75 px-6 py-3.5 backdrop-blur-sm lg:mt-10">See all our work</ArrowLink>
       </div>
       <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[30vh] bg-[linear-gradient(#000,transparent)]" />
