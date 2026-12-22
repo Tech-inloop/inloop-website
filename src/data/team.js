@@ -35,7 +35,7 @@ export const TEAM = [
   },
   {
     name: "Arushi Pant",
-    role: "Head of Growth & Partnerships",
+    role: "Co-Founder & Head of Growth",
     photo: "/images/team/arushi.webp",
     linkedin: "https://www.linkedin.com/in/arushi-panth/",
     short: "Builds the creator, platform and brand partnerships that turn campaigns into compounding results.",
