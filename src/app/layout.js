@@ -9,6 +9,7 @@ import Preloader from "@/components/Preloader";
 import BackToTop from "@/components/BackToTop";
 import JsonLd from "@/components/JsonLd";
 import MetaPixel from "@/components/MetaPixel";
+import GoogleTagManager from "@/components/GoogleTagManager";
 import { SITE_URL } from "@/data/site";
 import { organizationLd, websiteLd } from "@/lib/seo";
 
@@ -41,6 +42,7 @@ export default function RootLayout({ children }) {
       className={`${overused.variable} ${playfair.variable} dark antialiased`}
     >
       <body className="min-h-screen flex flex-col bg-[#000000] text-white font-sans selection:bg-white selection:text-black">
+        <GoogleTagManager />
         <MetaPixel />
         <JsonLd data={[organizationLd, websiteLd]} />
         <LenisProvider>

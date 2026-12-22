@@ -79,8 +79,12 @@ export default function LeadForm({ className = "" }) {
         return;
       }
       if (!res.ok || !data.ok) throw new Error(data.error || "Something went wrong");
-      // Meta Pixel: count a lead only once the enquiry is saved (d.website is the bot trap)
-      if (!d.website) window.fbq?.("track", "Lead");
+      // Meta and Google: count a lead only once the enquiry is saved (d.website is the bot trap).
+      // Only the service goes to Google, never the person's name, phone or email.
+      if (!d.website) {
+        window.fbq?.("track", "Lead");
+        (window.dataLayer ||= []).push({ event: "generate_lead", service: d.service || "" });
+      }
       form.reset();
       setState({ status: "done" });
     } catch (err) {
