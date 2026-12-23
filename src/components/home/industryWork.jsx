@@ -9,7 +9,7 @@ import { posterOf } from "@/lib/media";
 const brand = (by, ratio, f) => ({ src: photo(f, 900), by, ratio });
 export const INDUSTRY_WORK = [
   { name: "Mobile apps", lines: ["Mobile", "apps"], pics: [{ big: "5M+", small: "app downloads", by: "Apploft", ratio: 1.15, bg: "var(--brand)", tone: "text-[#0a0a0a]" }, { big: "3.2x", small: "monthly installs in 60 days", by: "Apploft", ratio: 0.9, bg: "#2a25c9", tone: "text-white" }] },
-  { name: "Fashion and luxury", lines: ["Fashion", "and luxury"], pics: [brand("Feminista", 0.8, "feminista/image-9"), brand("House of Rayve", 0.8, "rayve/post-3"), brand("House of Rayve", 0.8, "rayve/post-1")] },
+  { name: "Fashion and luxury", lines: ["Fashion", "and luxury"], pics: [brand("Feminista", 0.8, "feminista/image-9"), brand("House of Rayve", 0.8, "house-of-rayve/ig-look"), brand("House of Rayve", 0.8, "house-of-rayve/ig-fiero")] },
   { name: "FMCG and health foods", lines: ["FMCG and", "health foods"], pics: [brand("Transform", 0.8, "transform/image-2"), brand("Transform", 0.8, "transform/image-5"), brand("Transform", 0.8, "transform/image-3")] },
   { name: "SaaS", lines: ["SaaS"], pics: [{ big: "Loop", small: "the CRM we built to run our own agency", by: "Loop, our own CRM", ratio: 1.15, bg: "#d8412f", tone: "text-white" }, { big: "10", small: "steps on record, first enquiry to approved post", by: "Loop", ratio: 0.9, bg: "#ece7df", tone: "text-[#0a0a0a]" }] },
   { name: "D2C e-commerce", lines: ["D2C", "e‑commerce"], pics: [brand("Monèshrey Beauty", 0.8, "moneshrey/b-c2-a6"), brand("Monèshrey Beauty", 0.8, "moneshrey/b-c3-a8"), brand("Monèshrey Beauty", 0.8, "moneshrey/c-c2-a10")] },

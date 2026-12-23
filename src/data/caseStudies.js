@@ -85,7 +85,7 @@ export const PAST_PROJECTS = [
   video("Creator video for Monèshrey lip colour", "Video · Beauty", "moneshrey/ugc-video-2"),
   video("Fashion reel for Feminista", "Video · Fashion & lifestyle", "feminista/video-2"),
   video("Creator review for Flyball microphones", "Video · Consumer tech", "flyball/film-td5"),
-  video("Product film for Atmosfere Living", "Video · Furniture & design", "atmosfere-living/video-6"),
+  { title: "Product film for Atmosfere Living", type: "Video · Furniture & design", media: { kind: "video", src: "/videos/work/atmosfere-living/ig-room.mp4" } },
   video("Product reel for Transform energy drink", "Video · FMCG", "transform/video-4"),
   video("Influencer video for ITC Fiama", "Video · Personal care", "itc-fiama/video-1"),
   media("Google Ads campaign overview", "ad-1"),

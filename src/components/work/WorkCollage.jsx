@@ -4,7 +4,7 @@
 // in full. Each piece is on the wall once and wraps round to the far side, so nothing shows twice.
 import { useEffect, useRef, useState } from "react";
 import { ArrowLink } from "@/components/gs/Blocks";
-import { photo } from "@/data/placements";
+import { clip, isLocal, photo } from "@/data/placements";
 import Media from "@/components/work/Media";
 
 const post = (f) => ({ f, img: photo(f, 560), tall: 5 / 4 });
@@ -13,15 +13,15 @@ const film = (f) => ({ f, vid: f, tall: 9 / 16 });
 // In the order they fill the wall: brands and formats mixed, so neighbours differ
 const TILES = [
   post("evara/image-12"), post("feminista/image-14"), post("moneshrey/b-c3-a7"), post("lume/image-5"), reel("evara/video-35", 1),
-  reel("atmosfere-living/video-7"), reel("flyball/reel-slm-520-vl"), post("khuraak/ad6"), post("evara/image-41"), post("atmosfere/image-8"),
-  post("lume/image-2"), post("evara/image-8"), reel("feminista/video-5"), reel("rayve/film-1"), post("atmosfere-living/image-10"),
+  reel("atmosfere-living/ig-night"), reel("flyball/reel-slm-520-vl"), post("khuraak/ad6"), post("evara/image-41"), post("atmosfere/image-8"),
+  post("lume/image-2"), post("evara/image-8"), reel("feminista/video-5"), reel("house-of-rayve/ig-presence"), post("atmosfere-living/ig-glass"),
   reel("dear-massami/video-3"), post("atmosfere/image-16"), post("feminista/image-19"), post("moneshrey/a-c1-c2"), reel("evara/video-30", 1),
   post("khuraak/ad11"), film("flyball/amazon-ug-300"), reel("flyball/reel-ug-900-uhh"), post("feminista/image-12"), post("khuraak/native-ad2"),
   post("moneshrey/a-c3-c2"), post("atmosfere-living/image-9"), post("khuraak/ad17"), post("moneshrey/b-c2-a10"), post("atmosfere/image-15"),
   post("evara/image-17"), post("atmosfere/image-10"), post("evara/image-38"),
 ];
 const brand = (f) => f.split("/")[0].replaceAll("-", " ");
-const full = (f) => `https://res.cloudinary.com/ttndngfd/video/upload/q_auto,w_900/inloop/${f}.mp4`;
+const full = (f) => isLocal(f) ? clip(f) : `https://res.cloudinary.com/ttndngfd/video/upload/q_auto,w_900/inloop/${f}.mp4`;
 const mod = (a, b) => ((a % b) + b) % b;
 
 /** Where every tile sits. The wall is always wider and taller than the screen, or a tile would vanish at the edge. */

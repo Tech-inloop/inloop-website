@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { clip } from "@/data/placements";
+import { clip, isLocal } from "@/data/placements";
+import { posterOf } from "@/lib/media";
 
-const still = (f, w, from) => `https://res.cloudinary.com/ttndngfd/video/upload/so_${from + 1},f_auto,q_auto,w_${w}/inloop/${f}.jpg`;
+const still = (f, w, from) => isLocal(f) ? posterOf(clip(f)) : `https://res.cloudinary.com/ttndngfd/video/upload/so_${from + 1},f_auto,q_auto,w_${w}/inloop/${f}.jpg`;
 
 /** A picture or a clip. Clips load near the screen and play only on it; `from` is the second they start at. */
 export default function Media({ vid, from = 0, img, w = 480, className = "" }) {
