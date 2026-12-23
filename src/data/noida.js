@@ -12,7 +12,7 @@ export const NOIDA = {
     { t: "Social media marketing in Noida", d: "strategy, content, reels and community.", href: "/services/social-media" },
     { t: "Content creation and UGC", d: "video, UGC ads and copywriting, shot in Noida and across NCR.", href: "/services/content" },
     { t: "Website design and development in Noida", d: "websites, Shopify stores and landing pages.", href: "/services/website" },
-    { t: "SEO services in Noida", d: "technical, local and content SEO.", href: "/services/seo" },
+    { t: "SEO services in Noida", d: "technical, local and content SEO, plus AEO and GEO for AI search.", href: "/services/seo" },
     { t: "Performance marketing in Noida", d: "Meta and Google ads built around ROAS.", href: "/services/performance" },
   ],
   areas: ["Noida (all sectors)", "Greater Noida", "Ghaziabad", "Delhi", "Gurugram", "Faridabad"],

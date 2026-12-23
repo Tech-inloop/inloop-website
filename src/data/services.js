@@ -328,17 +328,17 @@ export const SERVICES = [
   {
     slug: "seo",
     nav: "SEO",
-    footer: "SEO Services",
+    footer: "SEO, AEO and GEO",
     group: "Growth and performance",
-    hub: { t: "SEO services", d: "technical SEO, keyword strategy, content and local SEO.", cta: "SEO services" },
-    meta: { title: "SEO Agency in India | SEO Services for Growing Brands", description: "SEO services for brands across India: technical SEO, keyword strategy, content clusters and local SEO that turn organic search into steady leads and sales." },
-    kicker: "SEO services",
+    hub: { t: "SEO services", d: "technical SEO, keyword strategy, content and local SEO, plus AEO and GEO for AI search.", cta: "SEO services" },
+    meta: { title: "SEO Agency in India | SEO, AEO and GEO Services", description: "SEO, AEO and GEO services for brands across India. We help you rank on Google and get found in AI answers from ChatGPT, Gemini and Perplexity." },
+    kicker: "SEO, AEO and GEO services",
     h1: "SEO agency in India for organic growth that compounds",
-    intro: "Paid traffic stops the day the budget does. Organic search keeps working. We fix your technical foundation, then build content around the questions your buyers ask right before they buy.",
+    intro: "Paid traffic stops the day the budget does. Organic search keeps working. We fix your technical foundation, then build content around the questions your buyers ask right before they buy, so you can be found on Google and in the answers AI gives.",
     cta: "Get an SEO audit", // doc: "Get a free SEO audit [confirm offer]" — add "free" once the offer is confirmed
     link: { label: "Read our SEO guide", href: "/blog/seo-compounding-growth" },
     services: {
-      h: "Our SEO services",
+      h: "Our SEO, AEO and GEO services",
       items: [
         { t: "Technical SEO", d: "Page speed and Core Web Vitals on mobile, crawlability, indexing, duplicate pages, broken links, sitemaps and structured data." },
         { t: "Keyword strategy", d: "We map the searches your buyers make on the way to a purchase and match each one to the right page." },
@@ -346,6 +346,8 @@ export const SERVICES = [
         { t: "Content clusters", d: "One strong pillar page per topic, with supporting articles linked around it, so search engines see real expertise." },
         { t: "Local SEO", d: "Google Business Profile, local landing pages and citations for brands that sell in specific cities." },
         { t: "E-commerce SEO", d: "Collection and product page optimisation for Shopify and other stores." },
+        { t: "AEO (answer engine optimisation)", d: "Clear questions, short answers and FAQ schema, so search engines and voice assistants can pick your answer." },
+        { t: "GEO (generative engine optimisation)", d: "Facts, sources and brand mentions that help ChatGPT, Gemini and Perplexity find you and name you." },
       ],
     },
     approach: {
@@ -367,10 +369,12 @@ export const SERVICES = [
       ],
     },
     // results: left out until there is one SEO result with real numbers (as the content doc asks)
-    faqTitle: "SEO FAQs",
+    faqTitle: "SEO, AEO and GEO FAQs",
     faqs: [
       { q: "How long does SEO take to work?", a: "SEO feels slow at first, then speeds up. Technical fixes can show gains within weeks, while content clusters usually take a few months to build authority." },
       { q: "What is technical SEO?", a: "Technical SEO makes sure search engines can find, crawl and understand your site: speed, mobile usability, indexing, site structure and structured data." },
+      { q: "What is the difference between SEO, AEO and GEO?", a: "SEO helps your pages rank in search results. AEO (answer engine optimisation) helps your content get picked as the direct answer, in featured snippets and voice search. GEO (generative engine optimisation) helps AI tools like ChatGPT, Gemini and Perplexity mention your brand. All three start with a fast, clear and trustworthy site." },
+      { q: "Can you guarantee that ChatGPT will mention my brand?", a: "No, and nobody can. AI tools choose their own sources and their answers change. We improve your chances with clear pages, structured data and mentions on sites those tools can read." },
       { q: "Do you offer local SEO in Noida and Delhi NCR?", a: "Yes. We optimise your Google Business Profile, build city landing pages and fix local listings so you show up in local searches." },
       { q: "Is SEO better than paid ads?", a: "They do different jobs. Ads bring traffic now; SEO builds traffic that keeps coming without paying per click. Most brands grow fastest with both." },
     ],

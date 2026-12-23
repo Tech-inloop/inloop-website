@@ -15,7 +15,7 @@ const NEEDS = [
   ["Creative studio", "AI-Powered Creative"],
   ["Website design & development", "Website Design & Development"],
   ["Performance marketing (Meta & Google ads)", "Performance & Paid Media"],
-  ["SEO", "SEO & Search"],
+  ["SEO, AEO & GEO", "SEO & Search"],
   ["Influencer & creator marketing", "Influencer Marketing"],
   ["Strategic PR & communications", "Strategic PR & Comms"],
   ["E-commerce growth", "E-commerce Growth"],

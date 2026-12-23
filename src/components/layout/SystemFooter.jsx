@@ -20,7 +20,7 @@ const CAPABILITIES = [
   { label: "Content", href: "/services/content" },
   { label: "Website & Tech", href: "/services/website" },
   { label: "Performance", href: "/services/performance" },
-  { label: "SEO", href: "/services/seo" },
+  { label: "SEO, AEO & GEO", href: "/services/seo" },
   { label: "Creative Studio", href: "/services/creative-studio" },
 ];
 
